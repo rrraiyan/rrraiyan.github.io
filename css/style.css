@@ -4,7 +4,7 @@
   --ink:#16201B; --ink-2:#44514A; --muted:#5B665F; --line:#D9D8CF; --grid:#E4E3DB;
   --main:#0F4A3A; --main-ink:#F4F3EE; --main-tint:#E2ECE6;   /* deep green: brand, bands */
   --sec:#4E6F62; --sec-deco:#6A8A7C; --sec-tint:#E7EEEA;     /* secondary: labels, rules, chips */
-  --acc:#E3A72F; --acc-ink:#8A5A00; --on-acc:#16201B;        /* marigold: fill / text on light / text on fill */
+  --acc:#E3A72F; --acc-ink:#8A5A00; --on-acc:#16201B; --focus:#0F4A3A;        /* marigold: fill / text on light / text on fill */
   /* chart series */
   --c-main:#138A62; --c-acc:#B98010; --c-ref:#8C948E;
   --f-display:"Fraunces", Georgia, serif;
@@ -19,7 +19,7 @@
     --ink:#ECE9E1; --ink-2:#BAC2BC; --muted:#8E9993; --line:#2A3832; --grid:#1F2B26;
     --main:#123F33; --main-ink:#ECE9E1; --main-tint:#18302A;
     --sec:#8FB0A2; --sec-deco:#8FB0A2; --sec-tint:#1B2B26;
-    --acc:#E9B651; --acc-ink:#EDC069; --on-acc:#16201B;
+    --acc:#E9B651; --acc-ink:#EDC069; --on-acc:#16201B; --focus:#E9B651;
     --c-main:#2A9C77; --c-acc:#BE8A2E; --c-ref:#6F7A73;
     color-scheme: dark;
   }
@@ -29,7 +29,7 @@
   --ink:#ECE9E1; --ink-2:#BAC2BC; --muted:#8E9993; --line:#2A3832; --grid:#1F2B26;
   --main:#123F33; --main-ink:#ECE9E1; --main-tint:#18302A;
   --sec:#8FB0A2; --sec-deco:#8FB0A2; --sec-tint:#1B2B26;
-  --acc:#E9B651; --acc-ink:#EDC069; --on-acc:#16201B;
+  --acc:#E9B651; --acc-ink:#EDC069; --on-acc:#16201B; --focus:#E9B651;
   --c-main:#2A9C77; --c-acc:#BE8A2E; --c-ref:#6F7A73;
   color-scheme: dark;
 }
@@ -50,7 +50,8 @@ b{font-weight:600}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 @media (max-width:600px){.wrap{padding:0 16px} body{font-size:16px}}
 ::selection{background:var(--acc);color:var(--on-acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.band :focus-visible,.dark-card :focus-visible{outline-color:var(--acc)}
 
 /* ---------- Progress + nav ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
@@ -119,12 +120,12 @@ figcaption .hint{flex-basis:100%;color:var(--muted)}
 a.cap{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   color:inherit;text-decoration:none;transition:border-color .25s,transform .25s var(--ease)}
 a.cap:hover{border-color:var(--main);transform:translateY(-2px)}
-a.cap:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
+a.cap:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r)}
 .cap-k{font:500 12px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sec);margin:0}
 .cap h3{font-size:clamp(22px,2vw,26px);line-height:1.12;margin:0}
 .cap-s{font-size:15px;line-height:1.5;color:var(--ink-2);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:0;list-style:none}
-.cap .chips{padding-top:6px}
+.cap-ev{font:600 14px/1.45 var(--f-body);color:var(--acc-ink);margin:auto 0 0;padding-top:6px}
 .chips li{font:500 12px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec);background:var(--sec-tint);padding:6px 9px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){a.cap:hover{transform:none}}
 
@@ -147,7 +148,7 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 .section{padding:120px 24px 0}
 @media (max-width:600px){.section{padding:88px 16px 0}}
 .sec-head{max-width:760px;margin-bottom:64px}
-.kicker{font:500 13px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--acc-ink);margin-bottom:18px}
+.kicker{font:500 13px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--sec);margin-bottom:18px}
 .band .kicker{color:var(--acc)}
 .sec-head h2,.contact h2{font-size:clamp(34px,5vw,60px);font-weight:400}
 .sub{color:var(--ink-2);margin-top:18px;font-size:18px}
@@ -157,7 +158,7 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 .chapter{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
 .chapter.flip{grid-template-columns:7fr 5fr}
 .chapter.flip .ch-text{order:2}
-.ch-num{font:300 64px/1 var(--f-display);color:var(--acc-ink);margin-bottom:14px;font-variation-settings:"opsz" 144}
+.ch-num{font:300 64px/1 var(--f-display);color:var(--sec);margin-bottom:14px;font-variation-settings:"opsz" 144}
 .ch-text h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:20px}
 .ch-text p{color:var(--ink-2)}
 .ch-text p b{color:var(--ink)}
@@ -319,7 +320,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 /* ---------- Skills & beyond ---------- */
 .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin:0}
 .skill-grid div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:16px}
-.skill-grid dt{font:500 13px/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc-ink)}
+.skill-grid dt{font:500 13px/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sec)}
 .skill-grid dd{margin:0;color:var(--ink-2)}
 @media (max-width:800px){.skill-grid{grid-template-columns:1fr}.skill-grid div{grid-template-columns:1fr;gap:6px}}
 .beyond{padding-bottom:120px}
@@ -343,14 +344,14 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .colophon{margin-top:110px;font-size:13px;opacity:.6}
 
 /* ---------- Reveal ---------- */
-/* visible by default; JS adds .pre only to elements below the fold at load */
-.rv.pre{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.rv.pre.in{opacity:1;transform:none}
+/* transform-only reveal: opacity is never touched, so content shows in any capture */
+.rv.pre{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.pre.in{transform:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .rv,.rv.pre{opacity:1;transform:none}
+  .rv,.rv.pre{transform:none;transition:none}
 }
 
 /* pulsing marker on the hero forecast end: signals the chart is live */
