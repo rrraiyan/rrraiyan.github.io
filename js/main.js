@@ -208,6 +208,8 @@ const MODEL = {
     'Turn revenue and costs into profit.', 'Turn profit into cash.', "Discount each year's cash back to today.", 'Add it up into the number the decision rests on.']
 };
 const MAP_DEFAULT = 'Hover or tab to any part of the model to see what it does and what it connects to.';
+const MAP_TAP = 'Tap any part of the model to see what it does and what it connects to.';
+const mapDefault = () => matchMedia('(max-width: 759px)').matches ? MAP_TAP : MAP_DEFAULT;
 const mapBox = $('#modelMap'), mapRead = $('#mapReadout'), mapBtn = $('#mapPlay');
 const NODE = {}, UP = {}, DOWN = {}, NODE_EL = {};
 MODEL.nodes.forEach(n => { NODE[n.id] = n; UP[n.id] = []; DOWN[n.id] = []; });
@@ -238,10 +240,13 @@ function buildModelMap() {
     });
     col.append(h, list); cols.appendChild(col);
   });
-  mapLinks = MODEL.links.map(([a, b]) => ({ a, b, p: el('path', { class: 'link', 'data-from': a, 'data-to': b }, mapSvg) }));
+  // at rest only forward links between adjacent columns show; the rest ('far') appear inside a highlighted chain
+  mapLinks = MODEL.links.map(([a, b]) => ({ a, b, p: el('path', { class: NODE[b].col - NODE[a].col === 1 ? 'link' : 'link far', 'data-from': a, 'data-to': b }, mapSvg) }));
   mapLayout();
 }
 function mapLayout() {
+  document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px');
+  if (!mapSel && !mapBox.classList.contains('playing') && (mapRead.textContent === MAP_DEFAULT || mapRead.textContent === MAP_TAP)) mapRead.textContent = mapDefault();
   const box = mapBox.getBoundingClientRect();
   if (!box.width || !mapSvg.getBoundingClientRect().width) return; // stacked layout: no links
   mapSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
@@ -264,7 +269,7 @@ function mapClear() {
 }
 function mapFocus(id) {
   mapTok++; mapClear(); mapSel = id || null;
-  if (!id) { mapRead.textContent = MAP_DEFAULT; return; }
+  if (!id) { mapRead.textContent = mapDefault(); return; }
   const up = reach(id, UP), down = reach(id, DOWN);
   up.add(id); down.add(id);
   Object.keys(NODE_EL).forEach(k => {
@@ -302,7 +307,7 @@ mapBox.addEventListener('click', e => {
 });
 mapBtn.addEventListener('click', mapPlay);
 buildModelMap();
-mapRead.textContent = MAP_DEFAULT;
+mapRead.textContent = mapDefault();
 document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px');
 new ResizeObserver(mapLayout).observe(mapBox);
 if (document.fonts) document.fonts.ready.then(mapLayout);
