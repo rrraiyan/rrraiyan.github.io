@@ -93,12 +93,12 @@ function timeChart(box, opt) {
 
   const line = (a, b) => pts.slice(a, b).map((p, j) => (j ? 'L' : 'M') + x(a + j).toFixed(1) + ',' + y(p.v).toFixed(1)).join('');
   const ph = el('path', { d: line(0, hn), style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
-  const pf = el('path', { d: line(hn - 1, n), style: 'fill:none;stroke:var(--c-acc);stroke-width:2.2;stroke-linejoin:round' }, svg);
+  const pf = el('path', { 'data-role': 'forecast', d: line(hn - 1, n), style: 'fill:none;stroke:var(--c-acc);stroke-width:2.2;stroke-linejoin:round' }, svg);
 
   if (opt.pulse) {
     const lp = pts[n - 1];
     el('circle', { cx: x(n - 1), cy: y(lp.v), r: 5, class: 'pulse', style: 'fill:var(--c-acc)' }, svg);
-    el('circle', { cx: x(n - 1), cy: y(lp.v), r: 4, style: 'fill:var(--c-acc);stroke:var(--paper);stroke-width:2' }, svg);
+    el('circle', { cx: x(n - 1), cy: y(lp.v), r: 4, style: 'fill:var(--c-acc);stroke:var(--ground);stroke-width:2' }, svg);
   }
   if (animate) {
     drawIn(ph, 1800);
@@ -137,9 +137,9 @@ function timeChart(box, opt) {
 
 /* ---- hero ---- */
 const heroBox = $('#heroChart');
-let heroDrawn = false;
-function drawHero(animate) {
-  timeChart(heroBox, { hist: D.phones.hist.Apple, fc: D.phones.fc.Apple, animate, pulse: true });
+function drawHero() {
+  // static first render: history, forecast line and band are all visible at once
+  timeChart(heroBox, { hist: D.phones.hist.Apple, fc: D.phones.fc.Apple, animate: false, pulse: true });
 }
 
 /* ---- phones ---- */
@@ -242,7 +242,7 @@ function drawAdobe(animate) {
   const svg = el('svg', { class: 'c', viewBox: `0 0 ${W} ${H}`, role: 'img',
     'aria-label': 'Line chart of forecast error by horizon. N-HiTS has lower error up to 60 days; Prophet has lower error from 90 to 250 days.' }, adobeBox);
   const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'ax' }, svg);
-  const hl = el('rect', { y: m.t - 8, height: H - m.t - m.b + 8, width: step * .78, rx: 8, style: 'fill:var(--paper-2);transition:x .45s cubic-bezier(.2,.7,.2,1)' }, svg);
+  const hl = el('rect', { y: m.t - 8, height: H - m.t - m.b + 8, width: step * .78, rx: 8, style: 'fill:var(--main-tint);transition:x .45s cubic-bezier(.2,.7,.2,1)' }, svg);
   for (let v = 0; v <= ymax; v += 15) {
     el('line', { x1: m.l, x2: W - m.r + 8, y1: y(v), y2: y(v) }, g);
     el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = '$' + v;
@@ -250,7 +250,7 @@ function drawAdobe(animate) {
   A.horizons.forEach((h, i) => { el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = h + 'd'; });
   // crossover marker between 60d and 90d
   const xc = (x(2) + x(3)) / 2;
-  el('line', { x1: xc, x2: xc, y1: m.t - 6, y2: H - m.b, style: 'stroke:var(--c-sec);stroke-width:1.5;stroke-dasharray:2 4' }, svg);
+  el('line', { x1: xc, x2: xc, y1: m.t - 6, y2: H - m.b, style: 'stroke:var(--c-ref);stroke-width:1.5;stroke-dasharray:2 4' }, svg);
   el('text', { x: xc, y: m.t - 12, 'text-anchor': 'middle', class: 'lbl m' }, svg).textContent = 'winner flips';
 
   const series = [
@@ -309,12 +309,12 @@ function buildAv() {
   const cats = narrow ? ['Raw model', 'Correction', 'Forecast', 'Actual'] : ['Raw model', 'Correction ×1.76', 'My forecast', 'Actual first week'];
   cats.forEach((c, i) => { el('text', { x: cx(i), y: H - 14, 'text-anchor': 'middle', class: 'lbl m' }, svg).textContent = c; });
   const mk = (col, extra = '') => el('rect', { x: 0, width: w, rx: 3, style: `fill:${col};${extra}` }, svg);
-  const r1 = mk('var(--c-main)'), r2 = mk('var(--c-acc)'), r3 = mk('var(--ink)', 'opacity:.88'), r4 = mk('var(--c-sec)');
+  const r1 = mk('var(--c-main)'), r2 = mk('var(--c-acc)'), r3 = mk('var(--ink)', 'opacity:.88'), r4 = mk('var(--c-ref)');
   [r1, r2, r3, r4].forEach((r, i) => r.setAttribute('x', cx(i) - w / 2));
   const c12 = el('line', { style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg);
   const c23 = el('line', { style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg);
   const lab = [0, 1, 2, 3].map(i => el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl' }, svg));
-  const aLine = el('line', { x1: m.l, x2: W - m.r, style: 'stroke:var(--c-sec);stroke-width:1.5;stroke-dasharray:6 4' }, svg);
+  const aLine = el('line', { x1: m.l, x2: W - m.r, style: 'stroke:var(--c-ref);stroke-width:1.5;stroke-dasharray:6 4' }, svg);
   avDraw = s => {
     const set = (r, a, b) => { r.setAttribute('y', y(Math.max(a, b))); r.setAttribute('height', Math.max(0, Math.abs(y(a) - y(b)))); };
     set(r1, 0, s.base); set(r2, s.base, s.fin); set(r3, 0, s.fin); set(r4, 0, AV.actual * s.act);
@@ -572,10 +572,16 @@ $$('[data-count]').forEach(n => {
 });
 
 /* ================= Reveal, nav, progress ================= */
+// Content is visible by default. Only elements below the fold at load get .pre (hidden)
+// and fade in on scroll; anything in or above the viewport (incl. after a hash jump) stays visible.
 const rio = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+  if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); rio.unobserve(e.target); }
 }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-$$('.rv').forEach(n => rio.observe(n));
+if (!reduce) $$('.rv').forEach(n => {
+  if (n.getBoundingClientRect().top < innerHeight) return;
+  n.classList.add('pre');
+  rio.observe(n);
+});
 
 const nav = $('#nav'), bar = $('#progress');
 const links = $$('.nav nav a');
@@ -588,7 +594,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const sio = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['work', 'research', 'path', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
+['work', 'research', 'experience', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
 
 /* ================= Theme ================= */
 $('#theme').addEventListener('click', () => {
@@ -600,7 +606,7 @@ $('#theme').addEventListener('click', () => {
 
 /* ================= Boot ================= */
 function drawAll(animate) {
-  drawHero(animate && !heroDrawn); heroDrawn = true;
+  drawHero();
   drawPhones(false);
   drawAdobe(false);
   buildAv();
