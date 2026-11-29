@@ -166,59 +166,181 @@ $$('#phoneTabs button').forEach(b => b.addEventListener('click', () => {
   drawPhones(true);
 }));
 
-/* ================= Valuation: with vs without in-house work ================= */
-const V = D.val, valBox = $('#valChart'), valBtn = $('#valToggle'), valRead = $('#valReadout');
-let valK = 0, valDraw = null, valOn = false, valTouched = false;
-function valText() {
-  valRead.innerHTML = valOn
-    ? '<strong>Outside clients only: no payback in five years</strong>By Year 5 the cash hole is deeper than on day one'
-    : '<strong>With in-house work: pays back in Year 3</strong>The company\'s own work is billed to the centre and studio';
+/* ================= 01 Valuation: Model map ================= */
+const MODEL = {
+  cols: ['Drivers', 'Operating build', 'Statements (per unit and combined)', 'Valuation', 'Decision metrics', 'Stress and controls'],
+  nodes: [
+    { id: 'sched', col: 0, label: 'Course schedule', desc: 'Sets which courses run and how often across the five years.' },
+    { id: 'pricing', col: 0, label: 'Market-benchmarked pricing', desc: 'Prices each course against what the market charges for similar training.' },
+    { id: 'seats', col: 0, label: 'Seats and batches', desc: 'How many students fit in a batch and how many batches run.' },
+    { id: 'capex', col: 0, label: 'Equipment (capex)', desc: 'The upfront equipment each unit needs before it opens.' },
+    { id: 'running', col: 0, label: 'Running costs', desc: 'The day-to-day costs of operating the centre and the studio.' },
+    { id: 'rent', col: 0, label: 'Rent and staff', desc: 'Space and people, the largest fixed costs.' },
+    { id: 'unit', col: 1, label: 'Per-batch unit economics', desc: 'What a single batch earns and costs, the building block of the model.' },
+    { id: 'revenue', col: 1, label: 'Revenue by unit', desc: 'Batch economics scaled up into revenue for the centre and the studio.' },
+    { id: 'cost', col: 1, label: 'Cost build', desc: "Running costs, rent and staff gathered into each unit's cost base." },
+    { id: 'dep', col: 1, label: 'Depreciation', desc: 'Spreads the equipment cost over its useful life.' },
+    { id: 'is', col: 2, label: 'Income statement', desc: 'Profit for each unit and for both combined, year by year.' },
+    { id: 'bs', col: 2, label: 'Balance sheet', desc: 'Assets, liabilities and equity for each year.' },
+    { id: 'cf', col: 2, label: 'Cash flow statement', desc: 'The cash each unit generates or uses, which the valuation runs on.' },
+    { id: 'tax', col: 2, label: 'Tax with loss carry-forward', desc: 'Lets early losses reduce tax in later profitable years.' },
+    { id: 'wacc', col: 3, label: 'Cost of capital build-up', desc: 'The discount rate, built from the Bangladesh 10-year government bond yield, a country risk premium and a start-up premium.' },
+    { id: 'dcf', col: 3, label: 'Discounted cash flow', desc: "Discounts each year's cash flow to what it is worth today." },
+    { id: 'npv', col: 4, label: 'NPV', desc: 'The value the investment adds today after paying for its capital.' },
+    { id: 'irr', col: 4, label: 'IRR and MIRR', desc: "The project's rate of return, measured two ways." },
+    { id: 'payback', col: 4, label: 'Payback and discounted payback', desc: 'How long until the investment is earned back, before and after discounting.' },
+    { id: 'pi', col: 4, label: 'Profitability index', desc: 'How much present value each unit of investment returns.' },
+    { id: 'breakeven', col: 4, label: 'Break-even', desc: 'The level of sales at which revenue covers costs.' },
+    { id: 'runway', col: 4, label: 'Cash runway', desc: 'Whether cash lasts through the first 18 months.' },
+    { id: 'sens', col: 5, label: 'Sensitivity grids', desc: 'Two-way grids that show which inputs move the answer most.' },
+    { id: 'scen', col: 5, label: 'Scenarios', desc: 'Alternative cases run through the whole model.' },
+    { id: 'stress', col: 5, label: 'Internal-revenue stress case', desc: "Removes revenue from the company's own internal use to test the plan without it." },
+    { id: 'checks', col: 5, label: 'Integrity checks', desc: 'Confirm the statements tie and the balance sheet balances.' }
+  ],
+  links: [
+    ['sched', 'unit'], ['pricing', 'unit'], ['seats', 'unit'], ['seats', 'pricing'], ['unit', 'revenue'], ['running', 'cost'], ['rent', 'cost'], ['capex', 'dep'], ['capex', 'cf'],
+    ['revenue', 'is'], ['cost', 'is'], ['dep', 'is'], ['is', 'tax'], ['tax', 'cf'], ['is', 'cf'], ['is', 'bs'], ['cf', 'bs'],
+    ['cf', 'dcf'], ['wacc', 'dcf'], ['dcf', 'npv'], ['dcf', 'irr'], ['dcf', 'payback'], ['dcf', 'pi'], ['revenue', 'breakeven'], ['cost', 'breakeven'], ['cf', 'runway'],
+    ['npv', 'sens'], ['irr', 'sens'], ['npv', 'scen'], ['payback', 'scen'], ['revenue', 'stress'], ['stress', 'npv'], ['bs', 'checks'], ['cf', 'checks']
+  ],
+  path: ['seats', 'pricing', 'unit', 'revenue', 'is', 'cf', 'dcf', 'npv'],
+  narr: ['Start with one batch of students.', 'Price each seat against the market.', 'Work out what that batch earns and costs.', 'Scale the batches up into a year of revenue.',
+    'Turn revenue and costs into profit.', 'Turn profit into cash.', "Discount each year's cash back to today.", 'Add it up into the number the decision rests on.']
+};
+const MAP_DEFAULT = 'Hover or tab to any part of the model to see what it does and what it connects to.';
+const mapBox = $('#modelMap'), mapRead = $('#mapReadout'), mapBtn = $('#mapPlay');
+const NODE = {}, UP = {}, DOWN = {}, NODE_EL = {};
+MODEL.nodes.forEach(n => { NODE[n.id] = n; UP[n.id] = []; DOWN[n.id] = []; });
+MODEL.links.forEach(([a, b]) => { DOWN[a].push(b); UP[b].push(a); });
+function reach(id, adj) {
+  const seen = new Set(), q = [id];
+  while (q.length) adj[q.pop()].forEach(y => { if (!seen.has(y)) { seen.add(y); q.push(y); } });
+  return seen;
 }
-function buildVal(animate) {
-  valBox.innerHTML = '';
-  const W = valBox.clientWidth, H = valBox.clientHeight;
-  if (!W) return;
-  const narrow = W < 520, n = V.with.length;
-  const m = { l: narrow ? 20 : 26, r: narrow ? 96 : 136, t: 18, b: 28 }, ymin = -2.3, ymax = 3.6;
-  const x = i => m.l + i / (n - 1) * (W - m.l - m.r);
-  const y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
-  const svg = el('svg', { class: 'c', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'Line chart of cumulative cash flow over five years. With in-house work it turns positive in Year 3. With outside clients only it never returns to break-even.' }, valBox);
-  const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'ax' }, svg);
-  for (let i = 0; i < n; i++) {
-    el('line', { x1: x(i), x2: x(i), y1: m.t, y2: H - m.b }, g);
-    el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = (narrow ? 'Y' : 'Year ') + i;
-  }
-  el('line', { x1: m.l, x2: W - m.r + 8, y1: y(0), y2: y(0), style: 'stroke:var(--ink);stroke-width:1.5;opacity:.55' }, svg);
-  el('text', { x: m.l + 4, y: y(0) - 8, class: 'lbl m' }, svg).textContent = 'Break-even';
-  const line = vals => vals.map((v, i) => (i ? 'L' : 'M') + x(i) + ',' + y(v)).join('');
-  const dot = col => el('circle', { r: 4, style: `fill:${col};stroke:var(--card);stroke-width:2` }, svg);
-  const pe = el('path', { style: 'fill:none;stroke:var(--c-acc);stroke-width:2.5' }, svg);
-  const de = V.ext.map(() => dot('var(--c-acc)'));
-  const le = el('text', { x: x(n - 1) + 12, class: 'lbl' }, svg);
-  le.textContent = narrow ? 'Outside only' : 'Outside clients only';
-  const pw = el('path', { d: line(V.with), style: 'fill:none;stroke:var(--c-main);stroke-width:2.5' }, svg);
-  if (animate) drawIn(pw, 1400);
-  V.with.forEach((v, i) => { const c = dot('var(--c-main)'); c.setAttribute('cx', x(i)); c.setAttribute('cy', y(v)); });
-  el('text', { x: x(n - 1) + 12, y: y(V.with[n - 1]) + 4, class: 'lbl' }, svg).textContent = narrow ? 'With in-house' : 'With in-house work';
-  valDraw = k => {
-    const v = V.with.map((w, i) => w + (V.ext[i] - w) * k), op = Math.min(1, k * 3);
-    pe.setAttribute('d', line(v));
-    de.forEach((c, i) => { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(v[i])); c.style.opacity = op; });
-    pe.style.opacity = op;
-    le.setAttribute('y', y(v[n - 1]) + 4); le.style.opacity = op;
+const mapCompact = () => matchMedia('(max-width: 759px), (pointer: coarse)').matches;
+let mapSvg, mapLinks = [], mapSel = null, mapTok = 0;
+
+function buildModelMap() {
+  mapBox.innerHTML = '';
+  mapSvg = el('svg', { class: 'map-links', 'aria-hidden': 'true' }, mapBox);
+  const cols = document.createElement('div');
+  cols.className = 'map-cols';
+  mapBox.appendChild(cols);
+  MODEL.cols.forEach((title, c) => {
+    const col = document.createElement('div'), h = document.createElement('p'), list = document.createElement('div');
+    col.className = 'map-col'; col.setAttribute('role', 'group'); col.setAttribute('aria-labelledby', 'mapCol' + c);
+    h.className = 'map-ct'; h.id = 'mapCol' + c; h.textContent = title;
+    list.className = 'map-nodes';
+    MODEL.nodes.filter(n => n.col === c).forEach(n => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'node'; b.dataset.node = n.id; b.textContent = n.label;
+      list.appendChild(b); NODE_EL[n.id] = b;
+    });
+    col.append(h, list); cols.appendChild(col);
+  });
+  mapLinks = MODEL.links.map(([a, b]) => ({ a, b, p: el('path', { class: 'link', 'data-from': a, 'data-to': b }, mapSvg) }));
+  mapLayout();
+}
+function mapLayout() {
+  const box = mapBox.getBoundingClientRect();
+  if (!box.width || !mapSvg.getBoundingClientRect().width) return; // stacked layout: no links
+  mapSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  mapLinks.forEach(({ a, b, p }) => {
+    const A = NODE_EL[a].getBoundingClientRect(), B = NODE_EL[b].getBoundingClientRect(), ca = NODE[a].col, cb = NODE[b].col;
+    let sx, tx, ds, dt;
+    if (cb > ca) { sx = A.right; tx = B.left; ds = 1; dt = -1; }          // forward: right edge to left edge
+    else if (cb === ca) { sx = A.right; tx = B.right; ds = 1; dt = 1; }   // same column: bracket in the gutter
+    else { sx = A.left; tx = B.right; ds = -1; dt = 1; }                  // back-link
+    sx -= box.left; tx -= box.left;
+    const sy = A.top + A.height / 2 - box.top, ty = B.top + B.height / 2 - box.top;
+    const k = cb === ca ? 22 : Math.max(26, Math.abs(tx - sx) * 0.5);
+    p.setAttribute('d', `M${sx},${sy}C${sx + ds * k},${sy} ${tx + dt * k},${ty} ${tx},${ty}`);
+  });
+}
+function mapClear() {
+  mapBox.classList.remove('playing');
+  $$('#modelMap .node').forEach(n => n.classList.remove('sel', 'rel', 'dim', 'lit'));
+  mapLinks.forEach(l => l.p.classList.remove('hl', 'dim', 'lit'));
+}
+function mapFocus(id) {
+  mapTok++; mapClear(); mapSel = id || null;
+  if (!id) { mapRead.textContent = MAP_DEFAULT; return; }
+  const up = reach(id, UP), down = reach(id, DOWN);
+  up.add(id); down.add(id);
+  Object.keys(NODE_EL).forEach(k => {
+    const on = up.has(k) || down.has(k);
+    NODE_EL[k].classList.add(k === id ? 'sel' : on ? 'rel' : 'dim');
+  });
+  mapLinks.forEach(l => l.p.classList.add(up.has(l.b) || down.has(l.a) ? 'hl' : 'dim'));
+  mapRead.textContent = NODE[id].label + ': ' + NODE[id].desc;
+}
+async function mapPlay() {
+  const tok = ++mapTok, P = MODEL.path;
+  mapClear(); mapSel = null;
+  mapBox.classList.add('playing');
+  const light = i => {
+    NODE_EL[P[i]].classList.add('lit');
+    if (i) mapLinks.filter(l => l.a === P[i - 1] && l.b === P[i]).forEach(l => l.p.classList.add('lit'));
+    mapRead.textContent = `Step ${i + 1} of ${P.length} · ${NODE[P[i]].label}: ${MODEL.narr[i]}`;
   };
-  valDraw(valK);
+  if (reduce) { P.forEach((_, i) => light(i)); return; }
+  for (let i = 0; i < P.length; i++) {
+    if (tok !== mapTok) return;
+    light(i);
+    await sleep(900);
+  }
 }
-function valSet(on) {
-  valOn = on;
-  valBtn.textContent = on ? 'Put the in-house work back' : 'Take out the in-house work';
-  valText();
-  const from = valK, to = on ? 1 : 0;
-  tween(1000, e => { valK = from + (to - from) * e; valDraw && valDraw(valK); });
+const nodeOf = t => t.closest && t.closest('[data-node]');
+mapBox.addEventListener('mouseover', e => { const n = nodeOf(e.target); if (n && !mapCompact() && mapSel !== n.dataset.node) mapFocus(n.dataset.node); });
+mapBox.addEventListener('focusin', e => { const n = nodeOf(e.target); if (n && !mapCompact() && mapSel !== n.dataset.node) mapFocus(n.dataset.node); });
+mapBox.addEventListener('mouseleave', () => { if (mapSel && !mapCompact()) mapFocus(null); });
+mapBox.addEventListener('focusout', e => { if (mapSel && !mapCompact() && !mapBox.contains(e.relatedTarget)) mapFocus(null); });
+mapBox.addEventListener('click', e => {
+  if (!mapCompact()) return;
+  const n = nodeOf(e.target);
+  mapFocus(n && n.dataset.node !== mapSel ? n.dataset.node : null);
+});
+mapBtn.addEventListener('click', mapPlay);
+buildModelMap();
+mapRead.textContent = MAP_DEFAULT;
+document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px');
+new ResizeObserver(mapLayout).observe(mapBox);
+if (document.fonts) document.fonts.ready.then(mapLayout);
+
+/* ================= Capability rail ================= */
+function railInit() {
+  const rail = $('#rail');
+  if (!rail) return;
+  const links = [...rail.querySelectorAll('a')];
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  // show only while Work or Research crosses the middle of the screen
+  const seen = new Set();
+  const vio = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+    rail.classList.toggle('show', seen.size > 0);
+  }, { rootMargin: '-30% 0px -30% 0px' });
+  [$('#work'), $('#research')].forEach(n => vio.observe(n));
+  // current group = the one crossing the middle strip
+  const gio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  secs.forEach(s => gio.observe(s));
+  // light-on-green styling while the rail sits over the research band
+  const band = $('#research');
+  let tick = false;
+  const onBand = () => {
+    tick = false;
+    const r = band.getBoundingClientRect(), mid = innerHeight / 2;
+    rail.classList.toggle('on-band', r.top <= mid && r.bottom >= mid);
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onBand); } }, { passive: true });
+  onBand();
 }
-valBtn.addEventListener('click', () => { valTouched = true; valSet(!valOn); });
-valText();
+railInit();
 
 /* ================= Adobe: Prophet vs N-HiTS ================= */
 const A = D.adobe, adobeBox = $('#adobeChart'), slider = $('#adobeSlider'), adobeRead = $('#adobeReadout');
@@ -610,10 +732,8 @@ function drawAll(animate) {
   drawPhones(false);
   drawAdobe(false);
   buildAv();
-  buildVal(false);
 }
 drawAll(true);
-once($('#valChart'), async () => { buildVal(true); await sleep(2200); if (!valTouched) valSet(true); }, 0.6);
 // trigger on the figure itself, not the whole chapter: stacked chapters on phones are taller than the screen
 once($('#adobeChart'), () => { drawAdobe(true); adobeSweep(); }, 0.6);
 once($('#phoneChart'), () => drawPhones(true), 0.6);
@@ -627,6 +747,6 @@ addEventListener('resize', () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   clearTimeout(rt);
-  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(); buildVal(false); }, 150);
+  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(); }, 150);
 });
 })();
