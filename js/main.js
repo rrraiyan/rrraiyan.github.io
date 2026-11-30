@@ -844,30 +844,101 @@ $('#theme').addEventListener('click', () => {
 })();
 
 /* ================= Boot ================= */
-function drawAll(animate) {
-  drawPhones(false);
-  drawAdobe(false);
-  buildAv(1);
+/* ================= Area tabs ================= */
+// One project per area is open at a time. A chart is drawn when its panel opens, so a panel that was hidden at load
+// (zero width) never keeps a blank or mis-sized chart. Closed panels are skipped by drawAll and redrawn on open.
+const played = {}, landing = () => performance.now() < 2500;
+const isOpen = id => { const n = document.getElementById(id); return !!n && !n.hidden && n.getClientRects().length > 0; };
+const CHART = {
+  phones: a => drawPhones(a),
+  avatar: a => a ? growAv() : buildAv(1),
+  adobe: a => drawAdobe(a),
+  tenders: () => { if (!piping) pipeEndState(); }
+};
+function drawChart(id, animate) { const f = CHART[id]; if (f && isOpen(id)) f(animate); }
+function drawAll() { Object.keys(CHART).forEach(id => drawChart(id, false)); }
+// first time a panel opens: animate (unless landing on a #hash or reduced motion); every later time: end state at once
+function chartOpened(id) {
+  const first = !played[id];
+  played[id] = true;
+  drawChart(id, first && !reduce && !landing());
+  if (id === 'adobe' && first) adobeSweep();
 }
-drawAll(true);
+const accordion = () => matchMedia('(max-width: 699px)').matches;
+function openProject(id, opts = {}) {
+  const panel = document.getElementById(id);
+  if (!panel || panel.getAttribute('role') !== 'tabpanel') return false;
+  const wrap = panel.closest('.ptabs-wrap'), was = !panel.hidden;
+  wrap.querySelectorAll('.ptab').forEach(t => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  wrap.querySelectorAll(':scope > [role="tabpanel"]').forEach(p => { p.hidden = p.id !== id; });
+  stepPause();
+  if (!was) chartOpened(id);
+  if (opts.scroll) {
+    const t = accordion() ? document.getElementById('tab-' + id) : wrap;
+    scrollTo({ top: t.getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - (accordion() ? 12 : 20), behavior: opts.instant ? 'instant' : 'auto' });
+  }
+  return true;
+}
+$$('.ptabs-wrap').forEach(wrap => {
+  const tabs = [...wrap.querySelectorAll('.ptab')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    openProject(t.getAttribute('aria-controls'));
+    // accordion: keep the clicked header in view when the panel above it collapses
+    if (accordion()) scrollTo({ top: t.getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - 12, behavior: 'auto' });
+  }));
+  // arrows move focus, Enter or Space (a button's own click) opens
+  wrap.querySelector('.ptablist').addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+    if (accordion()) { next.ArrowDown = i + 1; next.ArrowUp = i - 1; }
+    if (!(e.key in next)) return;
+    e.preventDefault();
+    const n = tabs[(next[e.key] + tabs.length) % tabs.length];
+    tabs.forEach(t => { t.tabIndex = t === n ? 0 : -1; });
+    n.focus();
+  });
+});
+function applyHash(opts) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return id ? openProject(id, opts) : false;
+}
+addEventListener('hashchange', () => applyHash({ scroll: true }));
+addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('href').length < 2) return;
+  const id = a.getAttribute('href').slice(1), n = document.getElementById(id);
+  if (n && n.getAttribute('role') === 'tabpanel') {
+    e.preventDefault();
+    history.pushState(null, '', '#' + id);
+    openProject(id, { scroll: true });
+  }
+});
+
+/* ================= Boot ================= */
+drawAll();
 // smooth scrolling for in-page nav clicks only: a #hash jump at load must land at once, not scroll past charts
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('sm'), 0));
-// trigger on the figure itself, not the whole chapter: stacked chapters on phones are taller than the screen
 // a chart already in view just after load (a #hash jump, a reload) keeps its drawn end state; only charts scrolled to later draw in
-const landing = () => performance.now() < 2500;
-once($('#adobeChart'), () => { if (!landing()) drawAdobe(true); adobeSweep(); }, 0.6);
-once($('#phoneChart'), () => { if (!landing()) drawPhones(true); }, 0.6);
-once($('#avChart'), () => { if (!landing()) growAv(); }, 0.6);
+once($('#phoneChart'), () => { if (!played.phones) { played.phones = true; if (!landing()) drawPhones(true); } }, 0.6);
 // Group C rests on its end state at load; only the stepper plays by itself, and only while in view
-pipeEndState(); agentEndState();
-addEventListener('load', () => { if (!piping) pipeEndState(); });
+agentEndState();
+addEventListener('load', () => drawChart('tenders'));
 new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? stepPlay() : stepPause()), { threshold: 0.6 }).observe(vList);
+// a project hash opens its tab before anything is measured, then lands on it (again once fonts and images settle)
+if (location.hash && applyHash({ scroll: true, instant: true })) {
+  addEventListener('load', () => { if (performance.now() < 4000) applyHash({ scroll: true, instant: true }); });
+}
 
 let lastW = innerWidth, rt;
 addEventListener('resize', () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   clearTimeout(rt);
-  rt = setTimeout(() => { drawPhones(false); drawAdobe(false); buildAv(1); if (!piping) pipeEndState(); }, 150);
+  rt = setTimeout(drawAll, 150);
 });
 })();

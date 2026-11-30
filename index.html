@@ -80,25 +80,19 @@
   </div>
 </section>
 
-<!-- ============ WORK ============ -->
-<section id="work" class="wrap section">
-  <header class="sec-head rv">
-    <p class="kicker">Selected work</p>
-    <h2>Projects grouped by the problem they solve</h2>
-    <p class="sub">Each chart uses the project's real results.</p>
-  </header>
-
-  <section class="group" id="finance" aria-label="Financial modeling and valuation">
-    <header class="group-head rv">
-      <p class="kicker">Financial modeling and valuation</p>
-      <h3 class="gq">Should we invest?</h3>
+<!-- ============ FINANCE ============ -->
+<section id="finance" class="area area-ground" aria-labelledby="finance-h">
+  <div class="wrap">
+    <header class="area-head rv">
+      <p class="kicker">Finance</p>
+      <h2 id="finance-h">Backing big investment decisions with hard numbers</h2>
+      <p class="area-sub">Financial models that start from operating drivers and run through three statements to a valuation, with stress tests that show what moves the answer.</p>
     </header>
 
-  <!-- 01 VALUATION -->
-  <article class="chapter wide" id="valuation">
+  <article class="chapter wide" id="valuation" aria-labelledby="valuation-h">
     <div class="ch-text rv">
-      <p class="ch-num">01</p>
-      <h4>Should a company invest in a new training centre and recording studio?</h4>
+      <p class="proj-k">Training centre valuation</p>
+      <h3 id="valuation-h">A complete five-year investment case: profit, returns and payback</h3>
       <p>A Dhaka training and consultancy company was deciding whether to open a training centre and a recording studio. I built the five-year investment case to help management decide. It values each unit on its own and both together as one business.</p>
       <p>The model starts from operating drivers: course schedules, prices benchmarked against the market, per-batch unit economics, equipment and running costs. It carries them through full income statements, balance sheets and cash flow statements to a discounted cash flow valuation. I built the discount rate up from the Bangladesh 10-year government bond yield, Damodaran's country risk premium and a start-up premium. The outputs are the measures an investment committee asks for: NPV, IRR, MIRR, payback and discounted payback, profitability index, break-even and an 18-month cash runway.</p>
       <p>Two-way sensitivity grids and scenarios show what moves the answer. A stress case strips out revenue from the company's own internal use, tax includes loss carry-forward, and integrity checks confirm the statements tie. A separate comparison weighs running the studio in-house against outsourcing it.</p>
@@ -115,26 +109,35 @@
     </div>
     <div class="card map-card rv">
       <div class="map-top">
-        <h5 class="map-k">Model map</h5>
+        <h4 class="map-k">Model map</h4>
         <button class="btn primary sm" id="mapPlay" type="button">Follow one batch through the model</button>
       </div>
       <p class="readout map-readout" id="mapReadout" aria-live="polite"></p>
       <div class="map" id="modelMap"></div>
     </div>
   </article>
-  </section>
+  </div>
+</section>
 
-  <section class="group" id="forecasting" aria-label="Forecasting and machine learning">
-    <header class="group-head rv">
-      <p class="kicker">Forecasting and machine learning</p>
-      <h3 class="gq">What will happen next, and how sure are we?</h3>
+<!-- ============ FORECASTING ============ -->
+<section id="forecasting" class="area area-tint" aria-labelledby="forecasting-h">
+  <div class="wrap">
+    <header class="area-head rv">
+      <p class="kicker">Forecasting</p>
+      <h2 id="forecasting-h">Predicting demand, revenue and prices early enough to act on them</h2>
+      <p class="area-sub">Forecasts and predictive models chosen by testing them on data they haven't seen, with the uncertainty shown.</p>
     </header>
 
-  <!-- 02 PHONES -->
-  <article class="chapter" id="phones">
+    <div class="ptabs-wrap" data-area="forecasting">
+    <div class="ptablist" role="tablist" aria-label="Forecasting projects">
+      <button class="ptab" role="tab" type="button" id="tab-phones" aria-controls="phones" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">Smartphone demand</span><span class="pt-live">Live demo</span></span><span class="pt-h">How many iPhones, Samsung Galaxys and Pixels will Canada buy in the year ahead?</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-avatar" aria-controls="avatar" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">Avatar: Fire and Ash</span></span><span class="pt-h">Predicting a blockbuster's box office before it hits theaters</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-adobe" aria-controls="adobe" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Adobe stock</span></span><span class="pt-h">A deep-learning black box vs Facebook's Prophet: which model predicts the stock market better?</span></button>
+    </div>
+
+  <article class="chapter" id="phones" style="--i:0" role="tabpanel" aria-labelledby="tab-phones">
     <div class="ch-text rv">
-      <p class="ch-num">02</p>
-      <h4>How many smartphones will Canada buy in 2026, brand by brand?</h4>
+      <h3>How many iPhones, Samsung Galaxys and Pixels will Canada buy in the year ahead?</h3>
       <p>Monthly 2026 demand forecasts for Apple, Samsung, Google and Motorola in Canada, built from import, inventory, market-share and search-trend data. For each brand, eight model families compete, from statistical models to machine learning and ensembles, and the one that does best on a 12-month holdout wins. On data they hadn't seen, the selected models were off by 15 to 20%.</p>
       <p>A live dashboard lets users test inflation and product-launch scenarios against the forecast.</p>
       <p class="chips-k">What this shows</p>
@@ -163,11 +166,9 @@
     </div>
   </article>
 
-  <!-- 03 AVATAR -->
-  <article class="chapter flip" id="avatar">
+  <article class="chapter" id="avatar" style="--i:1" role="tabpanel" aria-labelledby="tab-avatar" hidden>
     <div class="ch-text rv">
-      <p class="ch-num">03</p>
-      <h4>How much would <i>Avatar: Fire and Ash</i> earn in its first week in the U.S.?</h4>
+      <h3>Predicting a blockbuster's box office before it hits theaters</h3>
       <p>I scraped more than 5,000 films, benchmarked 11 models and chose an explainable boosting model to forecast the first-week U.S. gross. Because the theater count wasn't confirmed before release, I forecast three release sizes: 3,800, 4,000 and 4,100 theaters. The film opened on 3,800, so that is the forecast compared here. Its raw answer was $103M.</p>
       <p>I didn't trust that number. Tested on <i>The Way of Water</i>, the same model had come in 2.35× too low, because the franchise outperforms what its budget, cast and history predict. So I scaled the forecast by 75% of that gap (1.76×), holding back a quarter for sequel fatigue. That gave $182M.</p>
       <p>It made $153.8M in its first week. The raw model was 33% under and the corrected forecast 18% over.</p>
@@ -191,11 +192,9 @@
     </div>
   </article>
 
-  <!-- 04 ADOBE -->
-  <article class="chapter" id="adobe">
+  <article class="chapter" id="adobe" style="--i:2" role="tabpanel" aria-labelledby="tab-adobe" hidden>
     <div class="ch-text rv">
-      <p class="ch-num">04</p>
-      <h4>Which forecasts a stock price better, deep learning or a trend model, and how far ahead?</h4>
+      <h3>A deep-learning black box vs Facebook's Prophet: which model predicts the stock market better?</h3>
       <p>I compared two forecasting approaches on Adobe's share price: N-HiTS, a deep-learning model, and Prophet, which fits a trend and seasonal cycles. Both were tuned to forecast 60 days ahead on 2014 to 2018 prices, then forecast 2019 from a single starting point and were scored against a naive baseline.</p>
       <p>N-HiTS was more accurate up to 60 days, the window it was tuned for. Further out, Prophet's trend held up better, and at 250 days its error was about half of N-HiTS's. For model choice, that means matching the model to the horizon of the decision it supports.</p>
       <p class="chips-k">What this shows</p>
@@ -221,19 +220,31 @@
       </div>
     </div>
   </article>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section class="group" id="agentic" aria-label="Agentic AI and workflow automation">
-    <header class="group-head rv">
-      <p class="kicker">Agentic AI and workflow automation</p>
-      <h3 class="gq">What can software do so people don't have to?</h3>
+<!-- ============ AGENTIC AI ============ -->
+<section id="agentic" class="area area-ground" aria-labelledby="agentic-h">
+  <div class="wrap">
+    <header class="area-head rv">
+      <p class="kicker">Agentic AI</p>
+      <h2 id="agentic-h">Agentic AI that automates whole workflows, start to finish</h2>
+      <p class="area-sub">AI agents and automations that gather live data, check their own output and hand people a decision.</p>
     </header>
 
-  <!-- 05 TENDERS -->
-  <article class="chapter flip" id="tenders">
+    <div class="ptabs-wrap" data-area="agentic">
+    <div class="ptablist" role="tablist" aria-label="Agentic AI projects">
+      <button class="ptab" role="tab" type="button" id="tab-tenders" aria-controls="tenders" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">TenderScreener</span></span><span class="pt-h">Hours of daily tender hunting, handed to an AI agent</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-tripmate" aria-controls="tripmate" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">TripMate</span><span class="pt-live">Live demo</span></span><span class="pt-h">An end-to-end AI travel agent that plans your next international trip</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-video" aria-controls="video" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Video pipeline</span></span><span class="pt-h">An AI video pipeline that researches, writes and produces complete videos, then waits for approval</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-uat" aria-controls="uat" aria-selected="false" tabindex="-1" style="--i:3"><span class="pt-top"><span class="pt-k">UAT tracker</span></span><span class="pt-h">Testing every user journey against the contract and tracking vendor progress</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-gre" aria-controls="gre" aria-selected="false" tabindex="-1" style="--i:4"><span class="pt-top"><span class="pt-k">GRE Practice Centre</span><span class="pt-live">Live demo</span></span><span class="pt-h">Free adaptive GRE practice tests that prepare students for the real exam</span></button>
+    </div>
+
+  <article class="chapter" id="tenders" style="--i:0" role="tabpanel" aria-labelledby="tab-tenders">
     <div class="ch-text rv">
-      <p class="ch-num">05</p>
-      <h4>How can a team stop missing tenders without reading every notice?</h4>
+      <h3>Hours of daily tender hunting, handed to an AI agent</h3>
       <p>Teams that bid for contracts lose hours scanning procurement portals, and most of what they read is irrelevant. I built <b>TenderScreener</b> for the company I interned with. It reads about 1,000 new notices a day, filters them with English and Bangla keywords down to about 40, has an AI model score each one from 0 to 10 against the company's services, and emails a short ranked digest.</p>
       <p>Staff control the keywords, services and recipients from a Google Sheet without touching code, and their "relevant / not relevant" verdicts feed back into the scoring. If an AI provider fails, it switches to the next one. If they all fail, the notices still go out unscored. Each portal is fetched separately, so one broken site doesn't stop the run, and 28 offline tests run against recorded portal responses before every scheduled run.</p>
       <p class="chips-k">What this shows</p>
@@ -263,11 +274,9 @@
     </div>
   </article>
 
-  <!-- 06 TRIPMATE -->
-  <article class="chapter" id="tripmate">
+  <article class="chapter" id="tripmate" style="--i:1" role="tabpanel" aria-labelledby="tab-tripmate" hidden>
     <div class="ch-text rv">
-      <p class="ch-num">06</p>
-      <h4>Can one AI agent plan a whole trip from live data without getting visa rules wrong?</h4>
+      <h3>An end-to-end AI travel agent that plans your next international trip</h3>
       <p>Tell <b>TripMate</b> where and when you want to go. It works out what it needs to know, calls live tools for weather, visa rules, flights, hotels and places, does the budget arithmetic in code, and writes a day-by-day plan from what came back. Flights and hotels come with live prices and a direct link to book each one on Skyscanner or Booking.com. It runs in a browser and on Telegram.</p>
       <p>Visa answers go through a three-layer check. We added it after an early version told a Bangladeshi traveler they could get a visa on arrival in Thailand, which was wrong.</p>
       <p>Built with Shahad Islam Mugdho and Prangon Sarwar.</p>
@@ -305,11 +314,9 @@
     </div>
   </article>
 
-  <!-- 07 VIDEO PIPELINE -->
-  <article class="chapter flip" id="video">
+  <article class="chapter" id="video" style="--i:2" role="tabpanel" aria-labelledby="tab-video" hidden>
     <div class="ch-text rv">
-      <p class="ch-num">07</p>
-      <h4>Can a pipeline turn a topic into a fact-checked, narrated video on its own?</h4>
+      <h3>An AI video pipeline that researches, writes and produces complete videos, then waits for approval</h3>
       <p>Give the pipeline a topic and it produces a finished package: a long-form video, several vertical reels, and the title, description and tags.</p>
       <p>It plans the research, reads the sources, and writes a script in which every claim has to quote its source word for word. The code rejects any quote it can't find in that source. It narrates the script and checks the audio against it word by word. For each line it picks a picture and scores how well it fits before using it. Then it adds captions and motion and renders in parallel cloud containers, for a few cents per video. If an AI or image provider fails, it falls back to the next one. I review and approve every video before it goes anywhere.</p>
       <p class="chips-k">What this shows</p>
@@ -339,11 +346,9 @@
     </div>
   </article>
 
-  <div class="minis">
-  <!-- 08 UAT TRACKER -->
-  <article class="mini rv" id="uat">
-    <p class="ch-num">08</p>
-    <h4>How do you test a new learning platform against everything it promised?</h4>
+  <article class="chapter wide" id="uat" style="--i:3" role="tabpanel" aria-labelledby="tab-uat" hidden>
+    <div class="ch-text rv">
+    <h3>Testing every user journey against the contract and tracking vendor progress</h3>
     <p>The company I interned with was taking delivery of a learning platform from outside vendors. I built a user acceptance testing tracker that turns the features required in the contract's terms of reference into connected user journeys for every role, from students and teachers to platform administrators. Testers follow a whole storyline step by step instead of ticking isolated features. Each step is marked Pass, Partly, Fail or Not built, and each feature carries a build status and a review. Staff sign in with their work email, vendors use personal access codes, and every change is logged.</p>
     <p class="chips-k">What this shows</p>
     <ul class="chips">
@@ -353,11 +358,12 @@
       <li>Internal tooling</li>
     </ul>
     <p class="tags">Google Apps Script · JavaScript · Google Sheets</p>
+    </div>
   </article>
-  <!-- 09 GRE -->
-  <article class="mini rv" id="gre">
-    <p class="ch-num">09</p>
-    <h4>Can a free app give students realistic GRE practice, adaptive section included?</h4>
+
+  <article class="chapter wide" id="gre" style="--i:4" role="tabpanel" aria-labelledby="tab-gre" hidden>
+    <div class="ch-text rv">
+    <h3>Free adaptive GRE practice tests that prepare students for the real exam</h3>
     <p>A free GRE practice app that follows the real test's format, including the adaptive second section. Prangon Sarwar and I designed it together. He built the first version, and I added tougher questions for stricter preparation, randomized tests, and accounts so each student practices under their own login.</p>
     <p class="chips-k">What this shows</p>
     <ul class="chips">
@@ -370,23 +376,32 @@
       <a class="link" href="https://prans-code.github.io/gre-practice-centre/" target="_blank" rel="noopener">Try it ↗</a>
       <a class="link" href="https://github.com/prans-code/gre-practice-centre" target="_blank" rel="noopener">Code ↗</a>
     </div>
+    </div>
   </article>
+    </div>
   </div>
-  </section>
 </section>
 
 <!-- ============ RESEARCH ============ -->
-<section id="research" class="band research">
+<section id="research" class="area band research" aria-labelledby="research-h">
   <div class="wrap">
-    <header class="sec-head rv">
+    <header class="area-head rv">
       <p class="kicker">Research</p>
-      <h2>Research on banking, trade policy and AI at work</h2>
+      <h2 id="research-h">Research on bad loans, trade risk and AI at work in Bangladesh</h2>
+      <p class="area-sub">Mixed-methods research on banking, credit risk, trade finance, trade policy and AI at work, from surveys and interviews to statistical analysis.</p>
     </header>
 
-    <article class="paper">
+    <div class="ptabs-wrap" data-area="research">
+    <div class="ptablist" role="tablist" aria-label="Research projects">
+      <button class="ptab" role="tab" type="button" id="tab-research-a" aria-controls="research-a" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">AI competency framework</span></span><span class="pt-h">AI is in every office now. What does using it well look like?</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-research-b" aria-controls="research-b" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">Loan default policy</span></span><span class="pt-h">How Bangladesh Bank went from years of leniency to a hard line on loan defaulters</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-research-c" aria-controls="research-c" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Research assistant papers</span></span><span class="pt-h">The risks facing Bangladesh's banks and garment exporters, in four journal papers</span></button>
+    </div>
+
+    <article class="paper" id="research-a" style="--i:0" role="tabpanel" aria-labelledby="tab-research-a">
       <div class="paper-text rv">
         <p class="paper-meta">Workplace AI competency framework · Internship report · IBA, University of Dhaka · November 2026</p>
-        <h3>What does it mean to be good at using AI at work?</h3>
+        <h3>AI is in every office now. What does using it well look like?</h3>
         <p>In 2026, Bangladesh Bank and the Cabinet Division both told their staff how not to use AI. No standard says what using it well looks like for people in office jobs. My internship report proposes one: a framework of 28 competencies in 8 domains at 4 proficiency levels, for professionals who use AI but don't build it.</p>
         <p>I drafted it from 10 international frameworks, tested it against Bangladeshi standards, laws, policies and 18 AI course outlines, and revised it with a survey of 44 professionals and two interviews with a senior programs executive at the host company.</p>
         <ul class="chips"><li>Framework design</li><li>Policy analysis</li><li>Survey research</li><li>Expert interviews</li></ul>
@@ -415,10 +430,10 @@
       </div>
     </article>
 
-    <article class="paper">
+    <article class="paper" id="research-b" style="--i:1" role="tabpanel" aria-labelledby="tab-research-b" hidden>
       <div class="paper-text rv">
         <p class="paper-meta">Co-authored · Pending submission</p>
-        <h3>How did Bangladesh Bank's language about bad loans change, and why does it matter?</h3>
+        <h3>How Bangladesh Bank went from years of leniency to a hard line on loan defaulters</h3>
         <p>"The Willful Defaulter Paradox: A Regulatory Discourse Analysis." We read a decade of Bangladesh Bank circulars and the Bank Company (Amendment) Act 2023 to trace how the regulator talks about loan default, from a technical matter, through years of forbearance, to a moral question about the borrower's intent.</p>
         <ul class="chips"><li>Regulatory analysis</li><li>Discourse analysis</li><li>Banking policy</li></ul>
       </div>
@@ -433,10 +448,10 @@
       </div>
     </article>
 
-    <article class="paper">
+    <article class="paper" id="research-c" style="--i:2" role="tabpanel" aria-labelledby="tab-research-c" hidden>
       <div class="paper-text rv">
         <p class="paper-meta">Research assistant · Freelance financial and economic research · Dec 2024 to Aug 2026</p>
-        <h3>What drives bad loans, trade-finance failures and the trade risks Bangladesh faces?</h3>
+        <h3>The risks facing Bangladesh's banks and garment exporters, in four journal papers</h3>
         <p>Four papers on banking governance, credit risk, trade finance and Bangladesh's trade policy after LDC graduation, including its ready-made garment exports. They are accepted or under review at peer-reviewed journals.</p>
         <p>The work combined desk analysis of bank asset-quality data, regulatory reports and macroeconomic data with primary research: structured surveys and interviews with bankers, traders and other practitioners. The analysis ranged from correlation and regression to a quasi difference-in-differences comparison, thematic analysis, cross-country comparison and scenario projections.</p>
         <ul class="chips"><li>Credit risk</li><li>Banking governance</li><li>Trade finance</li><li>Trade policy</li><li>Mixed-methods research</li></ul>
@@ -449,6 +464,7 @@
         </div>
       </div>
     </article>
+    </div>
   </div>
 </section>
 

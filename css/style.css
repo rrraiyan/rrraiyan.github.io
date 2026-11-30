@@ -169,18 +169,14 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 .band .sub{color:inherit;opacity:.85}
 
 /* ---------- Chapters ---------- */
-.chapter{scroll-margin-top:calc(var(--navh,64px) + 8px);display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
-.chapter.flip{grid-template-columns:7fr 5fr}
-.chapter.flip .ch-text{order:2}
-.ch-num{font:300 64px/1 var(--f-display);color:var(--sec);margin-bottom:14px;font-variation-settings:"opsz" 144}
-.ch-text h4{font-size:clamp(26px,2.8vw,36px);margin-bottom:20px}
+.chapter{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;padding:8px 0 0}
+.ch-text h3{font-size:clamp(24px,2.5vw,32px);line-height:1.12;margin-bottom:20px}
 .ch-text p{color:var(--ink-2)}
 .ch-text p b{color:var(--ink)}
 .tags{font:13px/1.5 var(--f-mono);color:var(--muted)!important;margin-top:20px}
 .lesson{border-left:3px solid var(--sec);padding-left:14px}
-@media (max-width:900px){.chapter,.chapter.flip{grid-template-columns:1fr;gap:28px}.chapter.flip .ch-text{order:0}}
-/* chart column sits level with the card number; on wide screens it stays beside the copy while it scrolls */
-.chapter:not(.wide){align-items:start}
+@media (max-width:900px){.chapter{grid-template-columns:1fr;gap:28px}}
+/* chart column sits level with the top of the copy; on wide screens it stays beside the copy while it scrolls */
 @media (min-width:1100px){.chapter:not(.wide) .ch-fig{position:sticky;top:calc(var(--navh,64px) + 24px);align-self:start}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;
@@ -301,20 +297,8 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
   .step-detail{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
-/* ---------- Mini ---------- */
-.minis{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
-@media (min-width:1100px){.minis{grid-template-columns:1fr 1fr;gap:0 56px}}
-.mini{display:flex;flex-direction:column;align-items:flex-start;padding:44px 0;border-bottom:1px solid var(--line)}
-.mini .ch-num{font-size:44px;margin:0 0 14px}
-.mini h4{font-size:clamp(24px,2.4vw,28px);margin-bottom:14px}
-.mini p{color:var(--ink-2);max-width:44em}
-.mini .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sec);margin:6px 0 10px}
-.mini .chips{margin:0}
-.mini-links{display:flex;gap:20px;align-items:flex-start;margin-top:4px}
-.mini-links .link{margin-right:0}
-
 /* ---------- Research ---------- */
-.research{margin-top:120px;padding:110px 0 100px}
+.research{margin-top:0}
 .phases{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:26px;margin-bottom:28px}
 .phase-line{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.15);border-radius:2px}
 .phase-line i{display:block;height:100%;width:33.3%;background:var(--acc);border-radius:2px;transition:width .6s var(--ease)}
@@ -472,10 +456,9 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .plan.on{opacity:1;transform:none}
 
 /* ---------- Research papers ---------- */
-.paper{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;padding:48px 0;border-top:1px solid rgba(255,255,255,.16)}
-.paper:first-of-type{border-top:0;padding-top:8px}
+.paper{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;padding:8px 0 0}
 .paper-meta{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
-.paper h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:18px;color:var(--main-ink)}
+.paper h3{font-size:clamp(24px,2.5vw,32px);line-height:1.12;margin-bottom:18px;color:var(--main-ink)}
 .paper-text p:not(.paper-meta){opacity:.92}
 .paper .phases{margin-bottom:20px}
 .paper .phase-text{font-size:17px;min-height:7em}
@@ -512,12 +495,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 @media (max-width:600px){.domains{grid-template-columns:1fr}.levels{grid-template-columns:1fr 1fr}}
 @media (pointer:coarse){.chip,.domains button{min-height:44px}}
 
-/* ---------- Work groups ---------- */
-.group{scroll-margin-top:72px}
-.group + .group{margin-top:104px}
-.group-head{padding-top:8px}
-.group-head .kicker{margin-bottom:12px}
-.gq{font-size:clamp(28px,3.6vw,46px);font-weight:400;max-width:20em}
+/* ---------- Work areas ---------- */
 .chapter.wide{display:block}
 .chapter.wide .ch-text{max-width:760px}
 .ch-text .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sec);margin:26px 0 10px}
@@ -604,3 +582,56 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
   .mx thead th{text-align:center}
 }
 @media (max-width:420px){.phases{grid-template-columns:minmax(0,1fr);gap:8px}.phases button span{min-height:0}}
+
+/* ---------- Areas and project tabs ---------- */
+[hidden]{display:none!important}
+.area{border-top:1px solid var(--line);padding:112px 0 120px;transition:background .4s}
+.area-ground{background:var(--ground)}
+.area-tint{background:var(--sec-tint)}
+.area.band{border-top:0}
+.area-head{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 56px;margin-bottom:56px}
+.area-head .kicker{margin:0}
+.area-head h2{font:400 clamp(34px,4.6vw,62px)/1.04 var(--f-display);letter-spacing:-.025em;max-width:17em}
+.area-sub{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0}
+.band .area-sub{color:inherit;opacity:.9}
+@media (min-width:1000px){
+  .area-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+  .area-head .kicker{grid-column:1/-1}
+}
+@media (max-width:600px){.area{padding:80px 0 88px}.area-head{margin-bottom:36px}.area-sub{font-size:17px}}
+.area-tint .chips li{background:var(--ground)}
+.proj-k{font:500 12px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sec);margin:0 0 14px}
+#valuation{border-top:1px solid var(--line);padding-top:40px}
+#valuation .ch-text h3{font-size:clamp(26px,3vw,38px);max-width:20em}
+
+/* tab row: a map of the area; the open project is the one with the marigold rule */
+.ptablist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ptab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:44px;padding:18px 20px 22px;text-align:left;
+  background:transparent;color:var(--ink-2);font:inherit;border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.ptab:hover{background:var(--card);border-top-color:var(--sec);color:var(--ink)}
+.ptab[aria-selected="true"]{background:var(--card);border-top-color:var(--acc);color:var(--ink);box-shadow:0 14px 28px -22px rgba(20,32,27,.5)}
+.pt-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pt-k{font:500 12px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sec)}
+.pt-live{display:inline-block;font:600 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:4px;background:var(--acc);color:var(--on-acc)}
+.pt-h{font:400 clamp(17px,1.5vw,19px)/1.3 var(--f-display);letter-spacing:-.01em}
+.ptab[aria-selected="true"] .pt-h{font-weight:600}
+.band .ptab{color:var(--main-ink);border-color:rgba(255,255,255,.24);border-top-color:rgba(255,255,255,.24)}
+.band .ptab:hover{background:rgba(255,255,255,.08);border-top-color:var(--main-ink)}
+.band .ptab[aria-selected="true"]{background:rgba(255,255,255,.13);border-top-color:var(--acc);box-shadow:none}
+.band .pt-k{color:var(--acc)}
+.ptabs-wrap .chapter,.ptabs-wrap .paper{padding-top:48px}
+@media (max-width:1099px){.ptab{padding:16px 16px 20px}}
+
+/* under 700px each tab is an accordion header with its panel directly beneath */
+@media (max-width:699px){
+  .ptabs-wrap{display:flex;flex-direction:column}
+  .ptablist{display:contents}
+  .ptab{order:calc(var(--i) * 2);margin-top:10px;padding-right:48px}
+  .ptabs-wrap > [role="tabpanel"]{order:calc(var(--i) * 2 + 1)}
+  .ptab::after{content:"";position:absolute;right:20px;top:26px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+  .ptab[aria-selected="true"]::after{transform:rotate(-135deg);top:30px}
+  .ptabs-wrap .chapter,.ptabs-wrap .paper{padding-top:28px;padding-bottom:12px}
+}
+/* the open tab already shows the headline, so the panel's own heading is kept for screen readers only */
+.ptabs-wrap [role="tabpanel"] h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
