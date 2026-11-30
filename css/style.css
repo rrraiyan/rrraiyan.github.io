@@ -166,6 +166,9 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 .tags{font:13px/1.5 var(--f-mono);color:var(--muted)!important;margin-top:20px}
 .lesson{border-left:3px solid var(--sec);padding-left:14px}
 @media (max-width:900px){.chapter,.chapter.flip{grid-template-columns:1fr;gap:28px}.chapter.flip .ch-text{order:0}}
+/* chart column sits level with the card number; on wide screens it stays beside the copy while it scrolls */
+.chapter:not(.wide){align-items:start}
+@media (min-width:1100px){.chapter:not(.wide) .ch-fig{position:sticky;top:calc(var(--navh,64px) + 24px);align-self:start}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;
   box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(20,32,27,.35);transition:background .4s}
@@ -187,16 +190,16 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 /* slider */
 .slider{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
 .slider input{width:100%;margin:8px 0 4px;accent-color:var(--acc);height:28px;cursor:pointer}
-.ticks{display:flex;justify-content:space-between;font:12px var(--f-mono)}
+.ticks{display:flex;justify-content:space-between;font:12.5px var(--f-mono)}
 
 /* SVG chart parts */
 svg.c{display:block;width:100%;height:100%;overflow:visible}
 .c .grid line{stroke:var(--grid);stroke-width:1}
-.c .ax text,.c text.ax{font:500 12px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted)}
+.c .ax text,.c text.ax{font:500 12.5px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted)}
 .c .lbl{font:600 12.5px var(--f-body);fill:var(--ink)}
 .c .lbl.m{fill:var(--ink-2);font-weight:500}
 .c .lbl.big{font-size:16px;font-weight:700}
-.c .lbl.dl{font-size:12px}
+.c .lbl.dl{font-size:12.5px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ground);font:12.5px/1.35 var(--f-body);
   padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s;z-index:3}
 .tip b{font-family:var(--f-mono);font-weight:500}
