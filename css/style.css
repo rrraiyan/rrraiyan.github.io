@@ -91,6 +91,7 @@ b{font-weight:600}
 .btn.ghost:hover{background:var(--ink);color:var(--ground)}
 .btn.sm{padding:9px 16px;font-size:14px}
 .btn[disabled]{opacity:.5;pointer-events:none}
+.btn[aria-disabled=true]{opacity:.5}
 .link{display:inline-block;margin:6px 18px 0 0;font-weight:600;color:var(--acc-ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
 .link:hover{color:var(--ink)}
 
@@ -208,15 +209,14 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:230px;margin-bottom:14px}
 .stage{border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;color:var(--muted);transition:border-color .3s,background .3s}
 .stage b{font:600 14px var(--f-body);color:var(--ink)}
-.stage.on{border-color:var(--acc);border-style:solid;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.stage.on{border-color:var(--c-main);border-style:solid;background:var(--main-tint)}
+.stage[data-s="3"].on{border-color:var(--c-acc);border-width:2px;padding:9px}
+.stage[data-s="3"].on b{color:var(--ink)}
 .dots{position:absolute;inset:0;pointer-events:none}
 .dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--ink-2);left:0;top:0}
-.dots i.keep{background:var(--c-acc);width:10px;height:10px;box-shadow:0 0 0 2px var(--card)}
+.dots i.keep{background:var(--c-acc);width:9px;height:9px}
 .pipe-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .pipe-foot .fine{margin:0}
-.facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
-.facts li{padding:10px 0 0;font-size:14.5px;color:var(--ink-2)}
-.facts b{color:var(--ink)}
 @media (max-width:600px){.pipe{height:200px}.stage span{display:none}}
 
 /* ---------- Visa ---------- */
@@ -246,35 +246,54 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .lesson{margin-top:18px}
 @media (max-width:600px){#avChart{height:300px}}
 
-/* ---------- YouTube steps ---------- */
-.steps{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;position:relative}
-.steps::before{content:"";position:absolute;top:21px;left:7%;right:7%;height:2px;background:var(--line)}
-.steps::after{content:"";position:absolute;top:21px;left:7%;height:2px;width:var(--prog,0%);background:var(--c-acc);transition:width .5s var(--ease)}
-.steps li{text-align:center;position:relative;z-index:1}
-.steps button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;
-  font:600 0/0 var(--f-body);color:var(--ink);transition:all .3s var(--ease);position:relative}
-.steps button::before{content:attr(data-n);font:500 13px/1 var(--f-mono)}
-.steps button b{position:absolute;top:52px;left:50%;transform:translateX(-50%);font:600 12.5px/1.2 var(--f-body);white-space:nowrap;color:var(--ink-2)}
-.steps p{display:none}
-.steps li.done button{border-color:var(--c-acc);background:var(--c-acc);color:#fff}
-.steps li.cur button{transform:scale(1.15);box-shadow:0 0 0 5px color-mix(in srgb,var(--c-acc) 22%,transparent)}
-.steps li.human button{border-color:var(--c-main)}
-.steps li.human.done button{background:var(--c-main);border-color:var(--c-main)}
-.step-detail{margin:52px 0 0;min-height:52px;padding:14px 16px;border-radius:10px;background:var(--main-tint);font-size:15px}
-.step-detail b{font-family:var(--f-display);font-size:18px;font-weight:500;margin-right:6px}
+/* ---------- Video pipeline stepper ---------- */
+/* eight steps left to right; under 500px of card width they stack top to bottom with their detail text */
 .yt-card{container-type:inline-size}
-@container (max-width:560px){.steps button b{opacity:0;transition:opacity .25s}.steps li.cur button b{opacity:1}}
-@media (max-width:600px){.steps button{width:34px;height:34px}.steps::before,.steps::after{top:16px}.steps button b{font-size:11.5px;top:42px}}
+.steps{list-style:none;margin:0;padding:0 0 34px;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.steps li{text-align:center;position:relative}
+.steps li::before{content:"";position:absolute;top:21px;left:calc(50% + 26px);width:calc(100% - 52px);height:2px;background:var(--c-ref);opacity:.55}
+.steps li:last-child::before{display:none}
+.steps li.done::before{background:var(--c-main);opacity:1}
+.steps li:nth-last-child(2)::before{height:0;background:none;border-top:2px dashed var(--sec);opacity:1}
+.steps button{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:2px solid var(--c-ref);background:var(--card);cursor:pointer;
+  font:600 0/0 var(--f-body);color:var(--ink);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.steps button::before{content:attr(data-n);font:500 14px/1 var(--f-mono)}
+.steps button b{position:absolute;top:52px;left:50%;transform:translateX(-50%);font:500 12.5px/1.2 var(--f-body);white-space:nowrap;color:var(--ink-2)}
+.steps p{display:none}
+.steps li.done button,.steps li.cur button{background:var(--main);border-color:var(--c-main);color:var(--main-ink)}
+.steps li.cur button{transform:scale(1.1);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c-main)}
+.steps li.cur button b{color:var(--ink);font-weight:700}
+.steps li.human button{border-radius:12px;border-color:var(--sec)}
+.steps li.human.done button,.steps li.human.cur button{background:var(--sec);border-color:var(--sec);color:var(--ground)}
+.steps li.human.cur button{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--sec)}
+.steps li.human button b{color:var(--ink);font-weight:700}
+.steps button:focus-visible{border-radius:50%;outline-offset:4px}
+.steps li.human button:focus-visible{border-radius:12px}
+.step-detail{margin:6px 0 0;min-height:72px;padding:14px 16px;border-radius:10px;background:var(--main-tint);font-size:15px}
+.step-detail b{font-family:var(--f-display);font-size:18px;font-weight:500;margin-right:6px}
+@container (max-width:499px){
+  .steps{grid-template-columns:1fr;padding-bottom:0}
+  .steps li{text-align:left;padding:0 0 18px 60px;min-height:44px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{top:48px;left:21px;width:2px;height:auto;bottom:4px}
+  .steps li:nth-last-child(2)::before{height:auto;width:0;border-top:0;border-left:2px dashed var(--sec)}
+  .steps button{position:absolute;left:0;top:0}
+  .steps button b{position:absolute;left:60px;top:2px;transform:none;font-size:15px;color:var(--ink)}
+  .steps p{display:block;margin:0;padding-top:24px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+  .step-detail{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 
 /* ---------- Mini ---------- */
-.mini{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start;padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mini + .mini{border-top:0}
-.mini .ch-num{font-size:44px;margin:0}
-.mini h3{font-size:26px;margin-bottom:10px}
+.minis{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media (min-width:1100px){.minis{grid-template-columns:1fr 1fr;gap:0 56px}}
+.mini{display:flex;flex-direction:column;align-items:flex-start;padding:44px 0;border-bottom:1px solid var(--line)}
+.mini .ch-num{font-size:44px;margin:0 0 14px}
+.mini h3{font-size:clamp(24px,2.4vw,28px);margin-bottom:14px}
 .mini p{color:var(--ink-2);max-width:44em}
-@media (max-width:700px){.mini{grid-template-columns:1fr;gap:10px}}
-.mini-links{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-@media (max-width:700px){.mini-links{flex-direction:row;gap:20px}}
+.mini .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sec);margin:6px 0 10px}
+.mini .chips{margin:0}
+.mini-links{display:flex;gap:20px;align-items:flex-start;margin-top:4px}
+.mini-links .link{margin-right:0}
 
 /* ---------- Research ---------- */
 .research{margin-top:120px;padding:110px 0 100px}
@@ -371,9 +390,6 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
   .btn.sm{min-height:44px}
   .theme{width:44px;height:44px}
   .slider input{height:44px}
-  .steps button{width:44px;height:44px}
-  .steps::before,.steps::after{top:21px}
-  .steps button b{top:52px}
 }
 
 /* ---------- TripMate agent ---------- */
@@ -445,6 +461,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .ch-text .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sec);margin:26px 0 10px}
 .chapter.wide .chips{margin:0}
 .ch-text .fine{color:var(--muted);margin:10px 0 0}
+.ch-text .fine.foot{margin-top:6px}
 
 /* ---------- Model map ---------- */
 .map-card{margin-top:40px}

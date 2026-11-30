@@ -246,13 +246,20 @@
       <h3 class="gq">What can software do so people don't have to?</h3>
     </header>
 
-  <!-- 04 TENDERS -->
+  <!-- 05 TENDERS -->
   <article class="chapter flip" id="tenders">
     <div class="ch-text rv">
-      <p class="ch-num">04</p>
-      <h3>An agent that reads tender portals so people don't have to.</h3>
-      <p>Teams that bid for contracts lose hours scanning procurement portals, and most of what they read is irrelevant. I built <b>TenderScreener</b> for BuildNation. It reads about 1,000 new notices a day, keeps about 40, has an AI model score each against the company's services, and emails a short ranked digest.</p>
-      <p>Staff control the keywords, services and recipients from a Google Sheet without touching code. Their "relevant / not relevant" verdicts feed back into the scoring.</p>
+      <p class="ch-num">05</p>
+      <h3>How can a team stop missing tenders without reading every notice?</h3>
+      <p>Teams that bid for contracts lose hours scanning procurement portals, and most of what they read is irrelevant. I built <b>TenderScreener</b> for the company I interned with. It reads about 1,000 new notices a day, filters them with English and Bangla keywords down to about 40, has an AI model score each one from 0 to 10 against the company's services, and emails a short ranked digest.</p>
+      <p>Staff control the keywords, services and recipients from a Google Sheet without touching code, and their "relevant / not relevant" verdicts feed back into the scoring. If an AI provider fails, it switches to the next one. If they all fail, the notices still go out unscored. Each portal is fetched separately, so one broken site doesn't stop the run, and 28 offline tests run against recorded portal responses before every scheduled run.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>AI agent design</li>
+        <li>Process automation</li>
+        <li>Failure handling</li>
+        <li>Tools non-technical staff can run</li>
+      </ul>
       <p class="tags">Python · LLM APIs · Web scraping · GitHub Actions</p>
       <a class="link" href="https://github.com/rrraiyan/TenderScreener" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
@@ -269,24 +276,26 @@
           <button class="btn primary sm" id="pipeRun" type="button">Run today's screen</button>
           <p class="fine" id="pipeNote" aria-live="polite">Each dot is about 10 notices.</p>
         </div>
-        <ul class="facts">
-          <li>If an AI provider fails, it switches to the next one. If they all fail, the notices still go out, unscored.</li>
-          <li>Each portal is fetched separately, so one broken site doesn't stop the run, and every email reports which portals worked.</li>
-          <li>28 offline tests run against recorded portal responses before each scheduled run.</li>
-        </ul>
       </div>
     </div>
   </article>
 
-  <!-- 05 TRIPMATE -->
+  <!-- 06 TRIPMATE -->
   <article class="chapter" id="tripmate">
     <div class="ch-text rv">
-      <p class="ch-num">05</p>
-      <h3>An AI travel agent that plans the whole trip.</h3>
-      <p>Tell <b>TripMate</b> where and when you want to go. It works out what it needs to know, calls live data tools for weather, visa rules, flights, hotels and places, does the budget arithmetic in code, and writes a day-by-day plan from what came back.</p>
-      <p>For flights and hotels it pulls live prices and gives you a direct link to each one on Skyscanner or Booking.com, ready to book. It also recommends restaurants and sights with real addresses. You can use it in a browser or on Telegram.</p>
-      <p>Visa answers go through a three-layer check. We added it after an early version told a Bangladeshi traveller they could get a visa on arrival in Thailand, which was wrong.</p>
-      <p class="tags">Node.js · LangChain · React · Built with two classmates</p>
+      <p class="ch-num">06</p>
+      <h3>Can one AI agent plan a whole trip from live data without getting visa rules wrong?</h3>
+      <p>Tell <b>TripMate</b> where and when you want to go. It works out what it needs to know, calls live tools for weather, visa rules, flights, hotels and places, does the budget arithmetic in code, and writes a day-by-day plan from what came back. Flights and hotels come with live prices and a direct link to book each one on Skyscanner or Booking.com. It runs in a browser and on Telegram.</p>
+      <p>Visa answers go through a three-layer check. We added it after an early version told a Bangladeshi traveler they could get a visa on arrival in Thailand, which was wrong.</p>
+      <p>Built with Shahad Islam Mugdho and Prangon Sarwar.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>Agentic AI</li>
+        <li>Tool calling</li>
+        <li>Guarding against hallucination</li>
+        <li>Team delivery</li>
+      </ul>
+      <p class="tags">Node.js · LangChain · React</p>
       <a class="link" href="https://tripmate-agent.onrender.com/" target="_blank" rel="noopener">Try the live agent ↗</a>
       <a class="link" href="https://github.com/rrraiyan/tripmate-agent" target="_blank" rel="noopener">Code ↗</a>
     </div>
@@ -294,72 +303,92 @@
       <div class="card agent">
         <div class="ask"><small>Sample request</small>Plan 4 days in Bangkok for two of us, flying from Dhaka on 10 August. Budget is about $1,200.</div>
         <div class="agent-bar">
-          <button class="btn primary sm" id="agentRun" type="button">▶ Watch it plan</button>
+          <button class="btn primary sm" id="agentRun" type="button">Watch it plan</button>
           <p class="fine" id="agentNote" aria-live="polite">The agent picks the tools it needs.</p>
         </div>
         <ol class="tools" id="agentTools">
-          <li><span class="st"></span><div><code>check_visa_requirements</code><p>Visa rules for a Bangladeshi passport, through the three-layer check</p></div></li>
-          <li><span class="st"></span><div><code>get_weather_forecast</code><p>Forecast for the travel dates, which sets the packing list</p></div></li>
-          <li><span class="st"></span><div><code>find_flights</code><p>Live fares from Dhaka, each with a Skyscanner link</p></div></li>
-          <li><span class="st"></span><div><code>find_hotels</code><p>Live room prices for the dates, each with a Booking.com link</p></div></li>
-          <li><span class="st"></span><div><code>find_places</code><p>Real restaurants and sights with addresses, from OpenStreetMap</p></div></li>
-          <li><span class="st"></span><div><code>search_travel_info</code><p>Web search for what's worth seeing and eating</p></div></li>
-          <li><span class="st"></span><div><code>calculate_trip_budget</code><p>Adds up the costs in code, so the totals are right</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>check_visa_requirements</code><p>Visa rules for a Bangladeshi passport, through the three-layer check</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>get_weather_forecast</code><p>Forecast for the travel dates, which sets the packing list</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>find_flights</code><p>Live fares from Dhaka, each with a Skyscanner link</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>find_hotels</code><p>Live room prices for the dates, each with a Booking.com link</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>find_places</code><p>Real restaurants and sights with addresses, from OpenStreetMap</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>search_travel_info</code><p>Web search for what's worth seeing and eating</p></div></li>
+          <li class="on done"><span class="st"></span><div><code>calculate_trip_budget</code><p>Adds up the costs in code, so the totals are right</p></div></li>
         </ol>
-        <div class="plan" id="agentPlan" aria-live="polite">
+        <div class="plan on" id="agentPlan" aria-live="polite">
           <b>The reply:</b> a day-by-day plan, a budget breakdown, a packing list and booking links, all built from what the tools returned.
         </div>
       </div>
     </div>
   </article>
 
-  <!-- 07 YOUTUBE -->
-  <article class="chapter" id="yt">
+  <!-- 07 VIDEO PIPELINE -->
+  <article class="chapter flip" id="video">
     <div class="ch-text rv">
       <p class="ch-num">07</p>
-      <h3>A YouTube studio I run from one dashboard.</h3>
-      <p><b>YouTube Autopilot</b> finds trending topics that fit the channel, researches them, writes and fact-checks a script, narrates it, adds footage and captions, and packages one long video with 2 or 3 Shorts. Every claim in the script must quote a source, and the code rejects any quote it can't find in that source.</p>
-      <p>From the dashboard I approve topics and videos, edit titles and tags, and handle comments. It reads new comments, drafts replies and posts the ones I approve, or posts simple ones by itself within a daily limit when I switch that on. It learns from what I approve and reject. Uploading the video stays my job.</p>
-      <p class="tags">Python · Generative AI · FFmpeg · YouTube API · Cloudflare Workers</p>
+      <h3>Can a pipeline turn a topic into a fact-checked, narrated video on its own?</h3>
+      <p>Give the pipeline a topic and it produces a finished package: a long-form video, several vertical reels, and the title, description and tags.</p>
+      <p>It plans the research, reads the sources, and writes a script in which every claim has to quote its source word for word. The code rejects any quote it can't find in that source. It narrates the script and checks the audio against it word by word. For each line it picks a picture and scores how well it fits before using it. Then it adds captions and motion and renders in parallel cloud containers, for a few cents per video. If an AI or image provider fails, it falls back to the next one. I review and approve every video before it goes anywhere.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>Multi-step AI orchestration</li>
+        <li>Automated fact-checking</li>
+        <li>Media processing</li>
+        <li>Cost-aware cloud engineering</li>
+      </ul>
+      <p class="tags">Python · LLM APIs · Speech recognition · Computer vision · FFmpeg · Cloud compute</p>
+      <p class="fine foot">Code is private.</p>
     </div>
     <div class="ch-fig rv">
       <div class="card yt-card">
-        <ol class="steps" id="ytSteps">
-          <li><button type="button"><b>Trend</b></button><p>Spots a topic that's rising.</p></li>
-          <li><button type="button"><b>Research</b></button><p>Reads source pages on it.</p></li>
-          <li><button type="button"><b>Script</b></button><p>Writes the script, following a playbook for the niche.</p></li>
-          <li><button type="button"><b>Fact-check</b></button><p>Checks the script's claims against the sources.</p></li>
-          <li><button type="button"><b>Voice</b></button><p>Narrates it with a speech voice.</p></li>
-          <li><button type="button"><b>Edit</b></button><p>Adds stock footage and captions with FFmpeg; cuts 2 or 3 Shorts.</p></li>
-          <li class="human"><button type="button"><b>Me</b></button><p>I watch it, approve it, and upload it myself.</p></li>
+        <ol class="steps" id="vidSteps" aria-label="The eight steps, from topic to approved video">
+          <li><button type="button"><b>Plan</b></button><p>Breaks the topic into research questions.</p></li>
+          <li><button type="button"><b>Research</b></button><p>Reads source articles and keeps the relevant passages.</p></li>
+          <li><button type="button"><b>Script</b></button><p>Writes the script with a source quote behind every claim.</p></li>
+          <li><button type="button"><b>Verify</b></button><p>Rejects any quote that isn't in its source.</p></li>
+          <li><button type="button"><b>Voice</b></button><p>Narrates the script and checks the audio against it word by word.</p></li>
+          <li><button type="button"><b>Pictures</b></button><p>Finds a picture for each line and scores how well it fits.</p></li>
+          <li><button type="button"><b>Render</b></button><p>Adds captions and motion, then renders the video and reels in the cloud.</p></li>
+          <li class="human"><button type="button"><b>Review</b></button><p>I watch it and approve it.</p></li>
         </ol>
-        <p class="step-detail" id="ytDetail" aria-live="polite"></p>
+        <p class="step-detail" id="vidDetail"></p>
       </div>
     </div>
   </article>
 
-  <!-- 08 GRE -->
-  <article class="mini rv" id="gre">
+  <div class="minis">
+  <!-- 08 UAT TRACKER -->
+  <article class="mini rv" id="uat">
     <p class="ch-num">08</p>
-    <div>
-      <h3>GRE Practice Centre</h3>
-      <p>A free GRE practice app I co-designed with a teammate. It follows the real test's format, including the adaptive second section. He built the first version; I added tougher questions for stricter preparation, randomized tests, and an account system so each person practises under their own account.</p>
-      <p class="tags">JavaScript · Python · Supabase · Automated testing</p>
-    </div>
+    <h3>How do you test a new learning platform against everything it promised?</h3>
+    <p>The company I interned with was taking delivery of a learning platform from outside vendors. I built a user acceptance testing tracker that turns the features required in the contract's terms of reference into connected user journeys for every role, from students and teachers to platform administrators. Testers follow a whole storyline step by step instead of ticking isolated features. Each step is marked Pass, Partly, Fail or Not built, and each feature carries a build status and a review. Staff sign in with their work email, vendors use personal access codes, and every change is logged.</p>
+    <p class="chips-k">What this shows</p>
+    <ul class="chips">
+      <li>User acceptance testing</li>
+      <li>Requirements mapping</li>
+      <li>Vendor management</li>
+      <li>Internal tooling</li>
+    </ul>
+    <p class="tags">Google Apps Script · JavaScript · Google Sheets</p>
+  </article>
+  <!-- 09 GRE -->
+  <article class="mini rv" id="gre">
+    <p class="ch-num">09</p>
+    <h3>Can a free app give students realistic GRE practice, adaptive section included?</h3>
+    <p>A free GRE practice app that follows the real test's format, including the adaptive second section. Prangon Sarwar and I designed it together. He built the first version, and I added tougher questions for stricter preparation, randomized tests, and accounts so each student practices under their own login.</p>
+    <p class="chips-k">What this shows</p>
+    <ul class="chips">
+      <li>Product design</li>
+      <li>Full-stack development</li>
+      <li>Team delivery</li>
+    </ul>
+    <p class="tags">JavaScript · Python · Supabase · Automated testing</p>
     <div class="mini-links">
       <a class="link" href="https://prans-code.github.io/gre-practice-centre/" target="_blank" rel="noopener">Try it ↗</a>
       <a class="link" href="https://github.com/prans-code/gre-practice-centre" target="_blank" rel="noopener">Code ↗</a>
     </div>
   </article>
-  <!-- 09 UAT TRACKER -->
-  <article class="mini rv" id="uat">
-    <p class="ch-num">09</p>
-    <div>
-      <h3>LMS Journey &amp; Feature Tracker</h3>
-      <p>A testing tracker I built for BuildNation's new learning platform, as a web app on Google Sheets and Apps Script. It walks through seven user journeys, from student to super admin, one step at a time. Testers mark each step Pass, Partly, Fail or Not built, and each feature gets a build status and a review. Staff are recognised by their work email, outside vendors use personal access codes, and every change is logged.</p>
-      <p class="tags">Google Apps Script · JavaScript · Google Sheets · User acceptance testing</p>
-    </div>
-  </article>
+  </div>
   </section>
 </section>
 

@@ -473,13 +473,20 @@ function growAv() {
 }
 
 /* ================= Tender pipeline ================= */
+// Rests on its end state (about 40 notices left in Digest). The button replays the run.
 const pipe = $('#pipe'), dotsBox = $('#pipeDots'), stages = $$('#pipe .stage'), pipeBtn = $('#pipeRun'), pipeNote = $('#pipeNote');
+const PIPE_NOTE = pipeNote.textContent, KEPT = 40, FETCHED = 100;
 let piping = false;
 function sbox(i) {
   const r = stages[i].getBoundingClientRect(), p = pipe.getBoundingClientRect();
   return { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height };
 }
 const rndIn = b => [b.x + 10 + Math.random() * (b.w - 26), b.y + 10 + Math.random() * (b.h * .58 - 10)];
+// j-th of KEPT dots laid out in a tidy grid inside a stage
+function gridAt(b, j) {
+  const pitch = b.w < 90 ? 12 : 14, cols = Math.max(3, Math.floor((b.w - 14) / pitch));
+  return [b.x + (b.w - cols * pitch + (pitch - 9)) / 2 + (j % cols) * pitch, b.y + 12 + Math.floor(j / cols) * pitch];
+}
 function mv(d, x, y, o = {}) {
   const to = `translate(${x}px,${y}px) scale(${o.s ?? 1})`;
   const a = d.animate([{ transform: d.style.transform, opacity: d.style.opacity || 1 }, { transform: to, opacity: o.o ?? 1 }],
@@ -487,12 +494,23 @@ function mv(d, x, y, o = {}) {
   d.style.transform = to; d.style.opacity = o.o ?? 1; d._x = x; d._y = y;
   return a.finished;
 }
+function pipeEndState() {
+  dotsBox.innerHTML = '';
+  stages.forEach((s, i) => s.classList.toggle('on', i === 3));
+  const b = sbox(3);
+  for (let j = 0; j < KEPT; j++) {
+    const d = document.createElement('i'), [x, y] = gridAt(b, j);
+    d.className = 'keep'; d.style.transform = `translate(${x}px,${y}px)`; d.style.opacity = 1;
+    dotsBox.appendChild(d);
+  }
+  pipeNote.textContent = PIPE_NOTE;
+}
 async function runPipe() {
   if (piping) return;
-  piping = true; pipeBtn.disabled = true;
+  piping = true; pipeBtn.setAttribute('aria-disabled', 'true');
   dotsBox.innerHTML = ''; stages.forEach(s => s.classList.remove('on'));
-  const N = 100, keep = new Set();
-  while (keep.size < 4) keep.add(Math.floor(Math.random() * N));
+  const N = FETCHED, keep = new Set();
+  while (keep.size < KEPT) keep.add(Math.floor(Math.random() * N));
   const dots = [];
   const b0 = sbox(0);
   for (let i = 0; i < N; i++) {
@@ -506,36 +524,41 @@ async function runPipe() {
   pipeNote.textContent = 'Fetching about 1,000 new notices from several portals…';
   await Promise.all(dots.map((d, i) => { const [x, y] = rndIn(b0); return mv(d, x, y, { delay: i * 9, dur: 500 }); }));
   await sleep(300);
-  stages[1].classList.add('on');
+  stages[0].classList.remove('on'); stages[1].classList.add('on');
   pipeNote.textContent = 'Removing duplicates, then a keyword filter on titles, in English and Bangla…';
   const b1 = sbox(1);
   await Promise.all(dots.map((d, i) => { const [x, y] = rndIn(b1); return mv(d, x, y, { delay: i * 5 }); }));
   await sleep(250);
   pipeNote.textContent = 'About 1,000 → about 40 left.';
-  await Promise.all(dots.map((d, i) => {
-    if (keep.has(i)) { d.classList.add('keep'); return Promise.resolve(); }
-    return mv(d, d._x, d._y + 60, { o: 0, s: .4, delay: Math.random() * 300, dur: 600 });
-  }));
-  stages[2].classList.add('on');
+  await Promise.all(dots.map((d, i) => keep.has(i) ? Promise.resolve()
+    : mv(d, d._x, d._y + 60, { o: 0, s: .4, delay: Math.random() * 300, dur: 600 })));
+  stages[1].classList.remove('on'); stages[2].classList.add('on');
   pipeNote.textContent = 'An AI model rates each shortlisted tender\'s fit from 0 to 10 and writes a one-line reason.';
   const b2 = sbox(2), kept = dots.filter((d, i) => keep.has(i));
-  await Promise.all(kept.map((d, j) => mv(d, b2.x + b2.w / 2 - 5, b2.y + 18 + j * 24, { delay: j * 90 })));
+  await Promise.all(kept.map((d, j) => { const [x, y] = gridAt(b2, j); return mv(d, x, y, { delay: j * 20 }); }));
   await sleep(700);
-  stages[3].classList.add('on');
+  stages[2].classList.remove('on'); stages[3].classList.add('on');
   const b3 = sbox(3);
-  await Promise.all(kept.map((d, j) => mv(d, b3.x + b3.w / 2 - 5 + (j - 1.5) * 4, b3.y + 40, { delay: j * 90, s: 1.2 })));
+  await Promise.all(kept.map((d, j) => { const [x, y] = gridAt(b3, j); return mv(d, x, y, { delay: j * 20 }); }));
+  kept.forEach(d => d.classList.add('keep'));
   pipeNote.textContent = 'The ranked digest goes out by email, and the results are logged to the Google Sheet.';
-  pipeBtn.textContent = 'Run it again';
-  pipeBtn.disabled = false; piping = false;
+  pipeBtn.removeAttribute('aria-disabled'); piping = false;
 }
 pipeBtn.addEventListener('click', runPipe);
 
 /* ================= TripMate agent replay ================= */
+// Rests with every tool called and the reply shown. The button replays the run.
 const agentBtn = $('#agentRun'), tools = $$('#agentTools li'), plan = $('#agentPlan'), agentNote = $('#agentNote');
+const AGENT_NOTE = agentNote.textContent;
 let agentRunning = false;
+function agentEndState() {
+  tools.forEach(l => { l.className = 'on done'; });
+  plan.classList.toggle('on', true);
+  agentNote.textContent = AGENT_NOTE;
+}
 async function runAgent() {
   if (agentRunning) return;
-  agentRunning = true; agentBtn.disabled = true;
+  agentRunning = true; agentBtn.setAttribute('aria-disabled', 'true');
   tools.forEach(l => { l.className = ''; });
   plan.classList.toggle('on', false);
   agentNote.textContent = 'Reading the request…';
@@ -549,31 +572,40 @@ async function runAgent() {
   agentNote.textContent = 'Writing the plan from the results.';
   await sleep(500);
   plan.classList.toggle('on', true);
-  agentBtn.textContent = '↻ Replay';
-  agentBtn.disabled = false; agentRunning = false;
+  agentNote.textContent = AGENT_NOTE;
+  agentBtn.removeAttribute('aria-disabled'); agentRunning = false;
 }
 agentBtn.addEventListener('click', runAgent);
 
-/* ================= YouTube steps ================= */
-const ySteps = $$('#ytSteps li'), yDetail = $('#ytDetail'), yList = $('#ytSteps');
-let yCur = 0, yTimer = null;
-ySteps.forEach((li, i) => {
+/* ================= Video pipeline stepper ================= */
+// Rests on step 1. Auto-advances once through, only while in view; any click stops it. Never under reduced motion.
+const vSteps = $$('#vidSteps li'), vDetail = $('#vidDetail'), vList = $('#vidSteps');
+let vCur = 0, vTimer = null, vStopped = false;
+vSteps.forEach((li, i) => {
   const b = li.querySelector('button');
   b.dataset.n = i + 1;
   b.setAttribute('aria-label', `Step ${i + 1}: ${li.querySelector('b').textContent}`);
-  b.addEventListener('click', () => { clearInterval(yTimer); ySet(i); });
+  b.addEventListener('click', () => { vStopped = true; clearInterval(vTimer); vDetail.setAttribute('aria-live', 'polite'); stepSet(i); });
 });
-function ySet(i) {
-  yCur = i;
-  ySteps.forEach((li, j) => { li.classList.toggle('done', j <= i); li.classList.toggle('cur', j === i); });
-  yList.style.setProperty('--prog', (i / (ySteps.length - 1) * 86) + '%');
-  yDetail.innerHTML = `<b>${ySteps[i].querySelector('b').textContent}.</b>${ySteps[i].querySelector('p').textContent}`;
+function stepSet(i) {
+  vCur = i;
+  vSteps.forEach((li, j) => {
+    li.classList.toggle('done', j < i); li.classList.toggle('cur', j === i);
+    if (j === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+  vList.style.setProperty('--prog', (i / (vSteps.length - 1) * 100) + '%');
+  vDetail.innerHTML = `<b>${vSteps[i].querySelector('b').textContent}.</b>${vSteps[i].querySelector('p').textContent}`;
 }
-ySet(0);
-function yPlay() {
-  if (reduce) return;
-  yTimer = setInterval(() => ySet((yCur + 1) % ySteps.length), 1700);
+vDetail.setAttribute('aria-live', 'off');
+stepSet(0);
+function stepPlay() {
+  if (reduce || vStopped || vTimer) return;
+  vTimer = setInterval(() => {
+    if (vCur >= vSteps.length - 1) { clearInterval(vTimer); vTimer = null; return; }
+    stepSet(vCur + 1);
+  }, 1700);
 }
+function stepPause() { clearInterval(vTimer); vTimer = null; }
 
 /* ================= Research phases ================= */
 const PH = [
@@ -742,15 +774,16 @@ const landing = () => performance.now() < 2500;
 once($('#adobeChart'), () => { if (!landing()) drawAdobe(true); adobeSweep(); }, 0.6);
 once($('#phoneChart'), () => { if (!landing()) drawPhones(true); }, 0.6);
 once($('#avChart'), () => { if (!landing()) growAv(); }, 0.6);
-once($('#pipe'), () => setTimeout(runPipe, 300), 0.6);
-once($('#agentTools'), () => setTimeout(runAgent, 300), 0.5);
-once($('#ytSteps'), yPlay, 0.6);
+// Group C rests on its end state at load; only the stepper plays by itself, and only while in view
+pipeEndState(); agentEndState();
+addEventListener('load', () => { if (!piping) pipeEndState(); });
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? stepPlay() : stepPause()), { threshold: 0.6 }).observe(vList);
 
 let lastW = innerWidth, rt;
 addEventListener('resize', () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   clearTimeout(rt);
-  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(1); }, 150);
+  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(1); if (!piping) pipeEndState(); }, 150);
 });
 })();
