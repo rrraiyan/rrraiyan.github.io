@@ -676,6 +676,70 @@ $$('#irTabs button').forEach(b => b.addEventListener('click', () => {
   $('#irFw').hidden = b.dataset.v !== 'fw';
 }));
 
+/* ================= Methods matrix ================= */
+const MATRIX = {
+  cols: [
+    { name: 'Survey', line: 'Structured surveys of bankers, traders and other practitioners.' },
+    { name: 'Interviews', line: 'Interviews with practitioners to test what the desk research found.' },
+    { name: 'Secondary data', line: 'Bank asset-quality data, regulatory reports and macroeconomic data.' },
+    { name: 'Statistical analysis', line: 'Correlation, regression and a quasi difference-in-differences comparison.' },
+    { name: 'Thematic analysis', line: 'Coding survey and interview answers into recurring themes.' },
+    { name: 'Scenario analysis', line: 'Best and worst cases projected forward.' }
+  ],
+  rows: [
+    { name: 'Trade finance operations', summary: 'Where letter-of-credit processing breaks down, from documents and fraud to compliance, currency and technology, and what would fix it.', cells: ['Survey', 'Interviews', 'Secondary data', 'Thematic analysis'] },
+    { name: 'Credit risk and bank governance', summary: 'Why bad loans pile up unevenly across banks: shocks explain the timing, governance explains who is hit.', cells: ['Survey', 'Secondary data', 'Statistical analysis'] },
+    { name: 'Trade policy after LDC graduation', summary: 'What losing least-developed-country trade preferences means for exports, bank liquidity and credit, with best and worst cases.', cells: ['Secondary data', 'Scenario analysis'] },
+    { name: 'Trade-based money laundering risk', summary: 'How over- and under-invoicing and phantom shipments move money, and what regulators and banks can do.', cells: ['Survey', 'Interviews', 'Secondary data', 'Thematic analysis'] }
+  ]
+};
+function h(tag, attrs, parent) {
+  const e = document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function buildMatrix() {
+  const box = $('#mx'), read = $('#mxRead');
+  const DEF = 'Hover or tab to a research area or a method.';
+  const cells = []; // [row][col]
+  const tbl = h('table', { class: 'mx' }, box);
+  const head = h('tr', {}, h('thead', {}, tbl));
+  h('td', {}, head).innerHTML = '<span class="sr">Research area</span>';
+  const ths = MATRIX.cols.map((c, ci) => {
+    const th = h('th', { scope: 'col' }, head);
+    const b = h('button', { type: 'button', class: 'mx-col' }, th); b.textContent = c.name;
+    b.addEventListener('mouseenter', () => showCol(ci)); b.addEventListener('focus', () => showCol(ci)); b.addEventListener('click', () => showCol(ci));
+    return th;
+  });
+  const body = h('tbody', {}, tbl);
+  const trs = MATRIX.rows.map((r, ri) => {
+    const tr = h('tr', {}, body);
+    const th = h('th', { scope: 'row' }, tr);
+    const b = h('button', { type: 'button', class: 'mx-row' }, th); b.textContent = r.name;
+    b.addEventListener('mouseenter', () => showRow(ri)); b.addEventListener('focus', () => showRow(ri)); b.addEventListener('click', () => showRow(ri));
+    cells[ri] = MATRIX.cols.map(c => {
+      const on = r.cells.includes(c.name);
+      const td = h('td', { class: on ? 'on' : '' }, tr);
+      h('span', { class: 'sr' }, td).textContent = on ? 'Used' : 'Not used';
+      return td;
+    });
+    return tr;
+  });
+  function clear() {
+    trs.forEach(t => t.classList.remove('row-on'));
+    ths.forEach(t => t.classList.remove('col-on'));
+    cells.flat().forEach(c => c.classList.remove('col-on'));
+  }
+  function showRow(ri) { clear(); trs[ri].classList.add('row-on'); read.textContent = MATRIX.rows[ri].summary; }
+  function showCol(ci) { clear(); ths[ci].classList.add('col-on'); cells.forEach(r => r[ci].classList.add('col-on')); read.textContent = MATRIX.cols[ci].line; }
+  function reset() { clear(); read.textContent = DEF; }
+  box.addEventListener('mouseleave', () => { if (!box.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) reset(); });
+  box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) reset(); });
+  reset();
+}
+buildMatrix();
+
 /* ================= Gantt ================= */
 const G = [
   { k: 'b', role: 'Intern', org: 'BuildNation Limited', s: '2026-08', e: '2026-11', sub: 'AI Accelerator programs · public & private partnerships', pts: [

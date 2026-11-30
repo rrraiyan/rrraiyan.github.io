@@ -306,7 +306,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .phases{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:26px;margin-bottom:28px}
 .phase-line{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.15);border-radius:2px}
 .phase-line i{display:block;height:100%;width:33.3%;background:var(--acc);border-radius:2px;transition:width .6s var(--ease)}
-.phases button{text-align:left;color:var(--main-ink);opacity:.6;font:400 clamp(18px,2.2vw,26px)/1.15 var(--f-display);padding:4px 0;transition:opacity .3s}
+.phases button{text-align:left;color:var(--main-ink);opacity:.82;font:400 clamp(18px,2.2vw,26px)/1.15 var(--f-display);padding:4px 0;transition:opacity .3s}
 .phases button span{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .phases button[aria-selected="true"],.phases button:hover{opacity:1}
 .phase-text{max-width:720px;font-size:19px;line-height:1.55;min-height:6em}
@@ -420,7 +420,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .paper:first-of-type{border-top:0;padding-top:8px}
 .paper-meta{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
 .paper h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:18px;color:var(--main-ink)}
-.paper-text p:not(.paper-meta){opacity:.88}
+.paper-text p:not(.paper-meta){opacity:.92}
 .paper .phases{margin-bottom:20px}
 .paper .phase-text{font-size:17px;min-height:7em}
 @media (max-width:900px){.paper{grid-template-columns:1fr;gap:24px}}
@@ -449,7 +449,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .dom-detail{margin:14px 0 0;font-size:14.5px;min-height:7.5em}
 .dom-detail ul{margin:6px 0 0;padding-left:18px;opacity:.9}
 .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
-.levels span{font:500 11.5px/1.25 var(--f-mono);padding:8px;border-radius:6px;background:rgba(255,255,255,.07)}
+.levels span{font:500 12px/1.25 var(--f-mono);padding:8px;border-radius:6px;background:rgba(255,255,255,.07)}
 .levels span:nth-child(2){background:rgba(255,255,255,.11)}
 .levels span:nth-child(3){background:rgba(255,255,255,.15)}
 .levels span:nth-child(4){background:rgba(255,255,255,.2)}
@@ -532,3 +532,29 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
   .rail.on-band a[aria-current]{text-decoration-color:var(--acc)}
   .rail .rl{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
+
+/* ---------- Research: chips and methods matrix ---------- */
+.paper-text .chips{margin-top:22px}
+.band .chips li{color:var(--main-ink);background:rgba(255,255,255,.1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mx-cap{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:var(--main-ink);opacity:.85}
+.mx-scroll{overflow-x:auto;padding:4px 2px 6px}
+.mx{border-collapse:separate;border-spacing:6px;width:100%;min-width:540px;table-layout:fixed}
+.mx thead th{vertical-align:bottom;padding:0}
+.mx tbody th{width:30%;padding:0;text-align:left;position:sticky;left:0;background:color-mix(in srgb,var(--main) 82%,#000);z-index:1}
+.mx button{font:500 12.5px/1.25 var(--f-body);color:var(--main-ink);background:none;border:0;cursor:pointer;padding:6px 4px;width:100%;border-radius:6px}
+.mx .mx-row{text-align:left;padding:10px 8px;font-size:13.5px}
+.mx .mx-col{text-align:center;hyphens:auto}
+.mx td{height:44px;border:1.5px solid rgba(255,255,255,.28);border-radius:8px;padding:0;transition:background .2s,border-color .2s}
+.mx td.on{background:var(--acc);border-color:var(--acc)}
+.mx .col-on button,.mx .row-on .mx-row{background:rgba(255,255,255,.14)}
+.mx td.col-on{border-color:var(--main-ink)}
+.mx tr.row-on td{border-color:var(--main-ink)}
+.mx td.on.col-on,.mx tr.row-on td.on{border-color:var(--main-ink);box-shadow:0 0 0 1.5px var(--main-ink)}
+.mx-read{margin:12px 0 0;font-size:14.5px;line-height:1.5;min-height:4.6em}
+@media (max-width:600px){.mx-read{min-height:6.2em}}
+.mx thead td{width:32%;height:auto;border:0;background:none}
+.mx tbody th{width:auto}
+.mx .mx-row{overflow-wrap:break-word}
+.paper-fig,.paper-text{min-width:0}
+.mx-scroll{position:relative}
