@@ -742,19 +742,28 @@ buildMatrix();
 
 /* ================= Gantt ================= */
 const G = [
-  { k: 'b', role: 'Intern', org: 'BuildNation Limited', s: '2026-08', e: '2026-11', sub: 'AI Accelerator programs · public & private partnerships', pts: [
-    'Built a 5-year project valuation in Excel (NPV, IRR, payback, sensitivity) that helped management decide whether to invest BDT 14 lakh+ in a training centre and recording studio.',
-    'Researched grants, partners and competitors for top management, engaged government and international stakeholders, and completed registrations on UNGM, UNDP Quantum, e-GP, BRAC eTender and other procurement portals.',
-    'Helped plan and coordinate AI Accelerator upskilling programs; audited LMS platforms and built an acceptance-testing tracker that turned required features into end-to-end user journeys for the vendor.',
-    'Main vendor contact for the website and LMS build: designed the website UI and directed design and content.',
-    'Built TenderScreener to automate tender screening.'] },
-  { k: 't', role: 'AI Trainer', org: 'Talent Technologies and Solutions', s: '2026-05', e: '2026-08', pts: [
-    'Audited AI annotation data against strict QA guidelines, found and resolved discrepancies, and applied consistent judgement to ambiguous cases so the data was fit for model training.'] },
-  { k: 'r', role: 'Research Assistant', org: 'Freelance financial & economic research', s: '2024-12', e: '2026-08', pts: [
-    'Analysed financial statements, bank asset-quality metrics and regulatory reports across four papers on RMG policy, banking governance, credit risk and trade finance. The papers are accepted or under review.',
-    'Designed and ran interviews, surveys and stakeholder mapping with banking and trade-finance practitioners to test desk findings.'] },
-  { k: 'edu', role: 'BBA, Finance', org: 'IBA, University of Dhaka', s: '2022-08', e: '2026-08', pts: [
-    'Major in Finance, minor in Data Analytics. CGPA 3.31 / 4.00.'] },
+  { role: 'Intern, Public and Private Sector Partnerships', org: 'BuildNation Limited', orgDesc: 'a Dhaka training and consultancy company', s: '2026-08', e: '2026-11',
+    scope: 'Partnerships, investment analysis and digital projects, reporting to the partnerships lead.',
+    groups: [
+      { label: 'Investment analysis', items: ['Built the five-year valuation of a new training centre and recording studio, valuing each unit separately and together, to help management decide on the investment.'] },
+      { label: 'Partnerships and funding', items: ['Researched grant, partnership and tender opportunities across public, private and international organizations, presented a shortlist to senior management, and registered the company on national and international procurement platforms.'] },
+      { label: 'Automation', items: ['Built an AI agent that screens those platforms every day and sends staff a ranked digest of relevant tenders.'] },
+      { label: 'Digital products', items: ["Designed the company website's interface and directed its build with the external vendor on design and content. Mapped user journeys for a new learning platform and built the acceptance-testing tracker used to hold vendors to the agreed scope."] },
+      { label: 'Programs', items: ['Helped plan and coordinate AI upskilling programs for corporate clients.'] }],
+    chips: ['Investment appraisal', 'Partnerships', 'Vendor management', 'Process automation', 'User acceptance testing'] },
+  { role: 'AI Trainer', org: 'Talent Technologies and Solutions', s: '2026-05', e: '2026-08',
+    scope: 'Quality assurance on training data for AI language systems.',
+    groups: [{ label: '', items: ['Reviewed AI training data against strict quality guidelines, found and resolved discrepancies, and made consistent calls on ambiguous cases so the data was fit for model training.'] }],
+    chips: ['Data quality assurance', 'AI training data', 'Attention to detail'] },
+  { role: 'Research Assistant', org: 'Freelance financial and economic research', s: '2024-12', e: '2026-08',
+    scope: 'Four papers on banking, credit risk, trade finance and trade policy, accepted or under review at peer-reviewed journals.',
+    groups: [
+      { label: 'Desk research', items: ['Analyzed bank asset-quality data, regulatory reports and macroeconomic data, with statistical and cross-country comparisons.'] },
+      { label: 'Primary research', items: ['Designed and ran surveys and interviews with banking and trade-finance practitioners to test desk findings.'] }],
+    chips: ['Financial analysis', 'Credit risk', 'Survey design', 'Mixed-methods research'] },
+  { role: 'BBA, Finance', org: 'Institute of Business Administration (IBA), University of Dhaka', s: '2022-08', e: '2026-08',
+    groups: [{ label: '', items: ['Major in Finance, minor in Data Analytics. CGPA 3.31 / 4.00.', 'Internship report: a workplace AI competency framework (see Research).'] }],
+    chips: [] },
 ];
 const gBox = $('#gantt'), gDet = $('#ganttDetail');
 const mi = s => +s.slice(0, 4) * 12 + (+s.slice(5, 7) - 1);
@@ -772,18 +781,23 @@ function buildGantt() {
   h += '</div></div>';
   G.forEach((r, i) => {
     const l = pos(r.s), w = pos(r.e) - l;
-    h += `<button class="g-row" type="button" data-i="${i}" aria-pressed="false">
+    h += `<button class="g-row" type="button" data-i="${i}" aria-controls="ganttDetail" aria-current="false">
       <span class="g-lab"><b>${r.role}</b><small>${r.org}</small></span>
-      <span class="g-track"><span class="g-bar ${r.k}" style="left:${l}%;width:${w}%">${mi(r.s) < A0 ? '<em>← since 2022</em>' : ''}</span></span>
+      <span class="g-track"><span class="g-bar" style="left:${l}%;width:${w}%">${mi(r.s) < A0 ? '<em>← since 2022</em>' : ''}</span></span>
     </button>`;
   });
   gBox.innerHTML = h;
   $$('.g-row').forEach(b => b.addEventListener('click', () => gSel(+b.dataset.i)));
 }
 function gSel(i) {
-  $$('.g-row').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  $$('.g-row').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i ? 'true' : 'false'));
   const r = G[i];
-  gDet.innerHTML = `<h4>${r.role} · ${r.org}</h4><p class="when">${span(r.s, r.e)}${r.sub ? ' · ' + r.sub : ''}</p><ul>${r.pts.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  gDet.innerHTML = `<h3 class="gd-role">${r.role}</h3>
+    <p class="gd-org"><b>${r.org}</b>${r.orgDesc ? ', ' + r.orgDesc : ''}</p>
+    <p class="gd-when">${span(r.s, r.e)}</p>
+    ${r.scope ? `<p class="gd-scope">${r.scope}</p>` : ''}
+    <div class="gd-groups">${r.groups.map(g => `<div class="gd-g${g.label ? '' : ' plain'}">${g.label ? `<p class="gd-k">${g.label}</p>` : ''}<div>${g.items.map(t => `<p>${t}</p>`).join('')}</div></div>`).join('')}</div>
+    ${r.chips.length ? `<p class="gd-k">Skills</p><ul class="chips">${r.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}`;
 }
 buildGantt(); gSel(0);
 once(gBox, () => gBox.classList.add('in'), 0.3);
