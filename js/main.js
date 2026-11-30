@@ -843,6 +843,28 @@ $('#theme').addEventListener('click', () => {
   try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
 });
 
+/* ================= Copy email ================= */
+(() => {
+  const btn = $('#copyMail'), addr = $('#mailAddr'), msg = $('#copyMsg');
+  if (!btn || !addr) return;
+  let t;
+  btn.addEventListener('click', async () => {
+    const text = addr.textContent.trim();
+    try {
+      if (!navigator.clipboard) throw 0;
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+      msg.textContent = 'Email address copied';
+      clearTimeout(t);
+      t = setTimeout(() => { btn.textContent = 'Copy'; msg.textContent = ''; }, 2000);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(addr);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = 'Address selected. Press Ctrl+C to copy.';
+    }
+  });
+})();
+
 /* ================= Boot ================= */
 function drawAll(animate) {
   drawHero();
