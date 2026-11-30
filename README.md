@@ -13,8 +13,14 @@ Raiyan Razi Rahman's interactive portfolio. Plain HTML, CSS and JavaScript: no b
   - Avatar forecast (3,800-theatre scenario): `rrraiyan/Avatar-Fire-and-Ash-Prediction` (`final_ebm_avatar/*.json`). The model predicts first-week gross; actual first week $153,827,123 (The Numbers, Dec 19 to 25, 2025)
 
 ## Sections
-Hero, Numbers, Work (capability groups with live demos), Research (three papers, with the survey gap, policy phases and methods matrix), Experience (timeline and education), Toolkit, Outside work, then Contact on a dark green band.
-Contact leads with one main action (open the forecasting dashboard), a quieter travel agent link, and four rows: email (with a Copy button), CV, LinkedIn and GitHub. The email address also appears in the hero.
+Top nav with area links (a Menu button below 1100px), no side rail. Then:
+- Hero and Numbers.
+- Work, in four areas, each with project tabs (an accordion below 700px). Project hash links open that tab, for example `/#avatar`, `/#tripmate` or `/#research-c` opens the tab, scrolls to its area and draws its chart.
+- Research (three papers, with the survey gap, policy phases and methods matrix).
+- Experience (timeline and education).
+- Toolkit.
+- Outside work.
+- Contact, on a dark green band: one main action (open the forecasting dashboard), two quieter live demos (travel agent, GRE practice tests), and four rows: email (with a Copy button), CV, LinkedIn and GitHub. The email address also appears in the hero.
 
 ## Run locally
 ```
