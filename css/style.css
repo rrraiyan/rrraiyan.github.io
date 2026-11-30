@@ -36,7 +36,8 @@
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.sm{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--f-body);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
 /* faint paper grain */
@@ -155,7 +156,7 @@ a.num:hover .big{text-decoration:underline;text-decoration-thickness:2px;text-un
 .band .sub{color:inherit;opacity:.85}
 
 /* ---------- Chapters ---------- */
-.chapter{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.chapter{scroll-margin-top:calc(var(--navh,64px) + 8px);display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
 .chapter.flip{grid-template-columns:7fr 5fr}
 .chapter.flip .ch-text{order:2}
 .ch-num{font:300 64px/1 var(--f-display);color:var(--sec);margin-bottom:14px;font-variation-settings:"opsz" 144}
@@ -194,6 +195,8 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .c .ax text,.c text.ax{font:500 12px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted)}
 .c .lbl{font:600 12.5px var(--f-body);fill:var(--ink)}
 .c .lbl.m{fill:var(--ink-2);font-weight:500}
+.c .lbl.big{font-size:16px;font-weight:700}
+.c .lbl.dl{font-size:12px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ground);font:12.5px/1.35 var(--f-body);
   padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s;z-index:3}
 .tip b{font-family:var(--f-mono);font-weight:500}
@@ -237,8 +240,8 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- Avatar ---------- */
-.av-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}
-.av-foot .fine{margin:0;flex:1 1 220px}
+.lesson{margin-top:18px}
+@media (max-width:600px){#avChart{height:300px}}
 
 /* ---------- YouTube steps ---------- */
 .steps{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;position:relative}

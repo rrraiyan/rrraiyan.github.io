@@ -101,9 +101,10 @@ function timeChart(box, opt) {
     el('circle', { cx: x(n - 1), cy: y(lp.v), r: 4, style: 'fill:var(--c-acc);stroke:var(--ground);stroke-width:2' }, svg);
   }
   if (animate) {
-    drawIn(ph, 1800);
-    drawIn(pf, 800, 1700);
-    if (!reduce) band.animate([{ opacity: 0 }, { opacity: .16 }], { duration: 700, delay: 2000, fill: 'backwards' });
+    // whole draw-in finishes inside about 1s, so a jump to #phones shows the end state almost at once
+    drawIn(ph, 650);
+    drawIn(pf, 350, 600);
+    if (!reduce) band.animate([{ opacity: 0 }, { opacity: .16 }], { duration: 350, delay: 650, fill: 'backwards' });
   }
 
   // hover layer
@@ -382,14 +383,14 @@ function drawAdobe(animate) {
 
   const series = [
     ['naive', narrow ? 'Naive' : 'Naive baseline', 'var(--c-ref)', '5 5'],
-    ['prophet', 'Prophet', 'var(--c-main)', ''],
-    ['nhits', 'N-HiTS', 'var(--c-acc)', ''],
+    ['prophet', 'Prophet', 'var(--c-acc)', ''],
+    ['nhits', 'N-HiTS', 'var(--c-main)', ''],
   ];
   const dots = {};
   series.forEach(([k, name, col, dash], si) => {
     const d = A[k].map((v, i) => (i ? 'L' : 'M') + x(i) + ',' + y(v)).join('');
     const p = el('path', { d, style: `fill:none;stroke:${col};stroke-width:2;stroke-dasharray:${dash || 'none'}` }, svg);
-    if (animate && !dash) drawIn(p, 1200, si * 150);
+    if (animate && !dash) drawIn(p, 700, si * 100);
     dots[k] = A[k].map((v, i) => el('circle', { cx: x(i), cy: y(v), r: 4,
       style: `fill:${col};stroke:var(--card);stroke-width:2;transition:r .3s` }, svg));
     el('text', { x: x(n - 1) + 12, y: y(A[k][n - 1]) + 4, class: 'lbl' + (dash ? ' m' : '') }, svg).textContent = name;
@@ -415,67 +416,61 @@ async function adobeSweep() {
 }
 
 /* ================= Avatar post-mortem ================= */
-const AV = D.avatar, avBox = $('#avChart'), avNote = $('#avNote'), avBtn = $('#avReveal');
-let avIdx = 0, avState = { base: 0, fin: 0, act: 0 }, avDraw = null, avRevealed = false;
-function buildAv() {
+const AV = D.avatar, avBox = $('#avChart');
+const AVS = AV.scenarios.find(sc => sc.theaters === 3800);   // the size the film opened at
+// k scales every value from 0 to 1: buildAv(1) is the end state, buildAv(k < 1) a frame of the grow-in
+function buildAv(k = 1) {
   avBox.innerHTML = '';
   const W = avBox.clientWidth, H = avBox.clientHeight;
   if (!W) return;
   const narrow = W < 520;
-  const m = { l: 46, r: 8, t: 30, b: 40 }, ymax = 250e6;
+  const m = { l: 46, r: 8, t: 58, b: 46 }, ymax = 200e6;
   const bw = (W - m.l - m.r) / 4, w = bw * (narrow ? .62 : .5);
   const cx = i => m.l + bw * (i + .5);
   const y = v => H - m.b - v / ymax * (H - m.t - m.b);
   const svg = el('svg', { class: 'c', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'Waterfall: raw model prediction, uplift adjustment, final prediction, and actual opening weekend.' }, avBox);
+    'aria-label': 'Bar chart of first-week U.S. gross. Raw model $103M, correction +$79M, my forecast $182M, actual $153.8M. The raw model was 33% under the actual and the forecast 18% over.' }, avBox);
   const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'ax' }, svg);
   for (let v = 0; v <= ymax; v += 50e6) {
     el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g);
     el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = v ? fmtM(v) : '0';
   }
-  const cats = narrow ? ['Raw model', 'Correction', 'Forecast', 'Actual'] : ['Raw model', 'Correction ×1.76', 'My forecast', 'Actual first week'];
-  cats.forEach((c, i) => { el('text', { x: cx(i), y: H - 14, 'text-anchor': 'middle', class: 'lbl m' }, svg).textContent = c; });
-  const mk = (col, extra = '') => el('rect', { x: 0, width: w, rx: 3, style: `fill:${col};${extra}` }, svg);
-  const r1 = mk('var(--c-main)'), r2 = mk('var(--c-acc)'), r3 = mk('var(--ink)', 'opacity:.88'), r4 = mk('var(--c-ref)');
-  [r1, r2, r3, r4].forEach((r, i) => r.setAttribute('x', cx(i) - w / 2));
-  const c12 = el('line', { style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg);
-  const c23 = el('line', { style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg);
-  const lab = [0, 1, 2, 3].map(i => el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl' }, svg));
-  const aLine = el('line', { x1: m.l, x2: W - m.r, style: 'stroke:var(--c-ref);stroke-width:1.5;stroke-dasharray:6 4' }, svg);
-  avDraw = s => {
-    const set = (r, a, b) => { r.setAttribute('y', y(Math.max(a, b))); r.setAttribute('height', Math.max(0, Math.abs(y(a) - y(b)))); };
-    set(r1, 0, s.base); set(r2, s.base, s.fin); set(r3, 0, s.fin); set(r4, 0, AV.actual * s.act);
-    c12.setAttribute('x1', cx(0) + w / 2); c12.setAttribute('x2', cx(1) - w / 2); c12.setAttribute('y1', y(s.base)); c12.setAttribute('y2', y(s.base));
-    c23.setAttribute('x1', cx(1) + w / 2); c23.setAttribute('x2', cx(2) - w / 2); c23.setAttribute('y1', y(s.fin)); c23.setAttribute('y2', y(s.fin));
-    const vals = [s.base, s.fin - s.base, s.fin, AV.actual * s.act];
-    const tops = [s.base, s.fin, s.fin, AV.actual * s.act];
-    lab.forEach((t, i) => {
-      t.setAttribute('y', y(tops[i]) - 8);
-      t.textContent = i === 1 ? '+' + fmtM(vals[i]) : (vals[i] > 1e6 ? fmtM(vals[i]) : '');
-      t.style.opacity = i === 3 ? s.act : 1;
-    });
-    aLine.setAttribute('y1', y(AV.actual)); aLine.setAttribute('y2', y(AV.actual));
-    aLine.style.opacity = s.act;
-  };
-  avDraw(avState);
-}
-function avTo(idx) {
-  const sc = AV.scenarios[idx], from = { ...avState }, to = { base: sc.base, fin: sc.final, act: avRevealed ? 1 : 0 };
-  tween(900, e => {
-    avState = { base: from.base + (to.base - from.base) * e, fin: from.fin + (to.fin - from.fin) * e, act: from.act + (to.act - from.act) * e };
-    avDraw && avDraw(avState);
+  const base = AVS.base * k, fin = AVS.final * k, act = AV.actual * k;
+  const pct = v => { const d = Math.round((v / AV.actual - 1) * 100); return (d < 0 ? '−' : '+') + Math.abs(d) + '%'; };
+  const bar = (i, a, b, attrs) => el('rect', Object.assign({ 'data-bar': i, x: cx(i) - w / 2, width: w, rx: 3,
+    y: y(Math.max(a, b)), height: Math.max(0, Math.abs(y(a) - y(b))) }, attrs), svg);
+  bar(0, 0, base, { style: 'fill:var(--c-main)' });
+  bar(1, base, fin, { style: 'fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 3' });   // floating outline: the correction
+  bar(2, 0, fin, { style: 'fill:var(--c-acc)' });                                                       // the result
+  bar(3, 0, act, { style: 'fill:var(--ink)' });
+  [[0, base, 1], [1, fin, 2]].forEach(([a, v, b]) => el('line', { x1: cx(a) + w / 2, x2: cx(b) - w / 2, y1: y(v), y2: y(v), style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg));
+  // dashed line at the actual
+  el('line', { 'data-role': 'actual-line', x1: m.l, x2: W - m.r, y1: y(act), y2: y(act), style: 'stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4' }, svg);
+  // category labels, two lines so they fit a narrow column
+  [['Raw', 'model'], ['Correction'], ['My', 'forecast'], ['Actual', 'first week']].forEach((ln, i) => {
+    const t = el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl m' }, svg);
+    ln.forEach((word, j) => el('tspan', { x: cx(i), y: H - 26 + j * 15 }, t).textContent = word);
   });
-  if (avRevealed) {
-    const off = v => { const d = Math.round((v / AV.actual - 1) * 100); return `${Math.abs(d)}% ${d >= 0 ? 'over' : 'under'}`; };
-    avNote.innerHTML = `Actual first week: <b>$153.8M</b>. The raw model was ${off(sc.base)}; the corrected forecast was ${off(sc.final)}.`;
-  }
+  // value labels; the eye lands on the forecast and the actual (larger, bolder)
+  const val = (i, top, text, big, delta) => {
+    const t = el('text', { x: cx(i), y: y(top) - 8, 'text-anchor': 'middle', class: 'lbl' + (big ? ' big' : '') }, svg);
+    t.textContent = text;
+    if (delta) {
+      const d = el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl m dl' }, svg);
+      const lines = [narrow ? delta.split(' ')[0] : delta];   // narrow: just the percent (the aria-label and note carry the rest)
+      lines.forEach((l, j) => el('tspan', { x: cx(i), y: y(top) - (big ? 28 : 26) - (lines.length - 1 - j) * 14 }, d).textContent = l);
+    }
+  };
+  val(0, base, fmtM(AVS.base), false, pct(AVS.base) + ' vs actual');
+  val(1, fin, '+' + fmtM(AVS.final - AVS.base), false);
+  val(2, fin, fmtM(AVS.final), true, pct(AVS.final) + ' vs actual');
+  val(3, act, '$' + (AV.actual / 1e6).toFixed(1) + 'M', true);
 }
-avBtn.addEventListener('click', () => {
-  avRevealed = !avRevealed;
-  avBtn.textContent = avRevealed ? 'Hide the actual' : 'Show the actual first week';
-  if (!avRevealed) avNote.textContent = 'Actual: $153.8M, Dec 19 to 25, 2025 (The Numbers).';
-  avTo(avIdx);
-});
+// grow-in is an enhancement only: the end state is already drawn on load
+function growAv() {
+  if (reduce) return;
+  tween(800, e => buildAv(e), () => buildAv(1));
+}
 
 /* ================= Tender pipeline ================= */
 const pipe = $('#pipe'), dotsBox = $('#pipeDots'), stages = $$('#pipe .stage'), pipeBtn = $('#pipeRun'), pipeNote = $('#pipeNote');
@@ -736,13 +731,17 @@ function drawAll(animate) {
   drawHero();
   drawPhones(false);
   drawAdobe(false);
-  buildAv();
+  buildAv(1);
 }
 drawAll(true);
+// smooth scrolling for in-page nav clicks only: a #hash jump at load must land at once, not scroll past charts
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('sm'), 0));
 // trigger on the figure itself, not the whole chapter: stacked chapters on phones are taller than the screen
-once($('#adobeChart'), () => { drawAdobe(true); adobeSweep(); }, 0.6);
-once($('#phoneChart'), () => drawPhones(true), 0.6);
-once($('#avChart'), () => avTo(avIdx), 0.6);
+// a chart already in view just after load (a #hash jump, a reload) keeps its drawn end state; only charts scrolled to later draw in
+const landing = () => performance.now() < 2500;
+once($('#adobeChart'), () => { if (!landing()) drawAdobe(true); adobeSweep(); }, 0.6);
+once($('#phoneChart'), () => { if (!landing()) drawPhones(true); }, 0.6);
+once($('#avChart'), () => { if (!landing()) growAv(); }, 0.6);
 once($('#pipe'), () => setTimeout(runPipe, 300), 0.6);
 once($('#agentTools'), () => setTimeout(runAgent, 300), 0.5);
 once($('#ytSteps'), yPlay, 0.6);
@@ -752,6 +751,6 @@ addEventListener('resize', () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   clearTimeout(rt);
-  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(); }, 150);
+  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(1); }, 150);
 });
 })();

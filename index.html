@@ -147,13 +147,20 @@
       <h3 class="gq">What will happen next, and how sure are we?</h3>
     </header>
 
-  <!-- 03 PHONES -->
+  <!-- 02 PHONES -->
   <article class="chapter" id="phones">
     <div class="ch-text rv">
-      <p class="ch-num">03</p>
-      <h3>How many phones will Canada buy in 2026?</h3>
-      <p>A month-by-month 2026 forecast for Apple, Samsung, Google and Motorola. For each brand I trained 8 models on import, inventory, market-share and search-trend data, then kept the best. On data they hadn't seen, they missed by 15 to 20%.</p>
-      <p>The live dashboard also lets you test inflation and product-launch scenarios.</p>
+      <p class="ch-num">02</p>
+      <h3>How many smartphones will Canada buy in 2026, brand by brand?</h3>
+      <p>Monthly 2026 demand forecasts for Apple, Samsung, Google and Motorola in Canada, built from import, inventory, market-share and search-trend data. For each brand, eight model families compete, from statistical models to machine learning and ensembles, and the one that does best on a 12-month holdout wins. On data they hadn't seen, the selected models were off by 15 to 20%.</p>
+      <p>A live dashboard lets users test inflation and product-launch scenarios against the forecast.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>Demand forecasting</li>
+        <li>Model selection and validation</li>
+        <li>Scenario analysis</li>
+        <li>Dashboard delivery</li>
+      </ul>
       <p class="tags">Python · Time-series forecasting · Machine learning · Streamlit</p>
       <a class="link" href="https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard ↗</a>
       <a class="link" href="https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026" target="_blank" rel="noopener">Code ↗</a>
@@ -173,37 +180,48 @@
     </div>
   </article>
 
-  <!-- 06 AVATAR -->
+  <!-- 03 AVATAR -->
   <article class="chapter flip" id="avatar">
     <div class="ch-text rv">
-      <p class="ch-num">06</p>
-      <h3>Predicting the first-week box office of <i>Avatar: Fire and Ash</i>.</h3>
-      <p>I scraped 5,000+ films, benchmarked 11 models and picked an explainable boosting model to forecast the first-week U.S. gross of <i>Avatar: Fire and Ash</i>. For a 3,800-theatre release, its raw answer was <b>$103M</b>.</p>
-      <p>I didn't trust that number. Tested on <i>The Way of Water</i>, the same model had come in 2.35× too low, because the franchise outperforms what its budget, cast and history predict. So I scaled the forecast by 75% of that gap (1.76×), holding back a quarter for sequel fatigue. That gave <b>$182M</b>.</p>
-      <p>The film opened on 3,800 theatres and made $153.8M in its first week. The raw model was 33% under; the corrected forecast was 18% over.</p>
-      <p class="lesson"><b>What I'd change:</b> the correction still overshot. I'd test the 75% damping on earlier sequels instead of setting it by judgement, and report a range alongside the single number.</p>
+      <p class="ch-num">03</p>
+      <h3>How much would <i>Avatar: Fire and Ash</i> earn in its first week in the U.S.?</h3>
+      <p>I scraped more than 5,000 films, benchmarked 11 models and chose an explainable boosting model to forecast the first-week U.S. gross. Because the theatre count wasn't confirmed before release, I forecast three release sizes: 3,800, 4,000 and 4,100 theatres. The film opened on 3,800, so that is the forecast compared here. Its raw answer was $103M.</p>
+      <p>I didn't trust that number. Tested on <i>The Way of Water</i>, the same model had come in 2.35× too low, because the franchise outperforms what its budget, cast and history predict. So I scaled the forecast by 75% of that gap (1.76×), holding back a quarter for sequel fatigue. That gave $182M.</p>
+      <p>It made $153.8M in its first week. The raw model was 33% under and the corrected forecast 18% over.</p>
+      <p class="lesson"><b>What I'd change:</b> the correction still overshot. I'd test the 75% damping on earlier sequels instead of setting it by judgment, and report a range alongside the single number.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>Data collection at scale</li>
+        <li>Feature engineering</li>
+        <li>Explainable machine learning</li>
+        <li>Judging and correcting a model</li>
+      </ul>
       <p class="tags">Python · Web scraping · Feature engineering · Explainable AI</p>
       <a class="link" href="https://github.com/rrraiyan/Avatar-Fire-and-Ash-Prediction" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
     <div class="ch-fig rv">
       <div class="card">
-        <p class="readout"><strong>First-week U.S. gross</strong>Forecast for a 3,800-theatre release</p>
+        <p class="readout"><strong>First-week U.S. gross</strong>Forecast for a 3,800-theatre release, the size the film opened at</p>
         <div class="chart" id="avChart"></div>
-        <div class="av-foot">
-          <button class="btn primary sm" id="avReveal" type="button">Show the actual first week</button>
-          <p class="fine" id="avNote" aria-live="polite">Actual: $153.8M, Dec 19 to 25, 2025 (The Numbers).</p>
-        </div>
+        <p class="fine" id="avNote">Actual: $153.8M, Dec 19 to 25, 2025, on 3,800 opening theatres (The Numbers).</p>
       </div>
     </div>
   </article>
 
-  <!-- 02 ADOBE -->
+  <!-- 04 ADOBE -->
   <article class="chapter flip" id="adobe">
     <div class="ch-text rv">
-      <p class="ch-num">02</p>
-      <h3>Deep learning won inside the window it was tuned for. Past it, trend fitting won.</h3>
-      <p>I forecast Adobe's share price with two models: <b>N-HiTS</b>, a deep-learning model, and <b>Prophet</b>, which fits a trend and seasonal cycles. I tuned both to forecast 60 days ahead on 2014 to 2018 prices, then forecast 2019 from a single starting point.</p>
-      <p>Up to 60 days, N-HiTS was more accurate. Beyond that it was forecasting further than it was trained for, and Prophet's trend held up better: at 250 days its error was about half of N-HiTS's. Drag the horizon to see where the lead changes.</p>
+      <p class="ch-num">04</p>
+      <h3>Which forecasts a stock price better, deep learning or a trend model, and how far ahead?</h3>
+      <p>I compared two forecasting approaches on Adobe's share price: N-HiTS, a deep-learning model, and Prophet, which fits a trend and seasonal cycles. Both were tuned to forecast 60 days ahead on 2014 to 2018 prices, then forecast 2019 from a single starting point and were scored against a naive baseline.</p>
+      <p>N-HiTS was more accurate up to 60 days, the window it was tuned for. Further out, Prophet's trend held up better, and at 250 days its error was about half of N-HiTS's. For model choice, that means matching the model to the horizon of the decision it supports.</p>
+      <p class="chips-k">What this shows</p>
+      <ul class="chips">
+        <li>Model benchmarking</li>
+        <li>Deep learning</li>
+        <li>Out-of-sample testing</li>
+        <li>Translating results into a modeling choice</li>
+      </ul>
       <p class="tags">Python · Deep learning · Walk-forward validation</p>
       <a class="link" href="https://github.com/rrraiyan/Prophet-N-HITS-Comparative-Analysis" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
