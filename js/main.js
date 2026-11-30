@@ -406,11 +406,11 @@ function drawAdobe(animate) {
   };
   adobeSet(adobeSel);
 }
-function selAdobe(i) { adobeSel = i; slider.value = i; adobeSet && adobeSet(i); adobeText(i); }
+function selAdobe(i, quiet) { adobeSel = i; slider.value = i; adobeSet && adobeSet(i); if (!quiet) adobeText(i); }
 slider.addEventListener('input', () => { adobeTouched = true; selAdobe(+slider.value); });
 adobeText(0);
 async function adobeSweep() {
-  for (let i = 1; i <= 5 && !adobeTouched; i++) { await sleep(900); if (!adobeTouched) selAdobe(i); }
+  for (let i = 1; i <= 5 && !adobeTouched; i++) { await sleep(900); if (!adobeTouched) selAdobe(i, true); }
   await sleep(900);
   if (!adobeTouched) selAdobe(0);
 }
@@ -530,14 +530,14 @@ async function runPipe() {
   await Promise.all(field.map((d, j) => mv(d, d._x, d._y, { s: d._s, delay: j * 9, dur: 400 })));
   await sleep(400);
   stages[0].classList.remove('on'); stages[1].classList.add('on');
-  pipeNote.textContent = 'Removing duplicates, then a keyword filter on titles, in English and Bangla…';
+  pipeNote.textContent = 'Filtering by keywords, in English and Bangla…';
   const pick = new Set(); while (pick.size < KEPT) pick.add(Math.floor(Math.random() * FETCHED));
   const f1 = [...pick].map(j => mk('m', field[j]._x, field[j]._y));
   await Promise.all(f1.map((d, k) => mv(d, ...rowAt(b1, k), { delay: k * 120 })));
   pipeNote.textContent = 'About 1,000 → about 40 left.';
   await sleep(500);
   stages[1].classList.remove('on'); stages[2].classList.add('on');
-  pipeNote.textContent = 'An AI model rates each shortlisted tender\'s fit from 0 to 10 and writes a one-line reason.';
+  pipeNote.textContent = 'An AI model scores each remaining notice from 0 to 10 against the company\'s services.';
   const f2 = f1.map(d => mk('m', d._x, d._y));
   await Promise.all(f2.map((d, k) => mv(d, ...rowAt(b2, k), { delay: k * 120 })));
   const sc = [0, 1, 2, 3].map(k => mkBar('sc', b2, k, 0));
@@ -617,7 +617,7 @@ function stepPause() { clearInterval(vTimer); vTimer = null; }
 /* ================= Research phases ================= */
 const PH = [
   'Default is treated as a technical matter. The circulars talk about classification, overdue periods and provisioning: how long a loan has gone unpaid, and how much a bank must set aside for it.',
-  'Rule after rule gives borrowers more room. We argue that this decade of forbearance normalised delayed loss recognition and weakened repayment discipline: problems were pushed forward instead of recognised.',
+  'Rule after rule gives borrowers more room. We argue that this decade of forbearance normalized delayed loss recognition and weakened repayment discipline: problems were pushed forward instead of recognized.',
   'The language turns moral. With the Bank Company (Amendment) Act 2023, the focus shifts to the <q>willful defaulter</q>: a borrower who could pay but won\'t. The question is no longer only how late a loan is, but what the borrower intended. We recommend independent viability assessment and risk-based supervision instead.'
 ];
 const phText = $('#phaseText'), phFill = $('#phaseFill');
@@ -654,7 +654,7 @@ const DOM = [
   ['D3', 'Giving instructions and working with AI', ['Instructing AI using only permitted inputs', 'Refining results and knowing when to stop', "Keeping one's own reasoning and voice", 'Using AI in shared work with consent']],
   ['D4', 'Checking AI outputs for errors and bias', ['Checking against trusted sources', 'Judging fitness for purpose', 'Spotting biased or unfair content']],
   ['D5', 'Protecting data and privacy', ['Deciding what may be entered', 'Handling personal data lawfully, including transfer abroad', 'Using approved tools and recognizing unsafe services']],
-  ['D6', 'Staying responsible for AI-assisted work', ['Taking full responsibility; never submitting unchecked work', 'Keeping decisions about people under human judgement', 'Matching checks to the stakes and escalating']],
+  ['D6', 'Staying responsible for AI-assisted work', ['Taking full responsibility; never submitting unchecked work', 'Keeping decisions about people under human judgment', 'Matching checks to the stakes and escalating']],
   ['D7', 'Ethical, fair and lawful use', ['Following organizational AI rules and law, including approval', 'Respecting copyright and disclosing AI use', 'Recognizing and reporting misuse', 'Weighing the fairness of a particular use', "Describing AI's wider social and environmental effects"]],
   ['DX', 'Keeping skills current and helping colleagues', ["Keeping one's own competence current", 'Helping colleagues use AI well']],
 ];
@@ -776,7 +776,7 @@ const span = (s, e) => {
 function buildGantt() {
   let h = '<div class="g-axis"><span class="g-lab"></span><div class="g-track">';
   ['2024-07', '2025-01', '2025-07', '2026-01', '2026-07'].forEach(t => {
-    h += `<span style="left:${pos(t)}%">${t.endsWith('01') ? t.slice(0, 4) : 'Jul'}</span>`;
+    h += `<span style="left:${pos(t)}%">${t.endsWith('01') ? t.slice(0, 4) : (t === '2024-07' ? 'Jul 2024' : 'Jul')}</span>`;
   });
   h += '</div></div>';
   G.forEach((r, i) => {
@@ -800,7 +800,10 @@ function gSel(i) {
     ${r.chips.length ? `<p class="gd-k">Skills</p><ul class="chips">${r.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}`;
 }
 buildGantt(); gSel(0);
-once(gBox, () => gBox.classList.add('in'), 0.3);
+if (!reduce && gBox.getBoundingClientRect().top >= innerHeight) {
+  gBox.classList.add('pre');   // bars rest full; they only grow in when the timeline starts below the fold
+  once(gBox, () => gBox.classList.add('in'), 0.3);
+}
 
 /* ================= Count-up ================= */
 $$('[data-count]').forEach(n => {

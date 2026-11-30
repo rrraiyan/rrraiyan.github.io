@@ -14,7 +14,7 @@ Raiyan Razi Rahman's interactive portfolio. Plain HTML, CSS and JavaScript: no b
 
 ## Sections
 Hero, Numbers, Work (capability groups with live demos), Research (three papers, with the survey gap, policy phases and methods matrix), Experience (timeline and education), Toolkit, Outside work, then Contact on a dark green band.
-Contact leads with one main action (open the forecasting dashboard), a quieter travel agent link, and four rows: email (with a Copy button), CV, LinkedIn and GitHub. The email address appears only there.
+Contact leads with one main action (open the forecasting dashboard), a quieter travel agent link, and four rows: email (with a Copy button), CV, LinkedIn and GitHub. The email address also appears in the hero.
 
 ## Run locally
 ```
@@ -30,5 +30,5 @@ Then open http://localhost:5173.
 After changing CSS or JS, bump the `?v=` number on the three links in `index.html` so visitors don't get a cached copy.
 
 ## Palette
-Main: deep green `#0E4A3B` · Secondary: marigold `#E3A72F` · Accent: vermilion `#D9481F` (charts) / `#B5381A` (text) · Paper `#F4EFE4`.
-Chart colours pass colour-blind separation and 3:1 contrast checks in light and dark mode.
+Palette A: deep green main `#0F4A3A` · sage secondary `#4E6F62` · marigold accent `#E3A72F`, with light and dark modes.
+Chart colors pass color-blind separation and 3:1 contrast checks in light and dark mode.
