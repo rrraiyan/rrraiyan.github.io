@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=19">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E4A3B'/%3E%3Cpath d='M6 22 L12 15 L17 18 L26 8' stroke='%23E3A72F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -19,8 +19,11 @@
 
 <header class="nav" id="nav">
   <a class="mark" href="#top" aria-label="Back to top"><span>R</span><span>R</span><span>R</span></a>
-  <nav aria-label="Sections">
-    <a href="#work">Work</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav id="navLinks" aria-label="Sections">
+    <a href="#finance">Finance</a>
+    <a href="#forecasting">Forecasting</a>
+    <a href="#agentic">Agentic AI</a>
     <a href="#research">Research</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -31,13 +34,6 @@
   </button>
 </header>
 
-<nav class="rail" id="rail" aria-label="Capabilities">
-  <a href="#group-a" title="Valuation"><span class="rk">A</span><span class="rl">Valuation</span></a>
-  <a href="#group-b" title="Forecasting"><span class="rk">B</span><span class="rl">Forecasting</span></a>
-  <a href="#group-c" title="Agentic AI"><span class="rk">C</span><span class="rl">Agentic AI</span></a>
-  <a href="#research" title="Research and policy"><span class="rk">D</span><span class="rl">Research</span></a>
-</nav>
-
 <main id="top">
 
 <!-- ============ HERO ============ -->
@@ -46,44 +42,31 @@
   <h1 class="rv">Raiyan<br>Razi <em>Rahman</em></h1>
   <p class="lede rv">I build the models and tools a business decision rests on: investment valuations, demand forecasts, research on banking and trade policy, and AI agents that take routine work off a team. I studied finance and data analytics at IBA, University of Dhaka.</p>
   <div class="cta rv">
-    <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+    <a class="btn primary" href="#finance">See the work <span aria-hidden="true">↓</span></a>
     <a class="btn ghost" href="Raiyan_Razi_Rahman_CV.pdf" download target="_blank" rel="noopener">Download CV</a>
     <a class="mail-link" href="mailto:raiyanrazirahman@gmail.com">raiyanrazirahman@gmail.com</a>
   </div>
 
-  <figure class="hero-fig rv">
-    <div class="hero-chart" id="heroChart" role="img" aria-label="Line chart of monthly iPhone demand in Canada from February 2011 to November 2025, followed by a forecast for December 2025 to November 2026 with an uncertainty band."></div>
-    <figcaption>
-      <span class="key"><b class="sw ink"></b>History</span>
-      <span class="key"><b class="sw acc"></b>My 2026 forecast, with its uncertainty band</span>
-      <span class="hint">Canadian iPhone demand, units per month. Move across the chart to read any month.</span>
-    </figcaption>
-  </figure>
-
   <div class="cap-grid">
-    <a class="cap rv" href="#group-a">
-      <p class="cap-k">Financial modeling and valuation</p>
-      <h2>Should we invest?</h2>
+    <a class="cap rv" href="#finance">
+      <h2>Finance and valuation</h2>
       <p class="cap-s">Financial models that start from operating drivers and run through three statements to a valuation, with stress tests that show what moves the answer.</p>
-      <p class="cap-ev">Valuation model →</p>
+      <p class="cap-ev">See the work <span class="arr" aria-hidden="true">→</span></p>
     </a>
-    <a class="cap rv" href="#group-b">
-      <p class="cap-k">Forecasting and machine learning</p>
-      <h2>What will happen next, and how sure are we?</h2>
+    <a class="cap rv" href="#forecasting">
+      <h2>Forecasting and machine learning</h2>
       <p class="cap-s">Forecasts and predictive models chosen by testing them on data they haven't seen, with the uncertainty shown.</p>
-      <p class="cap-ev">Smartphone demand · Box office · Stock forecasting →</p>
+      <p class="cap-ev">See the work <span class="arr" aria-hidden="true">→</span></p>
     </a>
-    <a class="cap rv" href="#group-c">
-      <p class="cap-k">Agentic AI and workflow automation</p>
-      <h2>What can software do so people don't have to?</h2>
+    <a class="cap rv" href="#agentic">
+      <h2>Agentic AI and automation</h2>
       <p class="cap-s">AI agents and automations that gather live data, check their own output and hand people a decision.</p>
-      <p class="cap-ev">TenderScreener · TripMate · Video pipeline · UAT tracker →</p>
+      <p class="cap-ev">See the work <span class="arr" aria-hidden="true">→</span></p>
     </a>
     <a class="cap rv" href="#research">
-      <p class="cap-k">Research and policy</p>
-      <h2>What does the evidence say?</h2>
+      <h2>Research and policy</h2>
       <p class="cap-s">Mixed-methods research on banking, credit risk, trade finance, trade policy and AI at work, from surveys and interviews to statistical analysis.</p>
-      <p class="cap-ev">Papers · AI competency framework →</p>
+      <p class="cap-ev">See the work <span class="arr" aria-hidden="true">→</span></p>
     </a>
   </div>
 </section>
@@ -92,7 +75,7 @@
 <section class="band numbers" aria-label="At a glance">
   <div class="wrap grid3">
     <a class="num rv" href="#research"><p class="big"><span data-count="5">5</span> papers</p><p>on banking governance, credit risk, trade finance and trade policy. Four are accepted or under review at peer-reviewed journals; one is pending submission.</p></a>
-    <a class="num rv" href="#work"><p class="big"><span data-count="9">9</span> projects</p><p>in valuation, forecasting, machine learning and AI agents. Three have live demos you can try.</p></a>
+    <a class="num rv" href="#finance"><p class="big"><span data-count="9">9</span> projects</p><p>in valuation, forecasting, machine learning and AI agents. Three have live demos you can try.</p></a>
     <a class="num rv" href="#experience"><p class="big"><span data-count="3">3</span> roles</p><p>in partnerships and investment analysis, AI training data, and financial research.</p></a>
   </div>
 </section>
@@ -105,7 +88,7 @@
     <p class="sub">Each chart uses the project's real results.</p>
   </header>
 
-  <section class="group" id="group-a" data-rail="A" aria-label="Financial modeling and valuation">
+  <section class="group" id="finance" aria-label="Financial modeling and valuation">
     <header class="group-head rv">
       <p class="kicker">Financial modeling and valuation</p>
       <h3 class="gq">Should we invest?</h3>
@@ -141,7 +124,7 @@
   </article>
   </section>
 
-  <section class="group" id="group-b" data-rail="B" aria-label="Forecasting and machine learning">
+  <section class="group" id="forecasting" aria-label="Forecasting and machine learning">
     <header class="group-head rv">
       <p class="kicker">Forecasting and machine learning</p>
       <h3 class="gq">What will happen next, and how sure are we?</h3>
@@ -240,7 +223,7 @@
   </article>
   </section>
 
-  <section class="group" id="group-c" data-rail="C" aria-label="Agentic AI and workflow automation">
+  <section class="group" id="agentic" aria-label="Agentic AI and workflow automation">
     <header class="group-head rv">
       <p class="kicker">Agentic AI and workflow automation</p>
       <h3 class="gq">What can software do so people don't have to?</h3>
@@ -393,7 +376,7 @@
 </section>
 
 <!-- ============ RESEARCH ============ -->
-<section id="research" class="band research" data-rail="D">
+<section id="research" class="band research">
   <div class="wrap">
     <header class="sec-head rv">
       <p class="kicker">Research</p>
@@ -566,6 +549,6 @@
 </footer>
 
 <script src="js/data.js?v=17"></script>
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>

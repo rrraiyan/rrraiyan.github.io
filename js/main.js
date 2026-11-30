@@ -44,7 +44,7 @@ function drawIn(path, ms, delay = 0) {
     { duration: ms, delay, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' });
 }
 
-/* ================= Time-series chart (hero + phones) ================= */
+/* ================= Time-series chart (phones) ================= */
 function timeChart(box, opt) {
   const { hist, fc, animate, onHover } = opt;
   box.innerHTML = '';
@@ -134,13 +134,6 @@ function timeChart(box, opt) {
     show(Math.max(0, Math.min(n - 1, i)));
   });
   hit.addEventListener('pointerleave', hide);
-}
-
-/* ---- hero ---- */
-const heroBox = $('#heroChart');
-function drawHero() {
-  // static first render: history, forecast line and band are all visible at once
-  timeChart(heroBox, { hist: D.phones.hist.Apple, fc: D.phones.fc.Apple, animate: false, pulse: true });
 }
 
 /* ---- phones ---- */
@@ -312,41 +305,6 @@ mapRead.textContent = mapDefault();
 document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px');
 new ResizeObserver(mapLayout).observe(mapBox);
 if (document.fonts) document.fonts.ready.then(mapLayout);
-
-/* ================= Capability rail ================= */
-function railInit() {
-  const rail = $('#rail');
-  if (!rail) return;
-  const links = [...rail.querySelectorAll('a')];
-  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
-  // show only while Work or Research crosses the middle of the screen
-  const seen = new Set();
-  const vio = new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
-    rail.classList.toggle('show', seen.size > 0);
-  }, { rootMargin: '-30% 0px -30% 0px' });
-  [$('#work'), $('#research')].forEach(n => vio.observe(n));
-  // current group = the one crossing the middle strip
-  const gio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => {
-      if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  secs.forEach(s => gio.observe(s));
-  // light-on-green styling while the rail sits over the research band
-  const band = $('#research');
-  let tick = false;
-  const onBand = () => {
-    tick = false;
-    const r = band.getBoundingClientRect(), mid = innerHeight / 2;
-    rail.classList.toggle('on-band', r.top <= mid && r.bottom >= mid);
-  };
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onBand); } }, { passive: true });
-  onBand();
-}
-railInit();
 
 /* ================= Adobe: Prophet vs N-HiTS ================= */
 const A = D.adobe, adobeBox = $('#adobeChart'), slider = $('#adobeSlider'), adobeRead = $('#adobeReadout');
@@ -834,9 +792,26 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const sio = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  if (e.isIntersecting) links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + e.target.id;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
 }), { rootMargin: '-45% 0px -50% 0px' });
-['work', 'research', 'experience', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
+['finance', 'forecasting', 'agentic', 'research', 'experience', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
+
+// Menu panel under 1100px: same links, Escape or a link click closes it
+const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+function menuSet(open, focusBtn) {
+  navLinks.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  if (!open && focusBtn) menuBtn.focus();
+}
+menuBtn.addEventListener('click', () => menuSet(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) menuSet(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) menuSet(false, true); });
+addEventListener('click', e => { if (navLinks.classList.contains('open') && !e.target.closest('#nav')) menuSet(false); });
+matchMedia('(min-width:1100px)').addEventListener('change', e => { if (e.matches) menuSet(false); });
 
 /* ================= Theme ================= */
 $('#theme').addEventListener('click', () => {
@@ -870,7 +845,6 @@ $('#theme').addEventListener('click', () => {
 
 /* ================= Boot ================= */
 function drawAll(animate) {
-  drawHero();
   drawPhones(false);
   drawAdobe(false);
   buildAv(1);
@@ -894,6 +868,6 @@ addEventListener('resize', () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   clearTimeout(rt);
-  rt = setTimeout(() => { drawHero(false); drawPhones(false); drawAdobe(false); buildAv(1); if (!piping) pipeEndState(); }, 150);
+  rt = setTimeout(() => { drawPhones(false); drawAdobe(false); buildAv(1); if (!piping) pipeEndState(); }, 150);
 });
 })();
