@@ -495,9 +495,9 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
   .rail.on-band a[aria-current]::before{background:var(--acc)}
   .rail.on-band a:focus-visible{outline-color:var(--acc)}
 }
-@media (min-width:1360px){
-  .rail{--rw:76px}
-  .rail a{font-size:11px;letter-spacing:0}
+@media (min-width:1400px){
+  .rail{--rw:80px}
+  .rail a{font-size:12px;letter-spacing:0}
   .rail a::before,.rail .rk{display:none}
   .rail a[aria-current]{text-decoration:underline;text-decoration-color:var(--acc-ink);text-decoration-thickness:2px;text-underline-offset:5px}
   .rail.on-band a[aria-current]{text-decoration-color:var(--acc)}
