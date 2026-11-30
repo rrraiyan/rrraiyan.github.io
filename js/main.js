@@ -473,19 +473,31 @@ function growAv() {
 }
 
 /* ================= Tender pipeline ================= */
-// Rests on its end state (about 40 notices left in Digest). The button replays the run.
+// Rests on its end state (100 dots fetched, 4 ranked in Digest: each dot is about 10 notices). The button replays the run.
 const pipe = $('#pipe'), dotsBox = $('#pipeDots'), stages = $$('#pipe .stage'), pipeBtn = $('#pipeRun'), pipeNote = $('#pipeNote');
-const PIPE_NOTE = pipeNote.textContent, KEPT = 40, FETCHED = 100;
+const PIPE_NOTE = pipeNote.textContent, FETCHED = 100, KEPT = 4;   // each dot is about 10 notices: 100 fetched, 4 kept
 let piping = false;
 function sbox(i) {
   const r = stages[i].getBoundingClientRect(), p = pipe.getBoundingClientRect();
   return { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height };
 }
-const rndIn = b => [b.x + 10 + Math.random() * (b.w - 26), b.y + 10 + Math.random() * (b.h * .58 - 10)];
-// j-th of KEPT dots laid out in a tidy grid inside a stage
-function gridAt(b, j) {
-  const pitch = b.w < 90 ? 12 : 14, cols = Math.max(3, Math.floor((b.w - 14) / pitch));
-  return [b.x + (b.w - cols * pitch + (pitch - 9)) / 2 + (j % cols) * pitch, b.y + 12 + Math.floor(j / cols) * pitch];
+// Fetch: the 100 dots in a tidy field; narrow stages get a finer grid
+function fetchAt(b, j) {
+  const narrow = b.w < 90, pitch = narrow ? 8 : 10, cols = Math.max(3, Math.floor((b.w - 16) / pitch));
+  return [b.x + (b.w - cols * pitch) / 2 + (j % cols) * pitch, b.y + 12 + Math.floor(j / cols) * pitch, narrow ? .7 : 1];
+}
+// Filter, Score, Digest: the 4 kept dots as rows
+const rowAt = (b, k) => [b.x + 12, b.y + 14 + k * 22];
+const barW = (b, k, kind) => Math.max(14, (b.w - 12 - 16 - 10) * (kind === 'sc' ? [.95, .8, .62, .45] : [.9, .7, .85, .6])[k]);
+function mk(cls, x, y, s = 1, o = 1) {
+  const d = document.createElement('i');
+  d.className = cls; d.style.transform = `translate(${x}px,${y}px) scale(${s})`; d.style.opacity = o; d._x = x; d._y = y;
+  dotsBox.appendChild(d); return d;
+}
+function mkBar(kind, b, k, o = 1) {
+  const [x, y] = rowAt(b, k), d = document.createElement('b');
+  d.className = kind; d.style.width = barW(b, k, kind) + 'px'; d.style.transform = `translate(${x + 16}px,${y + 3}px)`; d.style.opacity = o;
+  dotsBox.appendChild(d); return d;
 }
 function mv(d, x, y, o = {}) {
   const to = `translate(${x}px,${y}px) scale(${o.s ?? 1})`;
@@ -494,14 +506,15 @@ function mv(d, x, y, o = {}) {
   d.style.transform = to; d.style.opacity = o.o ?? 1; d._x = x; d._y = y;
   return a.finished;
 }
+// End state, a funnel left to right: 100 muted dots (~1,000 notices), 4 kept (~40), the same 4 scored, 4 ranked in the digest
 function pipeEndState() {
   dotsBox.innerHTML = '';
   stages.forEach((s, i) => s.classList.toggle('on', i === 3));
-  const b = sbox(3);
-  for (let j = 0; j < KEPT; j++) {
-    const d = document.createElement('i'), [x, y] = gridAt(b, j);
-    d.className = 'keep'; d.style.transform = `translate(${x}px,${y}px)`; d.style.opacity = 1;
-    dotsBox.appendChild(d);
+  const b0 = sbox(0), b1 = sbox(1), b2 = sbox(2), b3 = sbox(3);
+  for (let j = 0; j < FETCHED; j++) { const [x, y, s] = fetchAt(b0, j); mk('', x, y, s); }
+  for (let k = 0; k < KEPT; k++) {
+    mk('m', ...rowAt(b1, k)); mk('m', ...rowAt(b2, k)); mkBar('sc', b2, k);
+    mk('keep', ...rowAt(b3, k)); mkBar('ml', b3, k);
   }
   pipeNote.textContent = PIPE_NOTE;
 }
@@ -509,39 +522,33 @@ async function runPipe() {
   if (piping) return;
   piping = true; pipeBtn.setAttribute('aria-disabled', 'true');
   dotsBox.innerHTML = ''; stages.forEach(s => s.classList.remove('on'));
-  const N = FETCHED, keep = new Set();
-  while (keep.size < KEPT) keep.add(Math.floor(Math.random() * N));
-  const dots = [];
-  const b0 = sbox(0);
-  for (let i = 0; i < N; i++) {
-    const d = document.createElement('i');
-    const [x, y] = rndIn(b0);
-    d.style.transform = `translate(${x}px,${y}px) scale(0)`;
-    d.style.opacity = 1;
-    dotsBox.appendChild(d); dots.push(d);
-  }
+  const b0 = sbox(0), b1 = sbox(1), b2 = sbox(2), b3 = sbox(3);
+  const field = [];
+  for (let j = 0; j < FETCHED; j++) { const [x, y, s] = fetchAt(b0, j); const d = mk('', x, y, 0); d._s = s; field.push(d); }
   stages[0].classList.add('on');
   pipeNote.textContent = 'Fetching about 1,000 new notices from several portals…';
-  await Promise.all(dots.map((d, i) => { const [x, y] = rndIn(b0); return mv(d, x, y, { delay: i * 9, dur: 500 }); }));
-  await sleep(300);
+  await Promise.all(field.map((d, j) => mv(d, d._x, d._y, { s: d._s, delay: j * 9, dur: 400 })));
+  await sleep(400);
   stages[0].classList.remove('on'); stages[1].classList.add('on');
   pipeNote.textContent = 'Removing duplicates, then a keyword filter on titles, in English and Bangla…';
-  const b1 = sbox(1);
-  await Promise.all(dots.map((d, i) => { const [x, y] = rndIn(b1); return mv(d, x, y, { delay: i * 5 }); }));
-  await sleep(250);
+  const pick = new Set(); while (pick.size < KEPT) pick.add(Math.floor(Math.random() * FETCHED));
+  const f1 = [...pick].map(j => mk('m', field[j]._x, field[j]._y));
+  await Promise.all(f1.map((d, k) => mv(d, ...rowAt(b1, k), { delay: k * 120 })));
   pipeNote.textContent = 'About 1,000 → about 40 left.';
-  await Promise.all(dots.map((d, i) => keep.has(i) ? Promise.resolve()
-    : mv(d, d._x, d._y + 60, { o: 0, s: .4, delay: Math.random() * 300, dur: 600 })));
+  await sleep(500);
   stages[1].classList.remove('on'); stages[2].classList.add('on');
   pipeNote.textContent = 'An AI model rates each shortlisted tender\'s fit from 0 to 10 and writes a one-line reason.';
-  const b2 = sbox(2), kept = dots.filter((d, i) => keep.has(i));
-  await Promise.all(kept.map((d, j) => { const [x, y] = gridAt(b2, j); return mv(d, x, y, { delay: j * 20 }); }));
+  const f2 = f1.map(d => mk('m', d._x, d._y));
+  await Promise.all(f2.map((d, k) => mv(d, ...rowAt(b2, k), { delay: k * 120 })));
+  const sc = [0, 1, 2, 3].map(k => mkBar('sc', b2, k, 0));
+  await sleep(50); sc.forEach(d => { d.style.opacity = 1; });
   await sleep(700);
   stages[2].classList.remove('on'); stages[3].classList.add('on');
-  const b3 = sbox(3);
-  await Promise.all(kept.map((d, j) => { const [x, y] = gridAt(b3, j); return mv(d, x, y, { delay: j * 20 }); }));
-  kept.forEach(d => d.classList.add('keep'));
-  pipeNote.textContent = 'The ranked digest goes out by email, and the results are logged to the Google Sheet.';
+  const f3 = f2.map(d => mk('keep', d._x, d._y));
+  await Promise.all(f3.map((d, k) => mv(d, ...rowAt(b3, k), { delay: k * 120 })));
+  const ml = [0, 1, 2, 3].map(k => mkBar('ml', b3, k, 0));
+  await sleep(50); ml.forEach(d => { d.style.opacity = 1; });
+  pipeNote.textContent = PIPE_NOTE;
   pipeBtn.removeAttribute('aria-disabled'); piping = false;
 }
 pipeBtn.addEventListener('click', runPipe);
