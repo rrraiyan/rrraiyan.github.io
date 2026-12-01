@@ -246,7 +246,7 @@ const MODEL = {
   cols: ['Drivers', 'Operating build', 'Statements (per unit and combined)', 'Valuation', 'Decision metrics', 'Stress and controls'],
   nodes: [
     { id: 'sched', col: 0, label: 'Course schedule', desc: 'Sets which courses run and how often across the five years.' },
-    { id: 'pricing', col: 0, label: 'Market-benchmarked pricing', desc: 'Prices each course against what the market charges for similar training.' },
+    { id: 'pricing', col: 0, label: 'Market‑benchmarked pricing', desc: 'Prices each course against what the market charges for similar training.' },
     { id: 'seats', col: 0, label: 'Seats and batches', desc: 'How many students fit in a batch and how many batches run.' },
     { id: 'capex', col: 0, label: 'Equipment (capex)', desc: 'The upfront equipment each unit needs before it opens.' },
     { id: 'studio', col: 0, label: 'Studio bookings', desc: 'Hire shifts, podcast and reel editing, staffing and equipment.' },
@@ -259,7 +259,7 @@ const MODEL = {
     { id: 'is', col: 2, label: 'Income statement', desc: 'Profit for each unit and for both combined, year by year.' },
     { id: 'bs', col: 2, label: 'Balance sheet', desc: 'Assets, liabilities and equity for each year.' },
     { id: 'cf', col: 2, label: 'Cash flow statement', desc: 'The cash each unit generates or uses, which the valuation runs on.' },
-    { id: 'tax', col: 2, label: 'Tax with loss carry-forward', desc: 'Lets early losses reduce tax in later profitable years.' },
+    { id: 'tax', col: 2, label: 'Tax with loss carry‑forward', desc: 'Lets early losses reduce tax in later profitable years.' },
     { id: 'wacc', col: 3, label: 'Discount rate', desc: '20%, set by management' },
     { id: 'dcf', col: 3, label: 'Discounted cash flow', desc: "Discounts each year's cash flow to what it is worth today." },
     { id: 'npv', col: 4, label: 'NPV', desc: 'The value the investment adds today after paying for its capital.' },
@@ -283,7 +283,7 @@ const MODEL = {
   narr: ['Start with one batch of students.', 'Price the seats and work out what that batch earns and costs.', 'Scale the batches up into a year of revenue.',
     'Turn revenue and costs into profit.', 'Turn profit into cash.', "Discount each year's cash back to today.", 'Add it up into the number the decision rests on.']
 };
-const MAP_DEFAULT = 'Hover or tab to any part of the model to see what it does and what it connects to.';
+const MAP_DEFAULT = 'Select any part of the model to see what it does and what it connects to.';
 const MAP_TAP = 'Tap any part of the model to see what it does and what it connects to.';
 const mapDefault = () => matchMedia('(max-width: 759px)').matches ? MAP_TAP : MAP_DEFAULT;
 const mapBox = $('#modelMap'), mapRead = $('#mapReadout'), mapBtn = $('#mapPlay');
@@ -446,11 +446,12 @@ function drawAdobe(animate) {
   };
   adobeSet(adobeSel);
 }
-function selAdobe(i, quiet) { adobeSel = i; slider.value = i; adobeSet && adobeSet(i); if (!quiet) adobeText(i); }
+const ADOBE_H = ['7 days', '30 days', '60 days', '90 days', '180 days', '250 days'];
+function selAdobe(i, quiet) { adobeSel = i; slider.value = i; slider.setAttribute('aria-valuetext', ADOBE_H[i]); adobeSet && adobeSet(i); if (!quiet) adobeText(i); }
 slider.addEventListener('input', () => { adobeTouched = true; selAdobe(+slider.value); });
 adobeText(0);
 async function adobeSweep() {
-  for (let i = 1; i <= 5 && !adobeTouched; i++) { await sleep(900); if (!adobeTouched) selAdobe(i, true); }
+  for (let i = 1; i <= 5 && !adobeTouched; i++) { await sleep(900); if (!adobeTouched) selAdobe(i); }
   await sleep(900);
   if (!adobeTouched) selAdobe(0);
 }
@@ -686,7 +687,7 @@ function h(tag, attrs, parent) {
 }
 function buildMatrix() {
   const box = $('#mx'), read = $('#mxRead');
-  const DEF = 'Hover or tab to a research area or a method.';
+  const DEF = 'Select a research area or a method.';
   const cells = []; // [row][col]
   const tbl = h('table', { class: 'mx' }, box);
   const head = h('tr', {}, h('thead', {}, tbl));
@@ -727,13 +728,6 @@ safe(()=>buildMatrix());
 
 /* ================= Gantt ================= */
 const G = [
-  { role: 'Co-Founder', org: 'Parrot', orgDesc: 'an AI coach for mock interviews and IELTS speaking', s: '2026-10', e: '2026-11',
-    scope: 'Co-founded with Jubaid Hasan and Farhan Ashraf, and shaped the product from idea to a launch-ready build.',
-    groups: [
-      { label: 'Product', items: ["Defined the scope and target users, mapped the user journeys and designed the interface for mock interviews built around a candidate's CV and target job, with follow-up questions, scoring and a stronger model answer for every response."] },
-      { label: 'Strategy', items: ['Researched competitors, APIs, domains and scalability, and drafted the pricing and marketing plans.'] },
-      { label: 'Testing', items: ['Ran product testing before launch.'] }],
-    chips: ['Product strategy', 'UX design', 'Market research', 'Go-to-market'] },
   { role: 'Intern, Public and Private Sector Partnerships', org: 'BuildNation Limited', orgDesc: 'a Dhaka training and consultancy company', s: '2026-08', e: '2026-11',
     scope: 'Partnerships, investment analysis and digital projects, reporting to the partnerships lead.',
     groups: [
@@ -741,7 +735,7 @@ const G = [
       { label: 'Partnerships and funding', items: ['Researched grant, partnership and tender opportunities across public, private and international organizations, presented a shortlist to senior management, and registered the company on national and international procurement platforms.'] },
       { label: 'Automation', items: ['Built an AI agent that screens those platforms every day and sends staff a ranked digest of relevant tenders.'] },
       { label: 'Digital products', items: ["Designed the company website's interface and directed its build with the external vendor on design and content. Mapped user journeys for a new learning platform and built the acceptance-testing tracker used to hold vendors to the agreed scope."] },
-      { label: 'Programs', items: ['Helped plan and coordinate AI upskilling programs for corporate clients, and designed the e-brochures for the company\'s flagship programs, Rethinking Leadership in the Age of Disruption and the AI Proficiency Accelerator (AIPA).'] }],
+      { label: 'Programs', items: ['Helped plan and coordinate AI upskilling programs for corporate clients, and designed the e-brochures for the company\'s flagship upskilling programs.'] }],
     chips: ['Investment appraisal', 'Partnerships', 'Vendor management', 'Process automation', 'User acceptance testing'] },
   { role: 'AI Trainer', org: 'Talent Technologies and Solutions', s: '2026-05', e: '2026-08',
     scope: 'Quality assurance on training data for AI language systems.',
@@ -756,27 +750,14 @@ const G = [
     chips: ['Financial analysis', 'Credit risk', 'Survey design', 'Mixed-methods research'] },
 ];
 const gBox = $('#gantt'), gDet = $('#ganttDetail');
-const mi = s => +s.slice(0, 4) * 12 + (+s.slice(5, 7) - 1);
-const A0 = mi('2024-06'), A1 = mi('2026-12');
-const pos = s => Math.max(0, (mi(s) - A0) / (A1 - A0) * 100);
 const span = (s, e) => {
   const f = s => MON[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
   return f(s) + ' to ' + f(e);
 };
 function buildGantt() {
-  let h = '<div class="g-axis"><span class="g-lab"></span><div class="g-track">';
-  ['2024-07', '2025-01', '2025-07', '2026-01', '2026-07'].forEach(t => {
-    h += `<span style="left:${pos(t)}%">${t.endsWith('01') ? t.slice(0, 4) : (t === '2024-07' ? 'Jul 2024' : 'Jul')}</span>`;
-  });
-  h += '</div></div>';
-  G.forEach((r, i) => {
-    const l = pos(r.s), w = pos(r.e) - l;
-    h += `<button class="g-row" type="button" data-i="${i}" aria-controls="ganttDetail" aria-current="false">
-      <span class="g-lab"><b>${r.role}</b><small>${r.org}</small></span>
-      <span class="g-track"><span class="g-bar" style="left:${l}%;width:${w}%">${mi(r.s) < A0 ? '<em>← since 2022</em>' : ''}</span></span>
-    </button>`;
-  });
-  gBox.innerHTML = h;
+  gBox.innerHTML = G.map((r, i) => `<button class="g-row" type="button" data-i="${i}" aria-controls="ganttDetail" aria-current="false">
+      <b>${r.role}</b><small>${r.org}</small><span class="g-when">${span(r.s, r.e)}</span>
+    </button>`).join('');
   $$('.g-row').forEach(b => b.addEventListener('click', () => gSel(+b.dataset.i)));
 }
 function gSel(i) {
@@ -790,10 +771,6 @@ function gSel(i) {
     ${r.chips.length ? `<p class="gd-k">Skills</p><ul class="chips">${r.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}`;
 }
 safe(() => { buildGantt(); gSel(0); });
-if (!reduce && gBox.getBoundingClientRect().top >= innerHeight) {
-  gBox.classList.add('pre');   // bars rest full; they only grow in when the timeline starts below the fold
-  once(gBox, () => gBox.classList.add('in'), 0.3);
-}
 
 /* ================= Count-up ================= */
 $$('[data-count]').forEach(n => {
@@ -830,7 +807,8 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
 }), { rootMargin: '-45% 0px -50% 0px' });
-['finance', 'forecasting', 'agentic', 'research', 'experience', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
+['finance', 'forecasting', 'agentic', 'ventures', 'tools', 'research', 'experience', 'contact'].forEach(id => sio.observe(document.getElementById(id)));
+$$('.hero, .numbers, .skills, .beyond').forEach(el => sio.observe(el));   // no nav link: clears the highlight
 
 // Menu panel under 1100px: same links, Escape or a link click closes it
 const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
@@ -897,5 +875,23 @@ addEventListener('resize', () => {
   lastW = innerWidth;
   clearTimeout(rt);
   rt = setTimeout(drawAll, 150);
+});
+
+/* Small tab groups: one tab stop each, arrow keys move between options */
+['#phoneTabs', '#irTabs', '#phases'].forEach(sel => {
+  const g = $(sel); if (!g) return;
+  const bs = [...g.querySelectorAll('button')];
+  const sync = () => bs.forEach(b => { b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+  sync();
+  new MutationObserver(sync).observe(g, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  g.addEventListener('keydown', e => {
+    const i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const k = e.key; let n = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % bs.length;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + bs.length) % bs.length;
+    else if (k === 'Home') n = 0; else if (k === 'End') n = bs.length - 1;
+    if (n === null) return;
+    e.preventDefault(); bs[n].focus(); bs[n].click();
+  });
 });
 })();
