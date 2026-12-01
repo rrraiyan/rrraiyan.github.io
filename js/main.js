@@ -52,6 +52,16 @@ function chartOpened(id) {
   if (id === 'adobe' && first) adobeSweep();
 }
 const accordion = () => matchMedia('(max-width: 699px)').matches;
+// marigold bar that glides to the selected project tab
+function placeInd(wrap) {
+  const list = wrap.querySelector('.ptablist'); if (!list) return;
+  let ind = list.querySelector('.ptab-ind');
+  if (!ind) { ind = document.createElement('span'); ind.className = 'ptab-ind'; ind.setAttribute('aria-hidden', 'true'); list.appendChild(ind); list.classList.add('has-ind'); }
+  const t = list.querySelector('.ptab[aria-selected="true"]'); if (!t || accordion()) return;
+  ind.style.width = t.offsetWidth + 'px';
+  ind.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+  if (!ind.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
+}
 function openProject(id, opts = {}) {
   const panel = document.getElementById(id);
   if (!panel || panel.getAttribute('role') !== 'tabpanel') return false;
@@ -63,6 +73,8 @@ function openProject(id, opts = {}) {
   });
   wrap.querySelectorAll(':scope > [role="tabpanel"]').forEach(p => { p.hidden = p.id !== id; });
   if (!was) chartOpened(id);
+  if (!was && opts.anim !== false) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+  placeInd(wrap);
   if (opts.scroll) {
     const t = accordion() ? document.getElementById('tab-' + id) : wrap;
     scrollTo({ top: t.getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - (accordion() ? 12 : 20), behavior: opts.instant ? 'instant' : 'auto' });
@@ -97,7 +109,10 @@ $$('.ptabs-wrap').forEach(wrap => {
   const sel = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
   tabs.forEach(t => { t.tabIndex = t === sel ? 0 : -1; });
   wrap.querySelectorAll(':scope > [role="tabpanel"]').forEach(p => { p.hidden = p.id !== sel.getAttribute('aria-controls'); });
+  placeInd(wrap);
 });
+addEventListener('resize', () => $$('.ptabs-wrap').forEach(placeInd), { passive: true });
+document.fonts && document.fonts.ready.then(() => $$('.ptabs-wrap').forEach(placeInd));
 function applyHash(opts) {
   const id = decodeURIComponent(location.hash.slice(1));
   return id ? openProject(id, opts) : false;
@@ -760,15 +775,35 @@ function buildGantt() {
     </button>`).join('');
   $$('.g-row').forEach(b => b.addEventListener('click', () => gSel(+b.dataset.i)));
 }
+let gFirst = true;
+function gInd() {
+  const row = gBox.querySelector('.g-row[aria-current="true"]'); if (!row) return;
+  let ind = gBox.querySelector('.g-ind');
+  if (!ind) { ind = document.createElement('span'); ind.className = 'g-ind'; ind.setAttribute('aria-hidden', 'true'); gBox.appendChild(ind); gBox.classList.add('has-ind'); }
+  ind.style.height = (row.offsetHeight - 20) + 'px';
+  ind.style.transform = 'translateY(' + (row.offsetTop + 10) + 'px)';
+  if (!ind.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('ready')));
+}
+addEventListener('resize', () => gInd(), { passive: true });
 function gSel(i) {
   $$('.g-row').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i ? 'true' : 'false'));
-  const r = G[i];
+  gInd();
+  const r = G[i], h0 = gDet.offsetHeight;
   gDet.innerHTML = `<h3 class="gd-role">${r.role}</h3>
     <p class="gd-org"><b>${r.org}</b>${r.orgDesc ? ', ' + r.orgDesc : ''}</p>
     <p class="gd-when">${span(r.s, r.e)}</p>
     ${r.scope ? `<p class="gd-scope">${r.scope}</p>` : ''}
     <div class="gd-groups">${r.groups.map(g => `<div class="gd-g${g.label ? '' : ' plain'}">${g.label ? `<p class="gd-k">${g.label}</p>` : ''}<div>${g.items.map(t => `<p>${t}</p>`).join('')}</div></div>`).join('')}</div>
     ${r.chips.length ? `<p class="gd-k">Skills</p><ul class="chips">${r.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}`;
+  if (gFirst) { gFirst = false; return; }
+  const ease = 'cubic-bezier(.16,1,.3,1)';
+  if (reduce) { gDet.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 200 }); return; }
+  const h1 = gDet.offsetHeight;
+  if (h1 !== h0) {
+    gDet.style.overflow = 'hidden';
+    gDet.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: ease }).onfinish = () => { gDet.style.overflow = ''; };
+  }
+  [...gDet.children].forEach((c, k) => c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 40 + k * 35, easing: ease, fill: 'backwards' }));
 }
 safe(() => { buildGantt(); gSel(0); });
 
@@ -894,4 +929,11 @@ addEventListener('resize', () => {
     e.preventDefault(); bs[n].focus(); bs[n].click();
   });
 });
+
+/* Capability cards: the soft light follows the pointer */
+$$('a.cap').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true }));
 })();

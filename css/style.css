@@ -118,12 +118,15 @@ b{font-weight:600}
 :root[data-theme="dark"] .hero h1 em{color:var(--c-main)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{color:var(--c-main)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero-grid .cta{margin-top:4px}
 .hero-side{min-width:0}
 @media (min-width:900px){
-  .hero-grid{grid-template-columns:auto minmax(0,1fr);gap:0 clamp(40px,6vw,88px);align-items:last baseline}
+  .hero-grid{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vh,44px) clamp(40px,6vw,88px);align-items:last baseline}
+  .hero-grid .cta,.hero-grid .hero-contact{align-self:center;margin-top:0}
 }
 .lede{font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);margin:0}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:clamp(28px,4vh,44px)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 40px}
 figcaption{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
 figcaption .hint{flex-basis:100%;color:var(--muted)}
 .key{display:inline-flex;align-items:center;gap:7px}
@@ -136,7 +139,7 @@ figcaption .hint{flex-basis:100%;color:var(--muted)}
 @media (min-width:1100px){.cap-grid{grid-template-columns:repeat(4,1fr)}}
 a.cap{display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 var(--line);
   color:inherit;text-decoration:none;transition:border-color .25s,transform .25s var(--ease)}
-a.cap:hover{border-color:var(--main);transform:translateY(-3px);box-shadow:0 10px 24px -14px var(--main)}
+a.cap:hover{border-color:var(--main);box-shadow:0 10px 24px -14px var(--main)}
 a.cap:hover .cap-ev{color:var(--ink)}
 a.cap:hover .arr{transform:translateX(5px)}
 .cap-ev .arr{display:inline-block;transition:transform .25s var(--ease)}
@@ -600,7 +603,7 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .ptab[aria-selected="true"] .pt-h{font-weight:600}
 .band .ptab{background:var(--card);color:var(--ink);border-color:var(--line);border-top-color:var(--line);box-shadow:0 1px 0 rgba(0,0,0,.2);
   transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
-.band .ptab:hover{transform:translateY(-3px);border-top-color:var(--sec);box-shadow:0 14px 26px -14px rgba(0,0,0,.55)}
+.band .ptab:hover{border-top-color:var(--sec);box-shadow:0 14px 26px -14px rgba(0,0,0,.55)}
 .band .ptab[aria-selected="true"]{border-top-color:var(--acc);border-color:var(--acc);box-shadow:0 14px 26px -14px rgba(0,0,0,.55)}
 .band .pt-k{color:var(--sec)}
 @media (prefers-reduced-motion:reduce){.band .ptab:hover{transform:none}}
@@ -643,3 +646,81 @@ p,.lede,.area-sub,.contact-line{text-wrap:pretty}
 .tools.flow.plain div{font-size:15px;color:var(--ink)}
 .tools.flow.plain .st{background:var(--c-main);border-color:var(--c-main)}
 .try-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-left:12px}
+
+/* ---------- Contact: live products + get in touch ---------- */
+.contact .contact-h{max-width:none;margin:0 0 56px}
+.live,.touch{margin-top:0}
+.touch{margin-top:64px}
+.contact .live .kicker,.contact .touch .kicker{margin:0 0 20px}
+.live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.live-grid{grid-template-columns:minmax(0,1fr)}}
+.live-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:148px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.2);border-radius:var(--r);color:var(--main-ink);text-decoration:none;
+  background:rgba(255,255,255,.03);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.live-card b{font:500 clamp(19px,1.5vw,22px)/1.2 var(--f-display);letter-spacing:-.01em;margin-top:6px}
+.live-d{font-size:15px;line-height:1.45;opacity:.82}
+.live-go{position:absolute;top:18px;right:20px;font-size:18px;transition:transform .3s var(--ease)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}
+.live-card:hover,.live-card:focus-visible{background:rgba(255,255,255,.08);border-color:var(--acc)}
+.live-card:hover .live-go,.live-card:focus-visible .live-go{transform:translate(3px,-3px)}
+.live-card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.live-card:hover .live-dot,.live-card:focus-visible .live-dot{animation:livePulse 1.6s var(--out) infinite}}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.live-card,.live-go{transition:none}.live-card:hover{transform:none}}
+
+/* ---------- Motion: calm, confident arrivals; state changes glide; nothing bounces ---------- */
+:root{--out:cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* hero entrance */
+.hero-name .ln{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .hero .eyebrow{animation:fadeIn .6s var(--out) both}
+  .hero-name .ln{animation:rise .85s var(--out) both;animation-delay:.08s}
+  .hero-name .ln + .ln{animation-delay:.2s}
+  .hero-side{animation:rise .75s var(--out) both;animation-delay:.34s}
+  .hero-grid .cta{animation:rise .75s var(--out) both;animation-delay:.42s}
+  .hero-grid .hero-contact{animation:rise .75s var(--out) both;animation-delay:.48s}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){
+  .cap-grid .cap{animation:rise .75s var(--out) both;animation-delay:.56s}
+  .cap-grid .cap:nth-child(2){animation-delay:.62s}
+  .cap-grid .cap:nth-child(3){animation-delay:.68s}
+  .cap-grid .cap:nth-child(4){animation-delay:.74s}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-name .ln,.hero-side,.hero-grid .cta,.hero-grid .hero-contact{animation:fadeIn .4s ease both}
+}
+
+/* capability cards: light follows the cursor, the card stays still, its arrow moves */
+a.cap{position:relative;isolation:isolate;overflow:hidden}
+a.cap::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s var(--out);
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--acc) 20%,transparent),transparent 70%)}
+a.cap:hover::before,a.cap:focus-visible::before{opacity:1}
+a.cap{padding-bottom:48px}
+.cap-go{position:absolute;bottom:20px;right:22px;font-size:20px;line-height:1;color:var(--acc-ink);transition:transform .3s var(--out)}
+a.cap:hover .cap-go,a.cap:focus-visible .cap-go{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){a.cap:hover .cap-go{transform:none}}
+
+/* project tabs: one marigold bar glides to the selected tab, the panel settles in */
+.ptablist{position:relative}
+.ptab-ind{position:absolute;left:0;top:0;height:4px;width:0;border-radius:10px 10px 0 0;background:var(--acc);pointer-events:none;z-index:2;opacity:0}
+.ptab-ind.ready{opacity:1;transition:transform .5s var(--out),width .5s var(--out)}
+@media (min-width:700px){
+  .ptablist.has-ind .ptab[aria-selected="true"]{border-top-color:var(--line)}
+  .band .ptablist.has-ind .ptab[aria-selected="true"]{border-top-color:var(--line)}
+}
+@media (max-width:699px){.ptab-ind{display:none}}
+@media (prefers-reduced-motion:no-preference){[role="tabpanel"].enter{animation:panelIn .5s var(--out) both}}
+@media (prefers-reduced-motion:reduce){[role="tabpanel"].enter{animation:fadeIn .25s ease both}.ptab-ind.ready{transition:none}}
+
+/* experience: the selection bar slides between roles */
+.gantt{position:relative}
+.g-ind{position:absolute;left:0;top:0;width:4px;height:0;border-radius:2px;background:var(--main);pointer-events:none;opacity:0}
+.g-ind.ready{opacity:1;transition:transform .45s var(--out),height .45s var(--out)}
+:root[data-theme="dark"] .g-ind{background:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-ind{background:var(--acc)}}
+.gantt.has-ind .g-row[aria-current="true"]::before{background:transparent}
+@media (prefers-reduced-motion:reduce){.g-ind.ready{transition:none}}
