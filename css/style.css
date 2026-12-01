@@ -275,13 +275,11 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .av-bar{display:block;height:100%;border-radius:4px}
 .av-bar.fc{background:var(--c-acc)}
 .av-bar.real{background:var(--ink)}
-.av-gap{margin:0;min-height:56px;display:flex;align-items:center;padding-left:calc(var(--x) + 10px)}
-.av-gap span{font:600 13px/1 var(--f-mono);color:var(--acc-ink);white-space:nowrap}
-.av-ref{left:var(--x);position:absolute;top:58px;bottom:58px;width:0;border-left:2px dashed var(--ink);z-index:1;transform:translateX(-1px)}
+.av-row+.av-row{margin-top:22px}
+.av-over{margin-left:10px;font:600 13px/1 var(--f-mono);color:var(--acc-ink);white-space:nowrap}
 @container (max-width:479px){
   .av-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
   .av-steps li:nth-child(2)::after{display:none}
-  .av-gap{padding:0 calc(100% - var(--x) + 10px) 0 0;justify-content:flex-end}
 }
 
 /* ---------- Video pipeline stepper ---------- */
@@ -654,3 +652,6 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 .tool .chips{margin-top:0}
 .paper-text .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:22px 0 10px}
 .paper-text .chips-k + .chips{margin-top:0}
+
+p,.lede,.area-sub,.contact-line{text-wrap:pretty}
+#tools .card h3{font-size:clamp(21px,1.65vw,24px)}

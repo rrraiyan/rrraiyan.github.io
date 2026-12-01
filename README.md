@@ -15,9 +15,13 @@ Raiyan Razi Rahman's interactive portfolio. Plain HTML, CSS and JavaScript: no b
 ## Sections
 Top nav with area links (a Menu button below 1100px), no side rail. Then:
 - Hero and Numbers.
-- Work, in four areas, each with project tabs (an accordion below 700px). Project hash links open that tab, for example `/#avatar`, `/#tripmate` or `/#research-c` opens the tab, scrolls to its area and draws its chart.
-- Research (three papers, with the survey gap, policy phases and methods matrix).
-- Experience (timeline and education).
+- Finance.
+- Forecasting, with project tabs (an accordion below 700px). Project hash links open that tab, for example `/#avatar`, `/#tripmate` or `/#research-c` opens the tab, scrolls to its area and draws its chart.
+- Agentic AI, with project tabs.
+- Ventures (Parrot).
+- Tools I built (UAT tracker, GRE Practice Centre).
+- Research, with tabs, the framework stepper, policy phases and methods matrix.
+- Experience.
 - Toolkit.
 - Outside work.
 - Contact, on a dark green band: one main action (open the forecasting dashboard), two quieter live demos (travel agent, GRE practice tests), and four rows: email (with a Copy button), CV, LinkedIn and GitHub. The email address also appears in the hero.
