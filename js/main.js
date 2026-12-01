@@ -821,11 +821,6 @@ $$('[data-count]').forEach(n => {
 const rio = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); rio.unobserve(e.target); }
 }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-if (!reduce) $$('.rv').forEach(n => {
-  if (n.getBoundingClientRect().top < innerHeight) return;
-  n.classList.add('pre');
-  rio.observe(n);
-});
 
 const nav = $('#nav'), bar = $('#progress');
 const links = $$('.nav nav a');
