@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E4A3B'/%3E%3Cpath d='M6 22 L12 15 L17 18 L26 8' stroke='%23E3A72F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -39,12 +39,16 @@
 <!-- ============ HERO ============ -->
 <section class="hero wrap">
   <p class="eyebrow rv">Finance <i>×</i> Data <i>×</i> Applied AI <span class="dot-sep">·</span> Dhaka</p>
-  <h1 class="rv">Raiyan<br>Razi <em>Rahman</em></h1>
-  <p class="lede rv">I have hands-on experience across finance, data and applied AI. I've built investment cases, demand forecasts and AI agents that businesses can act on, and I enjoy research and working with teams beyond my own, from programs and partnerships to outside vendors. I studied finance and data analytics at IBA, University of Dhaka.</p>
-  <div class="cta rv">
-    <a class="btn primary" href="#finance">See the work <span aria-hidden="true">↓</span></a>
-    <a class="btn ghost" href="Raiyan_Razi_Rahman_CV.pdf" download target="_blank" rel="noopener">Download CV</a>
-    <a class="mail-link" href="mailto:raiyanrazirahman@gmail.com">raiyanrazirahman@gmail.com</a>
+  <div class="hero-grid">
+    <h1 class="rv">Raiyan<br>Razi <em>Rahman</em></h1>
+    <div class="hero-side">
+      <p class="lede rv">I have hands-on experience across finance, data and applied AI. I've built investment cases, demand forecasts and AI agents that businesses can act on, and I enjoy research and working with teams beyond my own, from programs and partnerships to outside vendors. I studied finance and data analytics at IBA, University of Dhaka.</p>
+      <div class="cta rv">
+        <a class="btn primary" href="#finance">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="Raiyan_Razi_Rahman_CV.pdf" download target="_blank" rel="noopener">Download CV</a>
+        <a class="mail-link" href="mailto:raiyanrazirahman@gmail.com">raiyanrazirahman@gmail.com</a>
+      </div>
+    </div>
   </div>
 
   <div class="cap-grid">
@@ -187,7 +191,7 @@
     <div class="ch-fig rv">
       <div class="card">
         <p class="readout"><strong>First-week U.S. gross</strong>Forecast for a 3,800-theater release, the size the film opened at</p>
-        <div class="chart" id="avChart"></div>
+        <div id="avChart" role="img" aria-label="Pipeline: 12,000+ films scraped, 11 models tested, tested on the previous film, franchise multiplier. Result: my forecast of $181.7M was 18% above the actual first-week gross of $153.8M."></div>
         <p class="fine" id="avNote">Actual: $153.8M, Dec 19 to 25, 2025, on 3,800 opening theaters (The Numbers).</p>
       </div>
     </div>
@@ -331,16 +335,15 @@
     <div class="ch-fig rv">
       <div class="card yt-card">
         <ol class="steps" id="vidSteps" aria-label="The eight steps, from topic to approved video">
-          <li><button type="button"><b>Plan</b></button><p>Breaks the topic into research questions.</p></li>
-          <li><button type="button"><b>Research</b></button><p>Reads source articles and keeps the relevant passages.</p></li>
-          <li><button type="button"><b>Script</b></button><p>Writes the script with a source quote behind every claim.</p></li>
-          <li><button type="button"><b>Verify</b></button><p>Rejects any quote that isn't in its source.</p></li>
-          <li><button type="button"><b>Voice</b></button><p>Narrates the script and checks the audio against it word by word.</p></li>
-          <li><button type="button"><b>Pictures</b></button><p>Finds a picture for each line and scores how well it fits.</p></li>
-          <li><button type="button"><b>Render</b></button><p>Adds captions and motion, then renders the video and reels in the cloud.</p></li>
-          <li class="human"><button type="button"><b>Review</b></button><p>I watch it and approve it.</p></li>
+          <li><button type="button"><b>Research</b><span>Reads the sources and keeps the relevant passages.</span></button></li>
+          <li><button type="button"><b>Script</b><span>Writes the script with a source behind every claim.</span></button></li>
+          <li><button type="button"><b>Verify</b><span>Rejects any script with an unverified claim, then AI reviews facts and policy.</span></button></li>
+          <li><button type="button"><b>Voice</b><span>Narrates and checks the audio against the script word by word.</span></button></li>
+          <li><button type="button"><b>Visuals</b><span>Matches each line with the most relevant licensed picture or clip.</span></button></li>
+          <li><button type="button"><b>Render</b><span>Adds captions and motion, renders the video and reels in the cloud.</span></button></li>
+          <li class="human"><button type="button"><b>Review</b><span>I approve every video from the dashboard.</span></button></li>
+          <li><button type="button"><b>Reply</b><span>Drafts replies to viewers and learns from every approval.</span></button></li>
         </ol>
-        <p class="step-detail" id="vidDetail"></p>
       </div>
     </div>
   </article>
@@ -458,17 +461,15 @@
       <div class="paper-fig rv">
         <div class="card dark-card">
           <div class="tabs on-dark" role="tablist" aria-label="Report view" id="irTabs">
-            <button role="tab" aria-selected="true" data-v="gap">The gap</button>
+            <button role="tab" aria-selected="true" data-v="build">How it was built</button>
             <button role="tab" aria-selected="false" data-v="fw">The framework</button>
           </div>
-          <div id="irGap">
-            <div class="toggle-row" role="group" aria-label="Survey answer">
-              <button type="button" class="chip" aria-pressed="true" data-k="said">Rated checking AI output essential</button>
-              <button type="button" class="chip" aria-pressed="false" data-k="did">Used AI output without reviewing it</button>
-            </div>
-            <p class="gap-num" id="gapNum" aria-live="polite"></p>
-            <div class="dots44" id="dots44" aria-hidden="true"></div>
-            <p class="fine">Survey of 44 professionals; "without reviewing it" means at least once in the past month. Separately, only 2 of 18 Bangladeshi AI course outlines name a way of checking AI output.</p>
+          <div id="irBuild">
+            <ol class="build" aria-label="Three stages">
+              <li><span class="bn" aria-hidden="true">1</span><div><b>International frameworks</b><p>Ten frameworks from governments, intergovernmental and standards bodies, coded into one draft.</p></div></li>
+              <li><span class="bn" aria-hidden="true">2</span><div><b>Bangladesh context</b><p>Tested against national law, policy, skills standards and AI course outlines.</p></div></li>
+              <li><span class="bn" aria-hidden="true">3</span><div><b>Practitioner review</b><p>Reviewed by working professionals, then refined into the proposed framework.</p></div></li>
+            </ol>
           </div>
           <div id="irFw" hidden>
             <ol class="domains" id="domains"></ol>
@@ -619,6 +620,6 @@
 </footer>
 
 <script src="js/data.js?v=18"></script>
-<script src="js/main.js?v=20"></script>
+<script src="js/main.js?v=21"></script>
 </body>
 </html>

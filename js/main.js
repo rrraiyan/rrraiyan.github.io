@@ -95,11 +95,6 @@ function timeChart(box, opt) {
   const ph = el('path', { d: line(0, hn), style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
   const pf = el('path', { 'data-role': 'forecast', d: line(hn - 1, n), style: 'fill:none;stroke:var(--c-acc);stroke-width:2.2;stroke-linejoin:round' }, svg);
 
-  if (opt.pulse) {
-    const lp = pts[n - 1];
-    el('circle', { cx: x(n - 1), cy: y(lp.v), r: 5, class: 'pulse', style: 'fill:var(--c-acc)' }, svg);
-    el('circle', { cx: x(n - 1), cy: y(lp.v), r: 4, style: 'fill:var(--c-acc);stroke:var(--ground);stroke-width:2' }, svg);
-  }
   if (animate) {
     // whole draw-in finishes inside about 1s, so a jump to #phones shows the end state almost at once
     drawIn(ph, 650);
@@ -377,57 +372,26 @@ async function adobeSweep() {
 /* ================= Avatar post-mortem ================= */
 const AV = D.avatar, avBox = $('#avChart');
 const AVS = AV.scenarios.find(sc => sc.theaters === 3800);   // the size the film opened at
-// k scales every value from 0 to 1: buildAv(1) is the end state, buildAv(k < 1) a frame of the grow-in
+const AV_STEPS = ['12,000+ films scraped', '11 models tested', 'Tested on the previous film', 'Franchise multiplier'];
+// Built once; the bars are plain boxes sized in percent, so they follow the card width. k scales both bars from 0 to 1 (the grow-in).
 function buildAv(k = 1) {
-  avBox.innerHTML = '';
-  const W = avBox.clientWidth, H = avBox.clientHeight;
-  if (!W) return;
-  const narrow = W < 520;
-  const m = { l: 46, r: 8, t: 58, b: 46 }, ymax = 200e6;
-  const bw = (W - m.l - m.r) / 4, w = bw * (narrow ? .62 : .5);
-  const cx = i => m.l + bw * (i + .5);
-  const y = v => H - m.b - v / ymax * (H - m.t - m.b);
-  const svg = el('svg', { class: 'c', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'Bar chart of first-week U.S. gross. Raw model $103M, correction +$79M, my forecast $182M, actual $153.8M. The raw model was 33% under the actual and the forecast 18% over.' }, avBox);
-  const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'ax' }, svg);
-  for (let v = 0; v <= ymax; v += 50e6) {
-    el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g);
-    el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = v ? fmtM(v) : '0';
+  const fc = AVS.final, act = AV.actual, over = Math.round((fc / act - 1) * 100);
+  if (!avBox.firstChild) {
+    avBox.innerHTML = `<ol class="av-steps">${AV_STEPS.map((t, i) => `<li><span class="n">${i + 1}</span>${t}</li>`).join('')}</ol>
+      <div class="av-bars">
+        <div class="av-row"><p class="av-lab">My forecast <b>$${(fc / 1e6).toFixed(1)}M</b></p><div class="av-track"><i class="av-bar fc"></i></div></div>
+        <p class="av-gap"><span>${over}% above</span></p>
+        <div class="av-row"><p class="av-lab">Actual first week <b>$${(act / 1e6).toFixed(1)}M</b></p><div class="av-track"><i class="av-bar real"></i></div></div>
+        <i class="av-ref"></i>
+      </div>`;
+    avBox.querySelector('.av-bars').style.setProperty('--x', (act / fc * 100) + '%');
   }
-  const base = AVS.base * k, fin = AVS.final * k, act = AV.actual * k;
-  const pct = v => { const d = Math.round((v / AV.actual - 1) * 100); return (d < 0 ? '−' : '+') + Math.abs(d) + '%'; };
-  const bar = (i, a, b, attrs) => el('rect', Object.assign({ 'data-bar': i, x: cx(i) - w / 2, width: w, rx: 3,
-    y: y(Math.max(a, b)), height: Math.max(0, Math.abs(y(a) - y(b))) }, attrs), svg);
-  bar(0, 0, base, { style: 'fill:var(--c-main)' });
-  bar(1, base, fin, { style: 'fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 3' });   // floating outline: the correction
-  bar(2, 0, fin, { style: 'fill:var(--c-acc)' });                                                       // the result
-  bar(3, 0, act, { style: 'fill:var(--ink)' });
-  [[0, base, 1], [1, fin, 2]].forEach(([a, v, b]) => el('line', { x1: cx(a) + w / 2, x2: cx(b) - w / 2, y1: y(v), y2: y(v), style: 'stroke:var(--muted);stroke-dasharray:3 3' }, svg));
-  // dashed line at the actual
-  el('line', { 'data-role': 'actual-line', x1: m.l, x2: W - m.r, y1: y(act), y2: y(act), style: 'stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4' }, svg);
-  // category labels, two lines so they fit a narrow column
-  [['Raw', 'model'], ['Correction'], ['My', 'forecast'], ['Actual', 'first week']].forEach((ln, i) => {
-    const t = el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl m' }, svg);
-    ln.forEach((word, j) => el('tspan', { x: cx(i), y: H - 26 + j * 15 }, t).textContent = word);
-  });
-  // value labels; the eye lands on the forecast and the actual (larger, bolder)
-  const val = (i, top, text, big, delta) => {
-    const t = el('text', { x: cx(i), y: y(top) - 8, 'text-anchor': 'middle', class: 'lbl' + (big ? ' big' : '') }, svg);
-    t.textContent = text;
-    if (delta) {
-      const d = el('text', { x: cx(i), 'text-anchor': 'middle', class: 'lbl m dl' }, svg);
-      const lines = [narrow ? delta.split(' ')[0] : delta];   // narrow: just the percent (the aria-label and note carry the rest)
-      lines.forEach((l, j) => el('tspan', { x: cx(i), y: y(top) - (big ? 28 : 26) - (lines.length - 1 - j) * 14 }, d).textContent = l);
-    }
-  };
-  val(0, base, fmtM(AVS.base), false, pct(AVS.base) + ' vs actual');
-  val(1, fin, '+' + fmtM(AVS.final - AVS.base), false);
-  val(2, fin, fmtM(AVS.final), true, pct(AVS.final) + ' vs actual');
-  val(3, act, '$' + (AV.actual / 1e6).toFixed(1) + 'M', true);
+  avBox.querySelector('.fc').style.width = (100 * k) + '%';
+  avBox.querySelector('.real').style.width = (act / fc * 100 * k) + '%';
 }
 // grow-in is an enhancement only: the end state is already drawn on load
 function growAv() {
-  if (reduce) return;
+  if (reduce) { buildAv(1); return; }
   tween(800, e => buildAv(e), () => buildAv(1));
 }
 
@@ -545,13 +509,12 @@ agentBtn.addEventListener('click', runAgent);
 
 /* ================= Video pipeline stepper ================= */
 // Rests on step 1. Auto-advances once through, only while in view; any click stops it. Never under reduced motion.
-const vSteps = $$('#vidSteps li'), vDetail = $('#vidDetail'), vList = $('#vidSteps');
+const vSteps = $$('#vidSteps li'), vList = $('#vidSteps');
 let vCur = 0, vTimer = null, vStopped = false;
 vSteps.forEach((li, i) => {
   const b = li.querySelector('button');
   b.dataset.n = i + 1;
-  b.setAttribute('aria-label', `Step ${i + 1}: ${li.querySelector('b').textContent}`);
-  b.addEventListener('click', () => { vStopped = true; clearInterval(vTimer); vDetail.setAttribute('aria-live', 'polite'); stepSet(i); });
+  b.addEventListener('click', () => { vStopped = true; clearInterval(vTimer); stepSet(i); });
 });
 function stepSet(i) {
   vCur = i;
@@ -559,10 +522,7 @@ function stepSet(i) {
     li.classList.toggle('done', j < i); li.classList.toggle('cur', j === i);
     if (j === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
   });
-  vList.style.setProperty('--prog', (i / (vSteps.length - 1) * 100) + '%');
-  vDetail.innerHTML = `<b>${vSteps[i].querySelector('b').textContent}.</b>${vSteps[i].querySelector('p').textContent}`;
 }
-vDetail.setAttribute('aria-live', 'off');
 stepSet(0);
 function stepPlay() {
   if (reduce || vStopped || vTimer) return;
@@ -590,48 +550,31 @@ $$('#phases button').forEach(b => b.addEventListener('click', () => phSet(+b.dat
 phSet(0);
 
 /* ================= Internship report ================= */
-const IR = { said: 42, did: 20, n: 44 };
-const dotsBox44 = $('#dots44'), gapNum = $('#gapNum');
-for (let i = 0; i < IR.n; i++) dotsBox44.appendChild(document.createElement('i'));
-const dot44 = [...dotsBox44.children];
-function irShow(k) {
-  $$('#irGap .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k));
-  const v = IR[k];
-  dot44.forEach((d, i) => { d.className = i < v ? 'on ' + k : ''; d.style.transitionDelay = reduce ? '0s' : (i * 12) + 'ms'; });
-  gapNum.innerHTML = k === 'said'
-    ? `<strong>${v} of ${IR.n}</strong> rated checking AI output essential`
-    : `<strong>${v} of ${IR.n}</strong> had used AI output without reviewing it in the past month`;
-}
-$$('#irGap .chip').forEach(c => c.addEventListener('click', () => { irAuto = false; irShow(c.dataset.k); }));
-irShow('said');
-let irAuto = true;
-once(dotsBox44, async () => { await sleep(1400); if (irAuto) irShow('did'); }, 0.6);
-
 const DOM = [
-  ['D1', 'Understanding how AI works and its limits', ['How AI produces outputs', 'What a tool can and cannot reliably do, including in Bangla', 'AI inside everyday software']],
-  ['D2', 'Choosing which tasks to use AI for', ['Tasks AI can support', 'Whether to use AI at all', 'Dividing work between AI and people', 'Choosing and judging a tool', 'Setting up a simple automation or agent, and limiting what it may do without approval']],
-  ['D3', 'Giving instructions and working with AI', ['Instructing AI using only permitted inputs', 'Refining results and knowing when to stop', "Keeping one's own reasoning and voice", 'Using AI in shared work with consent']],
-  ['D4', 'Checking AI outputs for errors and bias', ['Checking against trusted sources', 'Judging fitness for purpose', 'Spotting biased or unfair content']],
-  ['D5', 'Protecting data and privacy', ['Deciding what may be entered', 'Handling personal data lawfully, including transfer abroad', 'Using approved tools and recognizing unsafe services']],
-  ['D6', 'Staying responsible for AI-assisted work', ['Taking full responsibility; never submitting unchecked work', 'Keeping decisions about people under human judgment', 'Matching checks to the stakes and escalating']],
-  ['D7', 'Ethical, fair and lawful use', ['Following organizational AI rules and law, including approval', 'Respecting copyright and disclosing AI use', 'Recognizing and reporting misuse', 'Weighing the fairness of a particular use', "Describing AI's wider social and environmental effects"]],
-  ['DX', 'Keeping skills current and helping colleagues', ["Keeping one's own competence current", 'Helping colleagues use AI well']],
+  ['D1', 'Understanding how AI works and its limits', 'What AI can and cannot do, and where it fails.'],
+  ['D2', 'Choosing which tasks to use AI for', 'Deciding where AI helps and where a person should do the work.'],
+  ['D3', 'Giving instructions and working with AI', 'Briefing AI clearly and refining what it returns.'],
+  ['D4', 'Checking AI outputs for errors and bias', 'Testing AI output before anyone relies on it.'],
+  ['D5', 'Protecting data and privacy', 'Keeping personal and confidential data safe.'],
+  ['D6', 'Staying responsible for AI-assisted work', 'Owning the final result, whatever AI helped with.'],
+  ['D7', 'Ethical, fair and lawful use', 'Using AI fairly, lawfully and within organizational rules.'],
+  ['DX', 'Keeping skills current and helping colleagues', 'Staying current and helping others use AI well.'],
 ];
 const domList = $('#domains'), domDetail = $('#domDetail');
 DOM.forEach((d, i) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button type="button" aria-pressed="false"><span>${d[0]}</span>${d[1]}<em>${d[2].length}</em></button>`;
+  li.innerHTML = `<button type="button" aria-pressed="false"><span>${d[0]}</span>${d[1]}</button>`;
   li.querySelector('button').addEventListener('click', () => domSel(i));
   domList.appendChild(li);
 });
 function domSel(i) {
   $$('#domains button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-  domDetail.innerHTML = `<b>${DOM[i][0]} · ${DOM[i][1]}</b><ul>${DOM[i][2].map(c => `<li>${c}</li>`).join('')}</ul>`;
+  domDetail.innerHTML = `<b>${DOM[i][0]} · ${DOM[i][1]}.</b> ${DOM[i][2]}`;
 }
 domSel(3);
 $$('#irTabs button').forEach(b => b.addEventListener('click', () => {
   $$('#irTabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  $('#irGap').hidden = b.dataset.v !== 'gap';
+  $('#irBuild').hidden = b.dataset.v !== 'build';
   $('#irFw').hidden = b.dataset.v !== 'fw';
 }));
 
