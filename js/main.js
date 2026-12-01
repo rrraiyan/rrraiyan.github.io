@@ -727,6 +727,13 @@ safe(()=>buildMatrix());
 
 /* ================= Gantt ================= */
 const G = [
+  { role: 'Co-Founder', org: 'Parrot', orgDesc: 'an AI coach for mock interviews and IELTS speaking', s: '2026-10', e: '2026-11',
+    scope: 'Co-founded with Jubaid Hasan and Farhan Ashraf, and shaped the product from idea to a launch-ready build.',
+    groups: [
+      { label: 'Product', items: ["Defined the scope and target users, mapped the user journeys and designed the interface for mock interviews built around a candidate's CV and target job, with follow-up questions, scoring and a stronger model answer for every response."] },
+      { label: 'Strategy', items: ['Researched competitors, APIs, domains and scalability, and drafted the pricing and marketing plans.'] },
+      { label: 'Testing', items: ['Ran product testing before launch.'] }],
+    chips: ['Product strategy', 'UX design', 'Market research', 'Go-to-market'] },
   { role: 'Intern, Public and Private Sector Partnerships', org: 'BuildNation Limited', orgDesc: 'a Dhaka training and consultancy company', s: '2026-08', e: '2026-11',
     scope: 'Partnerships, investment analysis and digital projects, reporting to the partnerships lead.',
     groups: [
