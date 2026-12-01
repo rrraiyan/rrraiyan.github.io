@@ -632,3 +632,16 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 }
 /* the open tab already shows the headline, so the panel's own heading is kept for screen readers only */
 .ptabs-wrap [role="tabpanel"] h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* ---------- Round 3: ventures, tools strip, skills labels ---------- */
+#ventures,#parrot,#tools,#uat,#gre{scroll-margin-top:calc(var(--navh,64px) + 16px)}
+.proj-lab{margin:0 0 14px}
+.tools.flow li{opacity:1}
+.tools.flow code{font-size:14px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:stretch}
+@media (max-width:900px){.tool-grid{grid-template-columns:minmax(0,1fr)}}
+.tool.card{padding:28px}
+@media (max-width:600px){.tool.card{padding:20px}}
+.tool .chips{margin-top:0}
+.paper-text .chips-k{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:22px 0 10px}
+.paper-text .chips-k + .chips{margin-top:0}

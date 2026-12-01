@@ -168,6 +168,7 @@ const MODEL = {
     { id: 'pricing', col: 0, label: 'Market-benchmarked pricing', desc: 'Prices each course against what the market charges for similar training.' },
     { id: 'seats', col: 0, label: 'Seats and batches', desc: 'How many students fit in a batch and how many batches run.' },
     { id: 'capex', col: 0, label: 'Equipment (capex)', desc: 'The upfront equipment each unit needs before it opens.' },
+    { id: 'studio', col: 0, label: 'Studio bookings', desc: 'Hire shifts, podcast and reel editing, staffing and equipment.' },
     { id: 'running', col: 0, label: 'Running costs', desc: 'The day-to-day costs of operating the centre and the studio.' },
     { id: 'rent', col: 0, label: 'Rent and staff', desc: 'Space and people, the largest fixed costs.' },
     { id: 'unit', col: 1, label: 'Per-batch unit economics', desc: 'What a single batch earns and costs, the building block of the model.' },
@@ -178,27 +179,27 @@ const MODEL = {
     { id: 'bs', col: 2, label: 'Balance sheet', desc: 'Assets, liabilities and equity for each year.' },
     { id: 'cf', col: 2, label: 'Cash flow statement', desc: 'The cash each unit generates or uses, which the valuation runs on.' },
     { id: 'tax', col: 2, label: 'Tax with loss carry-forward', desc: 'Lets early losses reduce tax in later profitable years.' },
-    { id: 'wacc', col: 3, label: 'Cost of capital build-up', desc: 'The discount rate, built from the Bangladesh 10-year government bond yield, a country risk premium and a start-up premium.' },
+    { id: 'wacc', col: 3, label: 'Discount rate', desc: '20%, set by management' },
     { id: 'dcf', col: 3, label: 'Discounted cash flow', desc: "Discounts each year's cash flow to what it is worth today." },
     { id: 'npv', col: 4, label: 'NPV', desc: 'The value the investment adds today after paying for its capital.' },
     { id: 'irr', col: 4, label: 'IRR and MIRR', desc: "The project's rate of return, measured two ways." },
     { id: 'payback', col: 4, label: 'Payback and discounted payback', desc: 'How long until the investment is earned back, before and after discounting.' },
     { id: 'pi', col: 4, label: 'Profitability index', desc: 'How much present value each unit of investment returns.' },
     { id: 'breakeven', col: 4, label: 'Break-even', desc: 'The level of sales at which revenue covers costs.' },
-    { id: 'runway', col: 4, label: 'Cash runway', desc: 'Whether cash lasts through the first 18 months.' },
+    { id: 'runway', col: 4, label: 'Cash runway', desc: 'Cash needed for launch plus 18 months of running costs' },
     { id: 'sens', col: 5, label: 'Sensitivity grids', desc: 'Two-way grids that show which inputs move the answer most.' },
     { id: 'scen', col: 5, label: 'Scenarios', desc: 'Alternative cases run through the whole model.' },
     { id: 'stress', col: 5, label: 'Internal-revenue stress case', desc: "Removes revenue from the company's own internal use to test the plan without it." },
     { id: 'checks', col: 5, label: 'Integrity checks', desc: 'Confirm the statements tie and the balance sheet balances.' }
   ],
   links: [
-    ['sched', 'unit'], ['pricing', 'unit'], ['seats', 'unit'], ['seats', 'pricing'], ['unit', 'revenue'], ['running', 'cost'], ['rent', 'cost'], ['capex', 'dep'], ['capex', 'cf'],
+    ['sched', 'unit'], ['pricing', 'unit'], ['seats', 'unit'], ['unit', 'revenue'], ['studio', 'revenue'], ['studio', 'cost'], ['running', 'cost'], ['rent', 'cost'], ['capex', 'dep'], ['capex', 'cf'],
     ['revenue', 'is'], ['cost', 'is'], ['dep', 'is'], ['is', 'tax'], ['tax', 'cf'], ['is', 'cf'], ['is', 'bs'], ['cf', 'bs'],
     ['cf', 'dcf'], ['wacc', 'dcf'], ['dcf', 'npv'], ['dcf', 'irr'], ['dcf', 'payback'], ['dcf', 'pi'], ['revenue', 'breakeven'], ['cost', 'breakeven'], ['cf', 'runway'],
-    ['npv', 'sens'], ['irr', 'sens'], ['npv', 'scen'], ['payback', 'scen'], ['revenue', 'stress'], ['stress', 'npv'], ['bs', 'checks'], ['cf', 'checks']
+    ['npv', 'sens'], ['npv', 'scen'], ['revenue', 'stress'], ['stress', 'npv'], ['bs', 'checks'], ['cf', 'checks']
   ],
-  path: ['seats', 'pricing', 'unit', 'revenue', 'is', 'cf', 'dcf', 'npv'],
-  narr: ['Start with one batch of students.', 'Price each seat against the market.', 'Work out what that batch earns and costs.', 'Scale the batches up into a year of revenue.',
+  path: ['seats', 'unit', 'revenue', 'is', 'cf', 'dcf', 'npv'],
+  narr: ['Start with one batch of students.', 'Price the seats and work out what that batch earns and costs.', 'Scale the batches up into a year of revenue.',
     'Turn revenue and costs into profit.', 'Turn profit into cash.', "Discount each year's cash back to today.", 'Add it up into the number the decision rests on.']
 };
 const MAP_DEFAULT = 'Hover or tab to any part of the model to see what it does and what it connects to.';
@@ -707,7 +708,7 @@ const G = [
       { label: 'Partnerships and funding', items: ['Researched grant, partnership and tender opportunities across public, private and international organizations, presented a shortlist to senior management, and registered the company on national and international procurement platforms.'] },
       { label: 'Automation', items: ['Built an AI agent that screens those platforms every day and sends staff a ranked digest of relevant tenders.'] },
       { label: 'Digital products', items: ["Designed the company website's interface and directed its build with the external vendor on design and content. Mapped user journeys for a new learning platform and built the acceptance-testing tracker used to hold vendors to the agreed scope."] },
-      { label: 'Programs', items: ['Helped plan and coordinate AI upskilling programs for corporate clients.'] }],
+      { label: 'Programs', items: ['Helped plan and coordinate AI upskilling programs for corporate clients, and designed the e-brochures for the company\'s flagship programs, Rethinking Leadership in the Age of Disruption and the AI Proficiency Accelerator (AIPA).'] }],
     chips: ['Investment appraisal', 'Partnerships', 'Vendor management', 'Process automation', 'User acceptance testing'] },
   { role: 'AI Trainer', org: 'Talent Technologies and Solutions', s: '2026-05', e: '2026-08',
     scope: 'Quality assurance on training data for AI language systems.',
@@ -716,12 +717,10 @@ const G = [
   { role: 'Research Assistant', org: 'Freelance financial and economic research', s: '2024-12', e: '2026-08',
     scope: 'Four papers on banking, credit risk, trade finance and trade policy, accepted or under review at peer-reviewed journals.',
     groups: [
-      { label: 'Desk research', items: ['Analyzed bank asset-quality data, regulatory reports and macroeconomic data, with statistical and cross-country comparisons.'] },
-      { label: 'Primary research', items: ['Designed and ran surveys and interviews with banking and trade-finance practitioners to test desk findings.'] }],
+      { label: 'Desk research', items: ['Analyzed bank asset-quality data, financial statements, regulatory reports and trade data with regression, difference-in-differences, cross-country comparison and scenarios.'] },
+      { label: 'Primary research', items: ['Designed and ran surveys and interviews with bankers, traders and practitioners.'] },
+      { label: 'Synthesis and writing', items: ['Synthesized the findings, wrote the policy recommendations, and took each paper to a peer-review-ready draft.'] }],
     chips: ['Financial analysis', 'Credit risk', 'Survey design', 'Mixed-methods research'] },
-  { role: 'BBA, Finance', org: 'Institute of Business Administration (IBA), University of Dhaka', s: '2022-08', e: '2026-08',
-    groups: [{ label: '', items: ['Major in Finance, minor in Data Analytics. CGPA 3.31 / 4.00.', 'Internship report: a workplace AI competency framework (see Research).'] }],
-    chips: [] },
 ];
 const gBox = $('#gantt'), gDet = $('#ganttDetail');
 const mi = s => +s.slice(0, 4) * 12 + (+s.slice(5, 7) - 1);
