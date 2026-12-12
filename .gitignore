@@ -3,3 +3,6 @@ DESIGN.md
 .impeccable/
 .claude/
 .superpowers/
+*.docx
+*.xlsx
+*_Internship_Report.pdf

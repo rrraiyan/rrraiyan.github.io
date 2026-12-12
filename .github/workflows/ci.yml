@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check local assets exist
+        shell: bash
+        run: |
+          missing=0
+          while IFS= read -r ref; do
+            case "$ref" in
+              http://*|https://*|mailto:*|tel:*|data:*|\#*) continue ;;
+            esac
+            path="${ref%%\#*}"; path="${path%%\?*}"
+            if [ -f "$path" ]; then echo "ok       $path"; else echo "MISSING  $path"; missing=1; fi
+          done < <(grep -oE '(href|src)="[^"]*"' index.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u)
+          exit $missing
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --exclude-loopback
+            --exclude 'linkedin\.com'
+            --exclude 'streamlit\.app'
+            --exclude 'onrender\.com'
+            --exclude 'github\.com/rrraiyan/youtube-autopilot'
+            --exclude '^https://fonts\.(googleapis|gstatic)\.com/?$'
+            index.html README.md
