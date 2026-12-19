@@ -495,9 +495,9 @@ function growAv() {
 }
 
 /* ================= Tender pipeline ================= */
-// Rests on its end state (100 dots fetched, 4 ranked in Digest: each dot is about 10 notices). The button replays the run.
+// Rests on its end state (100 dots fetched, 4 ranked in Digest; the counts are illustrative, not to scale). The button replays the run.
 const pipe = $('#pipe'), dotsBox = $('#pipeDots'), stages = $$('#pipe .stage'), pipeBtn = $('#pipeRun'), pipeNote = $('#pipeNote');
-const PIPE_NOTE = pipeNote.textContent, FETCHED = 100, KEPT = 4;   // each dot is about 10 notices: 100 fetched, 4 kept
+const PIPE_NOTE = pipeNote.textContent, FETCHED = 100, KEPT = 4;   // illustrative: 100 fetched, 4 kept
 let piping = false;
 function sbox(i) {
   const r = stages[i].getBoundingClientRect(), p = pipe.getBoundingClientRect();
@@ -528,7 +528,7 @@ function mv(d, x, y, o = {}) {
   d.style.transform = to; d.style.opacity = o.o ?? 1; d._x = x; d._y = y;
   return a.finished;
 }
-// End state, a funnel left to right: 100 muted dots (~1,000 notices), 4 kept (~40), the same 4 scored, 4 ranked in the digest
+// End state, a funnel left to right: 100 muted dots fetched, 4 kept, the same 4 scored, 4 ranked in the digest
 function pipeEndState() {
   dotsBox.innerHTML = '';
   stages.forEach((s, i) => s.classList.toggle('on', i === 3));
@@ -548,7 +548,7 @@ async function runPipe() {
   const field = [];
   for (let j = 0; j < FETCHED; j++) { const [x, y, s] = fetchAt(b0, j); const d = mk('', x, y, 0); d._s = s; field.push(d); }
   stages[0].classList.add('on');
-  pipeNote.textContent = 'Fetching about 1,000 new notices from several portals…';
+  pipeNote.textContent = 'Fetching hundreds of new notices from several portals…';
   await Promise.all(field.map((d, j) => mv(d, d._x, d._y, { s: d._s, delay: j * 9, dur: 400 })));
   await sleep(400);
   stages[0].classList.remove('on'); stages[1].classList.add('on');
@@ -556,7 +556,7 @@ async function runPipe() {
   const pick = new Set(); while (pick.size < KEPT) pick.add(Math.floor(Math.random() * FETCHED));
   const f1 = [...pick].map(j => mk('m', field[j]._x, field[j]._y));
   await Promise.all(f1.map((d, k) => mv(d, ...rowAt(b1, k), { delay: k * 120 })));
-  pipeNote.textContent = 'About 1,000 → about 40 left.';
+  pipeNote.textContent = 'Only a short list is left.';
   await sleep(500);
   stages[1].classList.remove('on'); stages[2].classList.add('on');
   pipeNote.textContent = 'An AI model scores each remaining notice from 0 to 10 against the company\'s services.';

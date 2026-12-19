@@ -251,7 +251,7 @@
   <article class="chapter" id="tenders" style="--i:0" role="tabpanel" aria-labelledby="tab-tenders">
     <div class="ch-text rv">
       <h3>Hours of daily tender hunting, handed to an AI agent</h3>
-      <p>Teams that bid for contracts lose hours scanning procurement portals, and most of what they read is irrelevant. I built <b>TenderScreener</b> to do that reading every morning for the company I interned with. It checks five portals, filters about 1,000 new notices a day with English and Bangla keywords, has an AI model score the shortlist from 0 to 10 against the company's services, and emails a ranked digest.</p>
+      <p>Teams that bid for contracts lose hours scanning procurement portals, and most of what they read is irrelevant. I built <b>TenderScreener</b> to do that reading every morning for the company I interned with. It checks five portals, filters hundreds of new notices a day with English and Bangla keywords, has an AI model score the shortlist from 0 to 10 against the company's services, and emails a ranked digest.</p>
       <p>Every email reports the health of each portal, flags any site that failed and for how many runs in a row, and still arrives on quiet days, so a broken job never goes unnoticed. Staff tune the keywords, services and recipients from a Google Sheet, and their relevant and not-relevant calls teach the scoring. If an AI provider fails it switches to the next, and a missed morning is picked up the next day without losing a notice.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
@@ -267,15 +267,15 @@
     <div class="ch-fig rv">
       <div class="card pipe-card">
         <div class="pipe" id="pipe">
-          <div class="stage" data-s="0"><b>Fetch</b><span>~1,000 notices</span></div>
+          <div class="stage" data-s="0"><b>Fetch</b><span>hundreds of notices</span></div>
           <div class="stage" data-s="1"><b>Filter</b><span>keywords, English and Bangla</span></div>
           <div class="stage" data-s="2"><b>Score</b><span>AI rates fit, 0 to 10</span></div>
-          <div class="stage" data-s="3"><b>Digest</b><span>ranked email</span><small class="res">≈40 notices, ranked</small></div>
+          <div class="stage" data-s="3"><b>Digest</b><span>ranked email</span><small class="res">a ranked shortlist</small></div>
           <div class="dots" id="pipeDots" aria-hidden="true"></div>
         </div>
         <div class="pipe-foot">
           <button class="btn primary sm" id="pipeRun" type="button">Run today's screen</button>
-          <p class="fine" id="pipeNote" aria-live="polite">Each dot is about 10 notices.</p>
+          <p class="fine" id="pipeNote" aria-live="polite">Each dot stands for a batch of notices.</p>
         </div>
       </div>
     </div>
