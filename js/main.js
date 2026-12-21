@@ -423,7 +423,7 @@ function drawAdobe(animate) {
   const x = i => m.l + (i + .5) / n * (W - m.l - m.r), step = (W - m.l - m.r) / n;
   const y = v => H - m.b - v / ymax * (H - m.t - m.b);
   const svg = el('svg', { class: 'c', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'Line chart of forecast error by horizon. N-HiTS has lower error up to 60 days; Prophet has lower error from 90 to 250 days.' }, adobeBox);
+    'aria-label': 'Line chart of forecast error by horizon. Prophet has lower error at 7 and 30 days; N-HiTS has lower error from 60 to 250 days.' }, adobeBox);
   const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'ax' }, svg);
   const hl = el('rect', { y: m.t - 8, height: H - m.t - m.b + 8, width: step * .78, rx: 8, style: 'fill:var(--main-tint);transition:x .45s cubic-bezier(.2,.7,.2,1)' }, svg);
   for (let v = 0; v <= ymax; v += 15) {
@@ -431,8 +431,8 @@ function drawAdobe(animate) {
     el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = '$' + v;
   }
   A.horizons.forEach((h, i) => { el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = h + 'd'; });
-  // crossover marker between 60d and 90d
-  const xc = (x(2) + x(3)) / 2;
+  // crossover marker between 30d and 60d
+  const xc = (x(1) + x(2)) / 2;
   el('line', { x1: xc, x2: xc, y1: m.t - 6, y2: H - m.b, style: 'stroke:var(--c-ref);stroke-width:1.5;stroke-dasharray:2 4' }, svg);
   el('text', { x: xc, y: m.t - 12, 'text-anchor': 'middle', class: 'lbl m' }, svg).textContent = 'winner flips';
 

@@ -145,7 +145,7 @@
   <article class="chapter" id="phones" style="--i:0" role="tabpanel" aria-labelledby="tab-phones">
     <div class="ch-text rv">
       <h3>How many iPhones, Samsung Galaxys and Pixels will Canada buy in the year ahead?</h3>
-      <p>A monthly 2026 demand forecast for Apple, Samsung, Google and Motorola in Canada, built from import, market-share, search-trend and inflation data. For every brand, eight model families compete on months they have never seen, and the most accurate one wins. The winners were off by 15 to 20% on average on those unseen months.</p>
+      <p>A monthly 2026 demand forecast for Apple, Samsung, Google and Motorola in Canada, built from import, market-share, search-trend and inflation data. For every brand, nine candidates, including a same-month-last-year baseline, compete on twelve months they have never seen, and the strongest one wins. On those months, the winners beat that baseline by up to 15%.</p>
       <p>A dedicated business page in the live dashboard turns it into stock decisions: how much safety stock to hold for each brand, where the risk of overstocking or running out sits, and which months need extra supply. Users can change inflation and launch dates and watch the plan update.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
@@ -178,7 +178,7 @@
     <div class="ch-text rv">
       <h3>Predicting a blockbuster's box office before it hits theaters</h3>
       <p>I built a scraping and data pipeline that collected more than 12,000 films released from 2000 to 2025, joining box office, budget, cast, director, studio and inflation data. It runs in parallel, backs off when a site pushes back, and resumes where it stopped after a failure. Every film's track record (its director's, cast's and franchise's) is measured only from films released before it, so the model never learns from the future.</p>
-      <p>Eleven models were tested month by month on recent releases, with recent years weighted more heavily because the market has changed since 2000. An explainable boosting model won, so every forecast can be traced back to its drivers.</p>
+      <p>Eleven models were tested year by year on recent releases, with recent years weighted more heavily because the market has changed since 2000. An explainable boosting model won, so every forecast can be traced back to its drivers.</p>
       <p>Avatar films are outliers. James Cameron's releases beat what any film with their budget and cast would predict, so the pipeline was designed to measure that gap before forecasting. The previous film, <i>The Way of Water</i>, was held out of training and forecast as a test. The miss became a franchise multiplier, damped for the shorter wait between sequels. The final forecast of $181.7M came in 18% above the $153.8M the film made in its first week.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
@@ -203,8 +203,8 @@
   <article class="chapter" id="adobe" style="--i:2" role="tabpanel" aria-labelledby="tab-adobe">
     <div class="ch-text rv">
       <h3>A deep-learning black box vs Facebook's Prophet: which model predicts the stock market better?</h3>
-      <p>Prophet, Facebook's statistical forecasting model, against N-HiTS, one of the strongest deep-learning models for time series. Both were tuned on four years of Adobe's share price, given the same data and the same 60-day target, then asked to forecast 2019, a year neither had seen.</p>
-      <p>Inside its 60&#8209;day window, deep learning won, with up to 35% less error. Past it, the result flipped. N-HiTS's error grew almost six-fold by day 250 while Prophet's trend held, finishing with about half the error. And over a single day, neither beat the simplest rule there is: tomorrow's price equals today's. For a business, the right model depends on how far ahead the decision looks.</p>
+      <p>Prophet, Facebook's statistical forecasting model, against N-HiTS, one of the strongest deep-learning models for time series. Both learned from five years of Adobe's share price, given the same data and the same 60-day target, then asked to forecast 2019, a year neither had seen.</p>
+      <p>Over the first month, Prophet led, with up to 35% less error. From 60 days on, deep learning took over: N-HiTS cut the error by 26% to 55% against Prophet and kept it under $15 all the way to day 250, while Prophet's more than doubled. And over a single day, neither beat the simplest rule there is: tomorrow's price equals today's. For a business, the right model depends on how far ahead the decision looks.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
         <li>Python</li>
@@ -285,7 +285,7 @@
     <div class="ch-text rv">
       <h3>An end-to-end AI travel agent that plans your next international trip</h3>
       <p>Tell <b>TripMate</b> where and when you want to go. It works out what it needs to know, calls live tools for weather, visa rules, flights, hotels and places, does the budget math in code, and writes a day-by-day plan with live prices and a booking link for every flight and hotel. It runs in a browser and on Telegram.</p>
-      <p>The visa layer matters most, because a wrong answer can get a traveler turned back at the airport. So visa answers pass three layers of checks against different databases before any plan is written, and no trip is built on unchecked visa information. Built with two teammates.</p>
+      <p>The visa layer matters most, because a wrong answer can get a traveler turned back at the airport. So visa answers pass three layers of checks, against a visa dataset, the official website and recent news, before any plan is written, and no trip is built on unchecked visa information. Built with two teammates.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
         <li>Node.js</li>
