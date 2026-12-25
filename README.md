@@ -27,6 +27,8 @@ Then open http://localhost:8000.
 - `index.html`: all page content and copy.
 - `css/style.css`: colours (tokens at the top), layout, light and dark mode.
 - `js/main.js`: charts and interactive pieces.
+- `js/tools.js`: the Excelerator, UAT tracker, GRE, Tota and video pipeline figures. Their data, `js/tools-data.js`, comes from the example workbook in [Excelerator](https://github.com/rrraiyan/Excelerator) (`public/cafe.xlsx`) and the demo content and sample results of [uat-journey-tracker](https://github.com/rrraiyan/uat-journey-tracker). Don't hand-edit the numbers.
+- `img/`: frames from a finished video made by the video pipeline.
 - `js/data.js`: chart data, generated from these public repos. Don't hand-edit the numbers.
   - Smartphone forecast: [Canadian-Smartphone-Demand-Forecasting-for-2026](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026) (`canada_smartphones_VALIDATED.csv`, `forecast_2026_final.csv`)
   - Adobe errors per horizon: [Prophet-N-HITS-Comparative-Analysis](https://github.com/rrraiyan/Prophet-N-HITS-Comparative-Analysis) (summary table in the full notebook)

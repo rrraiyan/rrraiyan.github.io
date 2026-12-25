@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=32">
+<link rel="stylesheet" href="css/style.css?v=35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E4A3B'/%3E%3Cpath d='M6 22 L12 15 L17 18 L26 8' stroke='%23E3A72F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -25,6 +25,7 @@
     <a href="#forecasting">Forecasting</a>
     <a href="#agentic">Agentic AI</a>
     <a href="#ventures">Ventures</a>
+    <a href="#tools">Tools</a>
     <a href="#research">Research</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -83,7 +84,7 @@
 <section class="band numbers" aria-label="At a glance">
   <div class="wrap grid3">
     <a class="num rv" href="#research"><p class="big"><span data-count="5">5</span> papers</p><p>on banking governance, credit risk, trade finance and trade policy. Four are accepted or under review at peer-reviewed journals; one is pending submission.</p></a>
-    <a class="num rv" href="#finance"><p class="big"><span data-count="10">10</span> projects</p><p>in valuation, forecasting, machine learning and AI products. Four have live apps you can try.</p></a>
+    <a class="num rv" href="#finance"><p class="big"><span data-count="11">11</span> projects</p><p>in valuation, forecasting, machine learning and AI products. Nine have live apps and dashboards you can try.</p></a>
     <a class="num rv" href="#experience"><p class="big"><span data-count="3">3</span> roles</p><p>in partnerships and investment analysis, AI training data, and financial research.</p></a>
   </div>
 </section>
@@ -138,8 +139,8 @@
     <div class="ptabs-wrap" data-area="forecasting">
     <div class="ptablist" role="tablist" aria-label="Forecasting projects">
       <button class="ptab" role="tab" type="button" id="tab-phones" aria-controls="phones" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">Smartphone demand</span><span class="pt-live">Live app</span></span><span class="pt-h">How many iPhones, Samsung Galaxys and Pixels will Canada buy in the year ahead?</span></button>
-      <button class="ptab" role="tab" type="button" id="tab-avatar" aria-controls="avatar" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">Avatar: Fire and Ash</span></span><span class="pt-h">Predicting a blockbuster's box office before it hits theaters</span></button>
-      <button class="ptab" role="tab" type="button" id="tab-adobe" aria-controls="adobe" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Adobe stock</span></span><span class="pt-h">A deep-learning black box vs Facebook's Prophet: which model predicts the stock market better?</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-avatar" aria-controls="avatar" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">Avatar: Fire and Ash</span><span class="pt-live">Live demo</span></span><span class="pt-h">Predicting a blockbuster's box office before it hits theaters</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-adobe" aria-controls="adobe" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Adobe stock</span><span class="pt-live">Live demo</span></span><span class="pt-h">A deep-learning black box vs Facebook's Prophet: which model predicts the stock market better?</span></button>
     </div>
 
   <article class="chapter" id="phones" style="--i:0" role="tabpanel" aria-labelledby="tab-phones">
@@ -156,7 +157,7 @@
         <li>Inventory planning</li>
         <li>Scenario analysis</li>
       </ul>
-      <a class="link" href="https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard ↗</a>
+      <a class="dash" href="https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Open the live dashboard</b><span>New: test price changes and launch dates, then plan a retailer's monthly stock.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       <a class="link" href="https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026" target="_blank" rel="noopener">Code ↗</a>
     </div>
     <div class="ch-fig rv">
@@ -189,6 +190,7 @@
         <li>Model benchmarking</li>
         <li>Forecast calibration</li>
       </ul>
+      <a class="dash" href="https://rrraiyan.github.io/Avatar-Fire-and-Ash-Prediction/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Open the live dashboard</b><span>Put my forecast beside the real result, then swap in any other model and see how it would have done.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       <a class="link" href="https://github.com/rrraiyan/Avatar-Fire-and-Ash-Prediction" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
     <div class="ch-fig rv">
@@ -213,6 +215,7 @@
         <li>Model benchmarking</li>
         <li>Walk-forward validation</li>
       </ul>
+      <a class="dash" href="https://rrraiyan.github.io/Prophet-N-HITS-Comparative-Analysis/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Open the live dashboard</b><span>Play 2019 forward and watch the lead pass from one model to the other.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       <a class="link" href="https://github.com/rrraiyan/Prophet-N-HITS-Comparative-Analysis" target="_blank" rel="noopener">Code on GitHub ↗</a>
       <a class="link" href="https://github.com/rrraiyan/Prophet-on-Adobe-Stock" target="_blank" rel="noopener">Earlier Prophet-only version ↗</a>
     </div>
@@ -243,7 +246,7 @@
 
     <div class="ptabs-wrap" data-area="agentic">
     <div class="ptablist" role="tablist" aria-label="Agentic AI projects">
-      <button class="ptab" role="tab" type="button" id="tab-tenders" aria-controls="tenders" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">TenderScreener</span></span><span class="pt-h">Hours of daily tender hunting, handed to an AI agent</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-tenders" aria-controls="tenders" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">TenderScreener</span><span class="pt-live">Live demo</span></span><span class="pt-h">Hours of daily tender hunting, handed to an AI agent</span></button>
       <button class="ptab" role="tab" type="button" id="tab-tripmate" aria-controls="tripmate" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">TripMate</span><span class="pt-live">Live app</span></span><span class="pt-h">An end-to-end AI travel agent that plans your next international trip</span></button>
       <button class="ptab" role="tab" type="button" id="tab-video" aria-controls="video" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">Video pipeline</span></span><span class="pt-h">An AI video pipeline that researches, writes and produces complete videos, then waits for approval</span></button>
     </div>
@@ -262,6 +265,7 @@
         <li>Monitoring and failure handling</li>
         <li>Tools non-technical staff can run</li>
       </ul>
+      <a class="dash" href="https://rrraiyan.github.io/TenderScreener/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Try the live demo</b><span>See a morning's shortlist for a sample company, mark your own verdicts and read the emails it sent.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       <a class="link" href="https://github.com/rrraiyan/TenderScreener" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
     <div class="ch-fig rv">
@@ -295,7 +299,7 @@
         <li>Hallucination safeguards</li>
         <li>Team delivery</li>
       </ul>
-      <a class="link" href="https://tripmate-agent.onrender.com/" target="_blank" rel="noopener">Try the live agent ↗</a>
+      <a class="dash" href="https://tripmate-agent.onrender.com/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Try the live agent</b><span>Ask for a trip in plain words and watch which tools it calls.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       <a class="link" href="https://github.com/rrraiyan/tripmate-agent" target="_blank" rel="noopener">Code ↗</a>
     </div>
     <div class="ch-fig rv">
@@ -324,9 +328,9 @@
   <article class="chapter" id="video" style="--i:2" role="tabpanel" aria-labelledby="tab-video">
     <div class="ch-text rv">
       <h3>An AI video pipeline that researches, writes and produces complete videos, then waits for approval</h3>
-      <p>Give it a topic and it delivers a finished, upload-ready package: a long-form video, three to five vertical reels, and the title, description and tags. It researches the topic and writes a script with a source behind every claim. Any script with an unverified claim is rejected, so what reaches the screen is accurate, and AI reviewers then check the facts and platform policy.</p>
-      <p>Every line is matched with the most relevant picture or clip from licensed and public-domain libraries, credited automatically. It narrates, checks the voice against the script word by word, adds captions and motion, and renders in the cloud. It currently runs entirely on free tiers.</p>
-      <p>It runs from a dashboard: queue and approve topics, review and edit each video before it goes out, and approve replies to viewers. The pipeline drafts those replies, turns viewer suggestions into new topics, and learns from every approval and edit.</p>
+      <p>Give the <b>video pipeline</b> a topic and it hands back an upload-ready package: a long-form video, a short series of vertical reels, and the title, description and tags. It researches, writes, narrates, finds a picture for every line, adds captions and renders, doing the work of a small production team.</p>
+      <p>Every claim in the script has to point to a real source, or the script is thrown out before any video is made. AI reviewers then check the facts and platform policy, the voice is matched to the script word by word, and weak pictures are replaced.</p>
+      <p>It runs from a phone-friendly dashboard where every video waits for approval, and the same engine now makes drama and comedy series with a recurring cast. It all runs on free tiers. Built with a team.</p>
       <p class="chips-k">Skills used</p>
       <ul class="chips">
         <li>Python</li>
@@ -336,9 +340,26 @@
         <li>Automated fact-checking</li>
         <li>Cloud engineering on free tiers</li>
       </ul>
+      <a class="link" href="https://github.com/rrraiyan/youtube-autopilot" target="_blank" rel="noopener">Code ↗</a>
     </div>
     <div class="ch-fig rv">
       <div class="card yt-card">
+        <div class="tabs" role="tablist" aria-label="Video pipeline view" id="vidView">
+          <button role="tab" aria-selected="true" data-v="how">How it's made</button>
+          <button role="tab" aria-selected="false" data-v="get">What you get</button>
+        </div>
+        <div class="vid-get" id="vidGet" hidden>
+          <figure class="frames">
+            <img src="img/autopilot-frames.webp" width="1088" height="408" loading="lazy" decoding="async" alt="Six frames from a finished video about Roman concrete, from the title card to the Pantheon's dome and old aqueducts, each with captions">
+            <figcaption>Frames from one finished video, on why Roman concrete outlasts modern concrete.</figcaption>
+          </figure>
+          <ul class="pkg">
+            <li><b>One long video</b><span>Narrated, captioned and illustrated, with a source behind every claim.</span></li>
+            <li><b>A series of vertical reels</b><span>A part-by-part series, each with its own hook and a cliffhanger into the next.</span></li>
+            <li><b>Ready to paste</b><span>Title, description and tags, with every source and footage credit listed.</span></li>
+            <li><b>A run report</b><span>Every AI call, each picture's relevance score, and any check that failed.</span></li>
+          </ul>
+        </div>
         <ol class="steps" id="vidSteps" aria-label="The eight steps, from topic to approved video">
           <li><button type="button"><b>Research</b><span>Reads the sources and keeps the relevant passages.</span></button></li>
           <li><button type="button"><b>Script</b><span>Writes the script with a source behind every claim.</span></button></li>
@@ -367,8 +388,8 @@
     <article class="chapter" id="parrot" aria-label="Tota">
       <div class="ch-text rv">
         <div class="pt-top proj-lab"><span class="pt-k">Tota</span><span class="pt-role">Co-founder</span><span class="pt-live">Live app</span></div>
-        <p>Tota runs mock interviews and IELTS speaking practice with an AI interviewer. Upload a CV and pick a target role, and the interview is built around them, with follow-up questions on every answer. Each response is scored and rewritten into a stronger model answer, so candidates see exactly what to improve.</p>
-        <p>I co-founded it with Jubaid Hasan and Farhan Ashraf and shaped the product from idea to launch-ready build: who it's for, the user journeys and interface, competitor research, the APIs and how it scales, pricing and the marketing plan, and product testing.</p>
+        <p>Tota is an AI interviewer that reads your CV and the job you want, asks its questions out loud and pushes back on weak answers, the way a real interviewer would. Every answer gets a score, what to fix and a stronger rewrite, so you walk into the real interview with a polished answer. It also runs IELTS Speaking practice, timed like the real test.</p>
+        <p>I co-founded it with a team and shaped the product from idea to launch: who it's for, the user journeys and interface, competitor research, the APIs and how it scales, pricing and the marketing plan, and product testing.</p>
         <p class="chips-k">Skills used</p>
         <ul class="chips">
           <li>Product strategy</li>
@@ -376,18 +397,40 @@
           <li>Market research</li>
           <li>Pricing and go-to-market</li>
         </ul>
-        <a class="link" href="https://tota.fly/" target="_blank" rel="noopener">Try Tota ↗</a>
+        <a class="dash" href="https://tota.fly/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Try Tota free</b><span>Run a mock interview or an IELTS Speaking test in your browser.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
       </div>
       <div class="ch-fig rv">
-        <div class="card">
-          <p class="proj-k">How a Tota interview runs</p>
-          <ol class="tools flow plain">
-            <li class="on"><span class="st"></span><div>CV and target role</div></li>
-            <li class="on"><span class="st"></span><div>Interview</div></li>
-            <li class="on"><span class="st"></span><div>Follow-up questions</div></li>
-            <li class="on"><span class="st"></span><div>Scored answer</div></li>
-            <li class="on"><span class="st"></span><div>Stronger model answer</div></li>
-          </ol>
+        <div class="card tota-card">
+          <div class="tabs" role="tablist" aria-label="Tota practice mode" id="totaTabs">
+            <button role="tab" aria-selected="true" data-m="iv">Mock interview</button>
+            <button role="tab" aria-selected="false" data-m="ie">IELTS Speaking</button>
+          </div>
+          <div id="totaIv">
+            <p class="proj-k">How a Tota interview runs</p>
+            <ol class="tools flow">
+              <li class="on"><span class="st"></span><div><b>Your CV and the job</b><p>The questions are built from both, so no two interviews are the same.</p></div></li>
+              <li class="on"><span class="st"></span><div><b>Answer out loud</b><p>Tota asks and listens, like a real interviewer on a call.</p></div></li>
+              <li class="on"><span class="st"></span><div><b>Follow-up questions</b><p>It digs into what you said and pushes back on a vague answer.</p></div></li>
+              <li class="on"><span class="st"></span><div><b>Score and fixes</b><p>Each answer is scored, with the exact points to improve.</p></div></li>
+              <li class="on hi"><span class="st"></span><div><b>A stronger model answer</b><p>Your own answer, rewritten into a polished version you can practise.</p></div></li>
+            </ol>
+          </div>
+          <div id="totaIe" hidden>
+            <p class="proj-k">All three parts, timed like the real test</p>
+            <ol class="ielts">
+              <li><span>Part 1</span><b>Interview</b><em>4 to 5 min</em></li>
+              <li><span>Part 2</span><b>Cue card</b><em>3 min</em></li>
+              <li><span>Part 3</span><b>Discussion</b><em>4 to 5 min</em></li>
+            </ol>
+            <p class="proj-k">A sample band estimate</p>
+            <ul class="bands">
+              <li><span>Fluency</span><i style="--v:7"></i><b>7.0</b></li>
+              <li><span>Vocabulary</span><i style="--v:6.5"></i><b>6.5</b></li>
+              <li><span>Grammar</span><i style="--v:6.5"></i><b>6.5</b></li>
+              <li><span>Pronunciation</span><i style="--v:7"></i><b>7.0</b></li>
+            </ul>
+            <p class="fine">The sample report from Tota's home page. Bands are practice estimates, not official scores.</p>
+          </div>
         </div>
       </div>
     </article>
@@ -401,40 +444,123 @@
       <p class="kicker">Tools I built</p>
       <h2 id="tools-h">When the work needed a better tool, I built one</h2>
     </header>
-    <div class="tool-grid">
-      <article class="card tool ch-text rv" id="uat" aria-labelledby="uat-h">
-        <div class="pt-top proj-lab"><span class="pt-k">UAT tracker</span></div>
-        <h3 id="uat-h">Every user's journey mapped to the contract, so vendors build exactly what was agreed</h3>
-        <p>The company I interned with was taking delivery of a learning platform from outside vendors. Acceptance testing usually lives in a spreadsheet of isolated features. I rebuilt it around people. The tracker follows every role, from students and teachers to administrators, through one uninterrupted storyline that covers every route they can take, and ties each step to the feature in the terms of reference that makes it work.</p>
-        <p>Testers walk the story instead of ticking boxes. Vendors see live status, comments and progress on every feature, and both sides work from one record. It's built on the spreadsheet the company already used, so nobody had to learn a new tool.</p>
-        <p class="chips-k">Skills used</p>
-        <ul class="chips">
-          <li>Google Sheets</li>
-          <li>Apps Script</li>
-          <li>User acceptance testing</li>
-          <li>Requirements mapping</li>
-          <li>Vendor management</li>
-          <li>Workflow design</li>
-        </ul>
-      </article>
-      <article class="card tool ch-text rv" id="gre" aria-labelledby="gre-h">
-        <div class="pt-top proj-lab"><span class="pt-k">GRE Practice Centre</span><span class="pt-live">Live app</span></div>
-        <h3 id="gre-h">Free adaptive GRE practice tests that prepare students for the real exam</h3>
-        <p>Good GRE practice is expensive and mostly sits behind paywalls. So Prangon Sarwar and I built our own: a free platform that mirrors the real exam, from its adaptive second sections and on-screen calculator to a 130 to 170 score estimate with percentiles. I added accounts so each of us practices and tracks progress separately, a practice bank by topic with instant explanations, and full-length tests plus a randomized one, so practice feels like test day.</p>
-        <p class="chips-k">Skills used</p>
-        <ul class="chips">
-          <li>JavaScript</li>
-          <li>Python</li>
-          <li>Supabase</li>
-          <li>Adaptive test design</li>
-          <li>Automated testing</li>
-          <li>Team delivery</li>
-        </ul>
-        <div class="mini-links">
-          <a class="link" href="https://prans-code.github.io/gre-practice-centre/" target="_blank" rel="noopener">Try it ↗</a>
-          <a class="link" href="https://github.com/prans-code/gre-practice-centre" target="_blank" rel="noopener">Code ↗</a>
+
+    <div class="ptabs-wrap" data-area="tools">
+    <div class="ptablist" role="tablist" aria-label="Tools I built">
+      <button class="ptab" role="tab" type="button" id="tab-excelerator" aria-controls="excelerator" aria-selected="true" tabindex="0" style="--i:0"><span class="pt-top"><span class="pt-k">Excelerator</span><span class="pt-live">Live app</span></span><span class="pt-h">Open a spreadsheet someone else built and see where every number comes from</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-uat" aria-controls="uat" aria-selected="false" tabindex="-1" style="--i:1"><span class="pt-top"><span class="pt-k">UAT Journey Tracker</span><span class="pt-live">Live demo</span></span><span class="pt-h">Every user's journey mapped to the contract, so vendors build exactly what was agreed</span></button>
+      <button class="ptab" role="tab" type="button" id="tab-gre" aria-controls="gre" aria-selected="false" tabindex="-1" style="--i:2"><span class="pt-top"><span class="pt-k">GRE Practice Centre</span><span class="pt-live">Live app</span></span><span class="pt-h">Free adaptive GRE practice tests that prepare students for the real exam</span></button>
+    </div>
+
+  <article class="chapter" id="excelerator" style="--i:0" role="tabpanel" aria-labelledby="tab-excelerator">
+    <div class="ch-text rv">
+      <h3>Open a spreadsheet someone else built and see where every number comes from</h3>
+      <p>When I handed over a valuation workbook I had built, I found out how hard it is to explain a model with many sheets in one go. The people taking it over struggled to absorb it and find their way around, and even a written guide didn't fix that. The quick shortcut, pasting the file into a free AI tool, puts confidential data at risk, and AI can misread a big file. So I built <b>Excelerator</b>.</p>
+      <p>Open any workbook and it explains it in plain words: what the file is answering and how each answer is made. Press a number to see what it is made of, follow it across an interactive map to everything it feeds, or change an input and watch the results move. It flags risky cells along the way, and the file never leaves your computer.</p>
+      <p class="chips-k">Skills used</p>
+      <ul class="chips">
+        <li>Spreadsheet modeling</li>
+        <li>Financial model review</li>
+        <li>Dependency tracing</li>
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>Privacy by design</li>
+      </ul>
+      <a class="dash" href="https://rrraiyan.github.io/Excelerator/?example" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Try the live app</b><span>Open the example café workbook, or try it on a file of your own. Nothing is uploaded.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
+      <a class="link" href="https://github.com/rrraiyan/Excelerator" target="_blank" rel="noopener">Code ↗</a>
+    </div>
+    <div class="ch-fig rv">
+      <div class="card xl-card">
+        <div class="xl-top">
+          <div class="xl-head"><p class="proj-k">Riverside Café plan 2027.xlsx</p><button class="btn primary sm" id="xlPlay" type="button">Trace profit to its parts</button></div>
+          <p class="readout" id="xlRead" aria-live="polite"></p>
         </div>
-      </article>
+        <div class="xl-map" id="xlMap"></div>
+        <label class="slider xl-try">
+          <span>Try a number: the price of a coffee <b id="xlPrice">3.40</b></span>
+          <input type="range" id="xlSlider" min="3" max="4" step="0.05" value="3.4" aria-label="Price of a coffee" aria-valuetext="3.40">
+        </label>
+        <div class="xl-check">
+          <p class="proj-k">Worth checking</p>
+          <ul>
+            <li>1 cell on the sheet Old prices shows the error #DIV/0!</li>
+            <li>Cake sales for August is a typed number, while the cells around it use a formula</li>
+          </ul>
+        </div>
+        <p class="fine">The example workbook from the live app. Only the coffee price changes here, worked out with the file's own formulas.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter" id="uat" style="--i:1" role="tabpanel" aria-labelledby="tab-uat">
+    <div class="ch-text rv">
+      <h3>Every user's journey mapped to the contract, so vendors build exactly what was agreed</h3>
+      <p>Working with outside vendors, I saw how hard delivery is to track, and how a gap in communication can quietly delay a whole project. Acceptance testing usually lives in a spreadsheet of separate features, where nobody can see whether a user's journey still works from start to finish.</p>
+      <p>The <b>UAT Journey Tracker</b> rebuilds testing around people. Every role gets one storyline covering each route they can take, with every step tied to the feature it depends on. Teams mark results, comment and watch progress in real time from one shared record, so no storyline breaks when a feature ships. It works for any company.</p>
+      <p class="chips-k">Skills used</p>
+      <ul class="chips">
+        <li>Google Sheets</li>
+        <li>Apps Script</li>
+        <li>Python</li>
+        <li>User acceptance testing</li>
+        <li>Requirements mapping</li>
+        <li>Vendor management</li>
+        <li>Workflow design</li>
+      </ul>
+      <a class="dash" href="https://rrraiyan.github.io/uat-journey-tracker/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Try the live demo</b><span>Walk a loan platform's journeys, mark a few results and watch launch readiness update.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
+      <a class="link" href="https://github.com/rrraiyan/uat-journey-tracker" target="_blank" rel="noopener">Code ↗</a>
+    </div>
+    <div class="ch-fig rv">
+      <div class="card uat-card">
+        <div class="xl-head"><p class="proj-k">The journey at a glance</p><button class="btn primary sm" id="uatPlay" type="button">Walk one storyline</button></div>
+        <div class="tabs uat-roles" role="tablist" aria-label="Role" id="uatRoles"></div>
+        <p class="readout" id="uatRead" aria-live="polite"></p>
+        <div class="uat-grid" id="uatGrid"></div>
+        <p class="fine">Each line is one way this person uses the product, and each column is a stage. A ring shows the steps that storyline has in that stage and how their tests went. Press one to read them. Sample results from the demo.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter" id="gre" style="--i:2" role="tabpanel" aria-labelledby="tab-gre">
+    <div class="ch-text rv">
+      <h3>Free adaptive GRE practice tests that prepare students for the real exam</h3>
+      <p>Good GRE practice is expensive and mostly sits behind paywalls. So we built our own, as a team: a free platform that mirrors the real exam, from its adaptive second sections and on-screen calculator to a 130 to 170 score estimate with percentiles. I added accounts so each of us practices and tracks progress separately, a practice bank by topic with instant explanations, and full-length tests plus a randomized one, so practice feels like test day.</p>
+      <p class="chips-k">Skills used</p>
+      <ul class="chips">
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Supabase</li>
+        <li>Adaptive test design</li>
+        <li>Automated testing</li>
+        <li>Team delivery</li>
+      </ul>
+      <a class="dash" href="https://prans-code.github.io/gre-practice-centre/" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-t"><b>Take a test</b><span>Sit a full adaptive test as a guest, with no sign-up.</span></span><span class="dash-go" aria-hidden="true">↗</span></a>
+      <a class="link" href="https://github.com/prans-code/gre-practice-centre" target="_blank" rel="noopener">Code ↗</a>
+    </div>
+    <div class="ch-fig rv">
+      <div class="card gre-card">
+        <p class="proj-k">How the test adapts</p>
+        <ol class="gre-run">
+          <li><b>Essay</b></li>
+          <li><b>Verbal</b><span>Section 1</span></li>
+          <li class="ad"><b>Verbal</b><span>Section 2</span></li>
+          <li><b>Quant</b><span>Section 1</span></li>
+          <li class="ad"><b>Quant</b><span>Section 2</span></li>
+        </ol>
+        <p class="gre-q">How did the first section go?</p>
+        <div class="tabs" role="tablist" aria-label="First section" id="greTabs">
+          <button role="tab" aria-selected="false" data-g="0">Struggled</button>
+          <button role="tab" aria-selected="true" data-g="1">About half right</button>
+          <button role="tab" aria-selected="false" data-g="2">Strong</button>
+        </div>
+        <div class="gre-next" id="greNext">
+          <span data-g="0">Easier</span><span data-g="1">Medium</span><span data-g="2">Harder</span>
+        </div>
+        <p class="readout" id="greRead" aria-live="polite"></p>
+        <p class="fine">Like the real exam, the first section in each measure decides how hard the second one is. The whole test runs 1 hour 58 minutes.</p>
+      </div>
+    </div>
+  </article>
     </div>
   </div>
 </section>
@@ -587,10 +713,9 @@
     <div class="live rv">
       <p class="kicker">Check out my live products</p>
       <div class="live-grid">
-        <a class="live-card" href="https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>Forecasting dashboard</b><span class="live-d">Canadian smartphone demand for 2026</span><span class="live-go" aria-hidden="true">↗</span></a>
-        <a class="live-card" href="https://tripmate-agent.onrender.com/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>TripMate</b><span class="live-d">AI travel agent that checks visa rules</span><span class="live-go" aria-hidden="true">↗</span></a>
-        <a class="live-card" href="https://prans-code.github.io/gre-practice-centre/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>GRE Practice Centre</b><span class="live-d">Practice tests with 429 original questions</span><span class="live-go" aria-hidden="true">↗</span></a>
         <a class="live-card" href="https://tota.fly/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>Tota</b><span class="live-d">AI mock interviews and IELTS speaking</span><span class="live-go" aria-hidden="true">↗</span></a>
+        <a class="live-card" href="https://rrraiyan.github.io/TenderScreener/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>TenderScreener</b><span class="live-d">AI agent that shortlists tenders worth a bid</span><span class="live-go" aria-hidden="true">↗</span></a>
+        <a class="live-card" href="https://tripmate-agent.onrender.com/" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><b>TripMate</b><span class="live-d">AI travel agent that checks visa rules</span><span class="live-go" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="touch rv">
@@ -629,5 +754,7 @@
 
 <script src="js/data.js?v=18"></script>
 <script src="js/main.js?v=28"></script>
+<script src="js/tools-data.js?v=2"></script>
+<script src="js/tools.js?v=3"></script>
 </body>
 </html>
