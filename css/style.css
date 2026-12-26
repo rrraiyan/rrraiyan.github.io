@@ -880,3 +880,34 @@ a.cap:hover .cap-go,a.cap:focus-visible .cap-go{transform:translateX(5px)}
 .xl-map.focusing .xb:not(.dim){box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}
 .ug-name.walk{color:var(--ink);font-weight:600}
 .ug-name.walk::before{content:"→ ";color:var(--acc-ink)}
+
+/* ---------- Project finder ---------- */
+.finder-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 14px/1 var(--f-body);cursor:pointer;transition:border-color .25s}
+.finder-btn svg,.finder-q svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.finder-btn kbd{font:500 11.5px/1 var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--sec-tint);color:var(--sec)}
+.finder-btn:hover{border-color:var(--ink)}
+@media (max-width:1099px){.finder-btn kbd{display:none}.finder-btn{padding:0 12px}}
+@media (max-width:600px){.finder-btn{padding:0 11px}.finder-btn span{display:none}}
+.finder{width:min(640px,calc(100vw - 24px));max-height:min(78vh,720px);margin:9vh auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+.finder::backdrop{background:rgba(13,21,19,.45);backdrop-filter:blur(3px)}
+.finder[open]{animation:finderIn .28s var(--out) both}
+@keyframes finderIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.finder[open]{animation:none}}
+.finder-in{display:flex;flex-direction:column;max-height:min(78vh,720px)}
+.finder-top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.finder-h{font:500 22px/1.1 var(--f-display);margin:0}
+.finder-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.finder-q{display:flex;align-items:center;gap:10px;margin:8px 20px 6px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--muted)}
+.finder-q:focus-within{border-color:var(--focus);color:var(--ink)}
+.finder-q input{flex:1;min-width:0;height:48px;border:0;outline:0;background:none;color:var(--ink);font:400 16px var(--f-body)}
+.finder-list{overflow-y:auto;padding:4px 12px 16px;overscroll-behavior:contain}
+.finder-g{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--sec);margin:16px 8px 6px}
+.finder-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.finder-n{display:flex;align-items:center;gap:8px;font:600 15px/1.3 var(--f-body)}
+.finder-l{grid-column:1;font-size:14px;line-height:1.35;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.finder-go{grid-column:2;grid-row:1/3;align-self:center;color:var(--acc-ink);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.finder-it.on{background:var(--main-tint)}
+.finder-it.on .finder-go{opacity:1;transform:none}
+.finder-it:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.finder-none{padding:8px 20px 22px;color:var(--muted);margin:0}
+html.finder-open{overflow:hidden}
